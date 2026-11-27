@@ -65,7 +65,7 @@
 .pix .mute{position:absolute;right:16px;bottom:16px;background:#555c;color:#fff;border-radius:99px;padding:8px 14px;font-size:.85rem;backdrop-filter:blur(6px)}
 
 /* 5 removes */
-.rem{height:260vh;position:relative}
+.rem{height:340vh;position:relative}
 .rem .stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;padding-top:14svh}
 .rem h2{font-size:clamp(2.3rem,5.6vw,4.8rem);margin:0;text-align:center;white-space:nowrap}
 .rem h2 .w{display:inline-block;transition:color .3s}
