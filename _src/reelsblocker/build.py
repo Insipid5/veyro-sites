@@ -18,7 +18,7 @@ def write(path, content):
     open(f, "w", encoding="utf-8").write(content)
 
 def plans(cta=True):
-    return f'''<div class="plans">
+    return f'''<div><div class="plans">
 <div class="plan best"><span class="tag">7 days free</span><h3>Yearly</h3><p class="muted" style="margin:0">Try everything free for 7 days.</p>
 <div class="price">€29.99<small> a year</small></div><p class="muted" style="margin:0">That is about €2.49 a month.</p>
 <ul class="ticks"><li>Every feature, every supported app</li><li>Reminder before the trial ends, if you allow notifications</li><li>Cancel anytime in Google Play</li></ul>
@@ -28,7 +28,7 @@ def plans(cta=True):
 <ul class="ticks"><li>Every feature, every supported app</li><li>Good for a short reset before exams or a deadline</li><li>Cancel anytime in Google Play</li></ul>
 {f'<a class="btn ghost" href="{NOTIFY}">Get notified at launch</a>' if cta else ''}</div>
 </div>
-<p class="plan-note">Prices include VAT where it applies. Payment runs through Google Play, which shows the final price in your currency before you confirm. A free trial turns into a yearly subscription unless you cancel before day 7 ends.</p>'''
+<p class="plan-note">Prices include VAT where it applies. Payment runs through Google Play, which shows the final price in your currency before you confirm. A free trial turns into a yearly subscription unless you cancel before day 7 ends.</p></div>'''
 
 # ---------------- HOME ----------------
 HOME_FAQ = [
@@ -198,7 +198,7 @@ def pricing():
     body = f'''<div class="wrap">
 <header class="phead">{crumbs_html(crumbs)}<h1 class="d1">Free for 7 days. Then simple.</h1>
 <p class="lead">One subscription unlocks everything: feed blocking in every supported app, Scroll time, Focus, Sleep Mode, Hard Mode and stats.</p></header>
-<div class="two" style="align-items:center">{plans()}<div class="art" style="display:grid;place-items:center">{ph_paywall()}</div></div>
+<div class="two pricing-top" style="align-items:center">{plans()}<div class="art" style="display:grid;place-items:center">{ph_paywall()}</div></div>
 <section class="section" aria-labelledby="inc-h"><h2 class="d2" id="inc-h" style="margin-bottom:28px">What you get</h2>
 <div class="cards">
 <div class="card"><h3>Feed blocking</h3><p>Instagram Reels, Explore and suggested posts, YouTube Shorts, Facebook Reels and TikTok's For You.</p></div>

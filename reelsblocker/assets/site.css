@@ -205,6 +205,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .price small{font-family:var(--sans);font-size:1rem;color:var(--muted);font-weight:500}
 .plan ul{margin:20px 0 28px}
 .plan .btn{margin-top:auto}
+@media (min-width:900px){.pricing-top .plans{grid-template-columns:1fr}}
 .plan-note{margin-top:20px;font-size:.92rem;color:var(--muted);max-width:52rem}
 
 /* FAQ */
@@ -364,7 +365,7 @@ a.card:hover h2,a.card:hover h3{text-decoration:underline}
 .dim{position:absolute;inset:0;background:rgba(0,0,0,.28)}
 .chk{list-style:none;margin:0;padding:0;display:grid;gap:1em}
 .chk li{display:flex;align-items:center;gap:1em;font-size:1.4em}
-.chk li::before{content:"";width:1.7em;height:1.7em;border-radius:50%;background:var(--a-chip);flex:none;background-image:linear-gradient(45deg,transparent 45%,#000 45%,#000 55%,transparent 55%);opacity:.9}
+.chk span{width:1.9em;height:1.9em;border-radius:50%;background:var(--a-chip);display:grid;place-items:center;flex:none}.chk span svg{width:1.1em;height:1.1em}
 .planrow{border:1px solid var(--a-line);background:var(--a-card);border-radius:1.8em;padding:1.3em 1.5em;display:flex;align-items:center;gap:1em}
 .planrow.on{border:.22em solid #000}
 .planrow .r{width:2em;height:2em;border-radius:50%;border:.15em solid #9a9890;flex:none}

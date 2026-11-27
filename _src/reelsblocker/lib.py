@@ -112,7 +112,7 @@ def ph_stats():
 def ph_paywall():
     return phone(
         '<div class="ttl" style="font-size:2.6em;text-align:center;margin-top:1em;line-height:1.1">Get your 192 hours back.</div>'
-        '<ul class="chk"><li>Block Reels, Shorts and For You</li><li>Daily limits for every app</li><li>Sleep Mode and Focus timer</li></ul>'
+        '<ul class="chk">' + "".join(f'<li><span>{ic("check")}</span>{x}</li>' for x in ("Block Reels, Shorts and For You", "Daily limits for every app", "Sleep Mode and Focus timer")) + '</ul>'
         '<div class="planrow on"><span class="r"></span><div><b>Yearly, 7 days free</b><br>billed €29.99/year</div><strong>€2.49<small>per month</small></strong></div>'
         '<div class="planrow"><span class="r"></span><div><b>Monthly</b><br>billed monthly, no trial</div><strong>€9.99<small>per month</small></strong></div>'
         '<p class="mute" style="text-align:center;margin:0">Cancel anytime in Google Play.</p>'
