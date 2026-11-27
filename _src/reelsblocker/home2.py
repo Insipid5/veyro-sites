@@ -58,7 +58,7 @@ def ring(pos):
 REMOVES = [  # word, colour (g = gradient), screenshot, alt, ring (left %, top %)
     ("Reels", "g", "ig-reels-off", "Instagram on Android with Reelquit on: the Reels tab is crossed out and a pill says Reels are off", (30, 95)),
     ("Shorts", "#ff3b3b", "yt-shorts-hidden", "YouTube on Android with Reelquit on: the Shorts tab is crossed out and a pill says Shorts are off", (37.5, 95.5)),
-    ("For You", "#14e0d8", "tt-following", "TikTok on Android with Reelquit on: it opens on Following instead of For You", (77, 4.3)),
+    ("For You", "#14e0d8", "tt-following", "TikTok on Android with Reelquit on: it opens on Following instead of For You", (75, 6.4)),
 ]
 
 IDEAS = [  # what ~2h21m a day back could be (worked out, not testimonials)
