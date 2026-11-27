@@ -57,8 +57,7 @@ def ring(pos):
 
 REMOVES = [  # word, colour (g = gradient), screenshot, alt, ring (left %, top %)
     ("Reels", "g", "ig-reels-off", "Instagram on Android with Reelquit on: the Reels tab is crossed out and a pill says Reels are off", (30, 95)),
-    ("Shorts", "#ff3b3b", "yt-shorts-hidden", "YouTube on Android with Reelquit on: the Shorts tab is crossed out and a pill says Shorts hidden", (37.5, 95)),
-    ("For You", "#14e0d8", "tt-following", "TikTok on Android with Reelquit on: it opens on Following instead of For You", (77, 4.5)),
+    ("Shorts", "#ff3b3b", "yt-shorts-hidden", "YouTube on Android with Reelquit on: the Shorts tab is crossed out and a pill says Shorts are off", (37.5, 95.5)),
 ]
 
 IDEAS = [  # what ~2h21m a day back could be (worked out, not testimonials)
@@ -106,7 +105,7 @@ def body(plans_html, faq):
 <div class="stick"><div class="row">
 {_dev("l shot", shot("ig-reels-off", "Instagram with the Reels tab blocked by Reelquit"))}
 {_dev("c shot", shot("rq-home", "Reelquit home screen on Android: Protection is on"))}
-{_dev("r shot", shot("yt-shorts-hidden", "YouTube with Shorts hidden by Reelquit"))}
+{_dev("r shot", shot("yt-shorts-hidden", "YouTube with Shorts turned off by Reelquit"))}
 </div>
 <svg class="arc" viewBox="0 0 1200 260" aria-hidden="true"><path id="arcp" d="M60 220 Q600 40 1140 220" fill="none"/><text text-anchor="middle"><textPath href="#arcp" startOffset="50%">Stop the scroll</textPath></text></svg>
 <h2 class="vh">Stop the scroll</h2>
