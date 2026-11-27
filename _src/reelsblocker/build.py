@@ -47,120 +47,13 @@ HOME_FAQ = [
 ]
 
 def home():
-    works = [("Instagram", "Reels, Explore, suggested posts"), ("YouTube", "Shorts"), ("Facebook", "Reels"), ("TikTok", "For You")]
-    w = "".join(f'<li><span class="glyph">{ic("video")}</span><span><b>{a}</b><span>{b}</span></span></li>' for a, b in works)
-    rail = ('<div class="rail-col">' + "<i></i>" * 8 + '</div>') * 5
-    table = '''<table class="bw"><caption class="vh">What Reelquit blocks and what keeps working in each app</caption>
-<thead><tr><th scope="col">App</th><th scope="col">Blocked</th><th scope="col">Keeps working</th></tr></thead><tbody>
-<tr><th scope="row">Instagram</th><td data-label="Blocked" class="no">Reels, Explore, suggested posts</td><td data-label="Keeps working">Messages, stories, posts from people you follow, search, posting</td></tr>
-<tr><th scope="row">YouTube</th><td data-label="Blocked" class="no">Shorts</td><td data-label="Keeps working">Regular videos, subscriptions, search</td></tr>
-<tr><th scope="row">Facebook</th><td data-label="Blocked" class="no">Reels</td><td data-label="Keeps working">Posts from friends, groups, search, posting</td></tr>
-<tr><th scope="row">TikTok</th><td data-label="Blocked" class="no">For You</td><td data-label="Keeps working">Messages, search, posting</td></tr>
-</tbody></table>'''
-    body = f'''
-<section class="hero"><div class="wrap">
-<p class="hero-word">{wordmark("wm-hero", "Reelquit")}</p>
-<div class="hero-grid">
-<div>
-<h1 class="d1">Quit the feed. Keep your friends.</h1>
-<p class="lead">Reelquit blocks Instagram Reels, YouTube Shorts, Facebook Reels and TikTok's For You on Android. Messages, stories, search and the people you follow keep working.</p>
-<div class="ctas"><a class="btn" href="{NOTIFY}">{ic("mail")}Get notified</a>{store_badge()}</div>
-<p class="fine">7-day free trial at launch. No account needed. Android 8.0 or later; iPhone later.</p>
-</div>
-<div class="stage"><div class="rail" aria-hidden="true">{rail}</div><div class="stopbar" aria-hidden="true"></div>{ph_home()}</div>
-</div>
-</div></section>
-
-<section class="section tight" aria-labelledby="works-h"><div class="wrap">
-<h2 class="works-label" id="works-h">Stops the endless feed in</h2>
-<ul class="works">{w}</ul>
-</div></section>
-
-<section class="section" aria-labelledby="how-h"><div class="wrap">
-<div class="section-head"><h2 class="d2" id="how-h">Set it up once. Then just use your phone.</h2></div>
-<ol class="steps">
-<li><h3>Turn on protection</h3><p>Allow Reelquit's Accessibility service. It takes about a minute, and it is what lets Reelquit recognise the feed screens.</p></li>
-<li><h3>Choose what goes</h3><p>Pick the apps to protect. Block the feed completely, or keep a few minutes of scroll time a day.</p></li>
-<li><h3>Use your apps as usual</h3><p>Open Instagram to answer a friend. The chat opens. The Reels feed does not.</p></li>
-</ol>
-</div></section>
-
-<section class="section" aria-labelledby="ba-h" style="padding-top:0"><div class="wrap">
-<div class="section-head"><h2 class="d2" id="ba-h">Same app. No rabbit hole.</h2><p class="lead">Short-video feeds are built to never end. Reelquit gives them an end, and leaves the rest of the app alone.</p></div>
-<div class="ba">
-<figure><div class="frame before" aria-hidden="true"><div class="tiles"><i></i><i></i><i></i></div><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
-<figcaption><b>Before</b><span>One video leads to the next. There is no bottom, so you stop when you notice the time.</span></figcaption></figure>
-<figure><div class="frame" aria-hidden="true"><div class="stories"><i></i><i></i><i></i><i></i><i></i></div><div class="row"><i></i><span></span></div><div class="row"><i></i><span></span></div><div class="row"><i></i><span></span></div><div class="calm"><b>Feed blocked</b>Your chats, stories and friends are still here.</div><div class="bar"></div></div>
-<figcaption><b>With Reelquit</b><span>Messages, stories and the people you follow. The feed ends where you decided it should.</span></figcaption></figure>
-</div>
-</div></section>
-
-<section id="features" class="section" style="padding-top:0" aria-labelledby="feat-h"><div class="wrap">
-<div class="section-head"><h2 class="d2" id="feat-h">Everything that keeps the feed closed</h2></div>
-
-<div class="feature"><div class="copy"><h3 class="d3">Block only the feed</h3>
-<p>Deleting Instagram means losing your group chats. Reelquit removes the part that eats the evening and leaves the part you came for.</p>
-<ul class="ticks"><li>Choose the apps and the parts to block</li><li>A video a friend sends you still plays</li><li>No need to log out, switch accounts or use a browser</li></ul></div>
-<div class="art" style="display:block">{table}</div></div>
-
-<div class="feature flip"><div class="copy"><h3 class="d3">Scroll time, on purpose</h3>
-<p>Want a few Reels after dinner? Give each app a small daily allowance, up to 20 minutes. It doesn't drain in the background: you start it yourself.</p>
-<ul class="ticks"><li>Press Start when you choose to watch</li><li>Feed closes again when time is up</li><li>Resets at midnight</li></ul></div>
-<div class="art">{ph_limits()}</div></div>
-
-<div class="feature"><div class="copy"><h3 class="d3">Focus sessions and Sleep Mode</h3>
-<p>Start a Focus session for study or deep work. Set Sleep Mode once, for example from 10 PM to 7 AM, and it runs every night.</p>
-<ul class="ticks"><li>Focus timer for work and study blocks</li><li>Sleep Mode on a nightly schedule</li><li>Choose which apps close during Focus and sleep</li></ul></div>
-<div class="art">{ph_focus()}</div></div>
-
-<div class="feature flip"><div class="copy"><h3 class="d3">Hard Mode and Lower slowly</h3>
-<p>The weak moment is the one where you raise your own limit. Hard Mode puts a wait in front of it. Lower slowly brings your allowance down step by step.</p>
-<ul class="ticks"><li>Wait 30 seconds, 5 minutes, 1 hour or until tomorrow before loosening settings</li><li>Taper your scroll time to zero over 7 or 14 days</li><li>Set it once and stop negotiating with yourself</li></ul></div>
-<div class="art">{ph_hard()}</div></div>
-
-<div class="feature"><div class="copy"><h3 class="d3">Stats and protection alerts</h3>
-<p>See how many days you stayed within your limit and collect milestones. If Android stops Reelquit in the background, you get told right away.</p>
-<ul class="ticks"><li>Days within limit, streaks and milestones</li><li>Alert if blocking stops working</li><li>Step-by-step fix for battery settings</li></ul></div>
-<div class="art">{ph_stats()}</div></div>
-</div></section>
-
-<section class="section" style="padding-top:0" aria-labelledby="priv-h"><div class="wrap"><div class="inverse">
-<h2 class="d2" id="priv-h">It looks at screens, not at you.</h2>
-<p class="lead" style="margin-top:18px">To block a feed, an app has to know the feed is open. Here is exactly how Reelquit does that.</p>
-<div class="pgrid">
-<div><h3>On your phone, in memory</h3><p>Reelquit uses Android's Accessibility service only to recognise the feed screens in the apps you protect. The check happens on your phone.</p></div>
-<div><h3>Never saved, never sent</h3><p>Your messages, passwords and photos are never stored or sent anywhere. Not to us, not to anyone.</p></div>
-<div><h3>No account</h3><p>No sign-up, no name, no email. Settings and stats stay on your phone and go when you uninstall.</p></div>
-<div><h3>Written down in plain words</h3><p>Ad measurement is off unless you allow it. Every detail is in the <a href="/en/privacy/">Privacy Policy</a>.</p></div>
-</div></div></div></section>
-
-<section class="section" style="padding-top:0" aria-labelledby="calc-h"><div class="wrap">
-<div class="section-head"><h2 class="d2" id="calc-h">What does your scroll add up to?</h2>
-<p class="lead">The typical internet user spends 2 hours and 21 minutes a day on social media, according to GWI data in <a href="{DATAREPORTAL}" rel="noopener">DataReportal's Digital 2025 report</a>. Move the slider to see your own number.</p></div>
-{calc_widget(False, 45)}
-<p style="margin-top:18px"><a href="/calculator/">Open the full calculator</a></p>
-</div></section>
-
-<section class="section" style="padding-top:0" aria-labelledby="price-h"><div class="wrap">
-<div class="section-head"><h2 class="d2" id="price-h">One plan. Every feature.</h2><p class="lead">Start with 7 days free. Cancel in Google Play before the trial ends and you pay nothing.</p></div>
-{plans()}
-</div></section>
-
-<section class="section" style="padding-top:0" aria-labelledby="faq-h"><div class="wrap">
-<div class="section-head"><h2 class="d2" id="faq-h">Questions</h2></div>
-{faq_html(HOME_FAQ)}
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap final">
-<h2 class="d1">The scroll stops here.</h2>
-<div><p class="lead">Reelquit is coming soon to Google Play. Leave your email and we'll write once, on launch day.</p><div class="ctas"><a class="btn" href="{NOTIFY}">{ic("mail")}Get notified</a></div></div>
-</div></section>
-'''
+    from home2 import body as home_body
+    body = home_body(plans(), HOME_FAQ)
     ld = [{"@type": "WebSite", "@id": SITE + "/#site", "name": "Reelquit", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}},
           app_ld(), faq_ld(HOME_FAQ)]
     write("/", page("/", "Reelquit: Block Reels, Shorts & TikTok For You on Android",
                     "Reelquit blocks Reels, Shorts and For You feeds on Android. Your messages, stories, search and the people you follow keep working. 7-day free trial.",
-                    body, ld))
+                    body, ld, home=True))
 
 # ---------------- CALCULATOR ----------------
 def calculator():
@@ -506,7 +399,7 @@ Key facts:
         f"Contact: mailto:{MAIL}\nExpires: 2027-11-27T00:00:00Z\nPreferred-Languages: en, de, sv, fr\nCanonical: {SITE}/.well-known/security.txt\n")
     open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY + "\n")
     open(os.path.join(OUT, "site.webmanifest"), "w").write(
-        '{"name":"Reelquit","short_name":"Reelquit","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"/favicon.svg","sizes":"any","type":"image/svg+xml"}],"theme_color":"#f6f5f0","background_color":"#f6f5f0","display":"browser"}\n')
+        '{"name":"Reelquit","short_name":"Reelquit","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"/favicon.svg","sizes":"any","type":"image/svg+xml"}],"theme_color":"#000000","background_color":"#000000","display":"browser"}\n')
     import brand
     brand.build()  # mark, wordmark, lockup, favicons, icons, Android pack
 

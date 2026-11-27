@@ -37,13 +37,13 @@ def ic(name, cls=""):
     c = f' class="{cls}"' if cls else ""
     return f'<svg{c} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 
-from brand import symbols as _brand_symbols
-BRAND_SYMBOLS, (WM_W, WM_H) = _brand_symbols()
+# ---------- logo: phone outline cut by a coral stop bar ----------
+MARK = ('<svg class="mk" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
+        '<rect x="15" y="9" width="18" height="30" rx="5.5" fill="none" stroke="currentColor" stroke-width="4"/>'
+        '<rect x="9" y="21.5" width="30" height="5.5" rx="2.75" fill="#ff4f2e"/></svg>')
 
 def wordmark(cls="wm", label=None):
-    """The REELQUIT wordmark (inline <use> of the page's symbol). Ink = currentColor, Q bar = --signal."""
-    a = f'role="img" aria-label="{esc(label)}"' if label else 'aria-hidden="true" focusable="false"'
-    return f'<svg class="{cls}" viewBox="0 -16 {WM_W:g} {WM_H:g}" {a}><use href="#rq-word"/></svg>'
+    return f'<span class="{cls}">{MARK}<span class="wt">reelquit</span></span>'
 
 LOGO = wordmark()
 
@@ -128,7 +128,7 @@ def ph_paywall():
 # ---------- layout ----------
 NAV = [("/#features", "Features"), ("/pricing/", "Pricing"), ("/guides/", "Guides"), ("/calculator/", "Calculator"), ("/for/parents/", "Parents")]
 
-THEME_JS = "(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()"
+THEME_JS = "(function(){var t='dark';try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')t=s}catch(e){}document.documentElement.setAttribute('data-theme',t)})()"
 
 GUIDES = [
     ("/guides/block-instagram-reels-android/", "How to block Instagram Reels on Android (and keep your DMs)"),
@@ -144,9 +144,9 @@ def header(path):
 <header class="top"><div class="wrap">
 <a class="brand" href="/" aria-label="Reelquit home">{LOGO}</a>
 <nav class="nav" id="nav" aria-label="Main">{links}</nav>
+<span class="here" title="Time you have spent on this page instead of on Reels"><b data-here>0:00</b><small>here, not on Reels</small></span>
 <button class="icon-btn menu-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">{ic("menu")}</button>
-<button class="icon-btn" id="theme" aria-label="Switch colour theme">{ic("moon")}</button>
-<a class="btn" href="{NOTIFY}">Get notified</a>
+<button class="icon-btn" id="theme" aria-label="Switch colour theme">{ic("sun")}</button>
 </div></header>'''
 
 def footer():
@@ -154,7 +154,7 @@ def footer():
                 for (h, _t), short in zip(GUIDES, ["Block Instagram Reels", "Turn off YouTube Shorts", "Stop TikTok For You", "Limits vs. blocking"]))
     return f'''<footer class="foot"><div class="wrap">
 <div class="fgrid">
-<div class="fbrand"><a class="brand" href="/" aria-label="Reelquit home">{LOGO}</a><p>Blocks Reels, Shorts and For You on Android. Keeps your messages. Made by Veyro.</p></div>
+<div class="fbrand"><a class="brand" href="/" aria-label="Reelquit home">{LOGO}</a><p>Blocks Reels, Shorts and For You on Android. Keeps your messages. Made by Veyro.</p><span class="bigmark" aria-hidden="true">{MARK}</span></div>
 <div><h2>Product</h2><ul><li><a href="/#features">Features</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/calculator/">Screen-time calculator</a></li><li><a href="/for/students/">For students</a></li><li><a href="/for/parents/">For parents</a></li></ul></div>
 <div><h2>Guides</h2><ul>{g}<li><a href="/guides/">All guides</a></li></ul></div>
 <div><h2>Support</h2><ul><li><a href="/en/support/">Help &amp; FAQ</a></li><li><a href="/contact/">Contact</a></li><li><a href="/refunds/">Refunds</a></li><li><a href="/about/">About Veyro</a></li></ul></div>
@@ -208,7 +208,7 @@ def smart(body):
         parts[i] = t
     return "".join(parts)
 
-def page(path, title, desc, body, ld=None, og_type="website"):
+def page(path, title, desc, body, ld=None, og_type="website", home=False):
     body = smart(body)
     url = SITE + path
     graph = [org()] + (ld or [])
@@ -221,8 +221,7 @@ def page(path, title, desc, body, ld=None, og_type="website"):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Reelquit">
 <meta property="og:title" content="{esc(title)}">
@@ -243,12 +242,11 @@ def page(path, title, desc, body, ld=None, og_type="website"):
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css">{'<link rel="stylesheet" href="/assets/home.css">' if home else ''}
 <script>{THEME_JS}</script>
 <script type="application/ld+json">{ldj}</script>
 </head>
-<body>
-{BRAND_SYMBOLS}
+<body{' class="home"' if home else ''}>
 <!--email_off-->
 {header(path)}
 <main id="main">
@@ -256,7 +254,7 @@ def page(path, title, desc, body, ld=None, og_type="website"):
 </main>
 {footer()}
 <!--/email_off-->
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js" defer></script>{'<script src="/assets/home.js" defer></script>' if home else ''}
 </body>
 </html>
 '''
