@@ -395,7 +395,7 @@ def notfound():
 # WebPage/FAQPage JSON-LD), points internal links at the trailing-slash URLs (no 308 hop),
 # and wraps the body in <!--email_off--> so Cloudflare leaves the support address readable.
 LEGAL_DESC = {
-    "en": {"privacy": "Reelquit Privacy Policy: what the Android app processes, where and why. No account, it works on your phone, and messages, passwords and photos are never saved or sent.",
+    "en": {"privacy": "Reelquit Privacy Policy: what the Android app processes, where and why. No account; messages, passwords and photos are never saved or sent.",
            "terms": "Terms of Use for the Reelquit Android app: subscriptions and free trial through Google Play, cancelling, refunds, the right of withdrawal and your consumer rights.",
            "support": "Reelquit help and FAQ: turning blocking on, Accessibility access, battery settings, cancelling, refunds and deleting your data. A real person answers."},
     "de": {"privacy": "Datenschutzerklärung von Reelquit: welche Daten die Android-App wo und warum verarbeitet. Kein Konto, die App arbeitet auf deinem Handy.",
