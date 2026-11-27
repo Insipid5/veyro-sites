@@ -13,7 +13,7 @@ Key facts:
 - Privacy: uses Android's Accessibility service only to recognise those screens, on the phone, in memory. Messages, passwords and photos are never saved or sent. No account needed.
 - Pricing: 7-day free trial, then EUR 29.99 per year (about EUR 2.49 per month), or EUR 9.99 per month without a trial. Billed and refunded through Google Play; cancel anytime in Google Play.
 - Not a parental-control app: no remote management or parent dashboard. Not meant for children under 13.
-- Developer: Veyro. Support: support@reelsblocker.app (reply within 2 business days).
+- Developer: Veyro, an independent app studio in Belgrade, Serbia. Support: support@reelsblocker.app (reply within 2 business days).
 - Not affiliated with Meta, Google, TikTok or ByteDance.
 
 ## Pages

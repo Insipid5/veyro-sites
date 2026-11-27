@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generates the static Reelquit site into ../../reelsblocker/.
 Run: python3 _src/reelsblocker/build.py   (no dependencies; output is committed, Cloudflare serves it as-is)
-Legal pages in reelsblocker/{en,de,sv,fr}/ are hand-written and never touched here."""
+Legal pages in reelsblocker/{en,de,sv,fr}/ are hand-written: their text is never touched here, only the
+<head> SEO block and link targets (see legal_pages())."""
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import *
@@ -11,6 +12,7 @@ OUT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "reel
 DATAREPORTAL = "https://datareportal.com/reports/digital-2025-global-overview-report"
 GP_REFUND = "https://support.google.com/googleplay/answer/2479637"
 GP_CANCEL = "https://support.google.com/googleplay/answer/7018481"
+INDEXNOW_KEY = "8311d57d48eeab876250f926646f665f"  # IndexNow (Bing, Yandex, Seznam...): key file is served at /<key>.txt
 
 def write(path, content):
     f = os.path.join(OUT, path.strip("/"), "index.html") if not path.endswith(".html") else os.path.join(OUT, path.strip("/"))
@@ -153,7 +155,7 @@ def home():
 '''
     ld = [{"@type": "WebSite", "@id": SITE + "/#site", "name": "Reelquit", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}},
           app_ld(), faq_ld(HOME_FAQ)]
-    write("/", page("/", "Reelquit: Block Instagram Reels, YouTube Shorts & TikTok For You on Android",
+    write("/", page("/", "Reelquit: Block Reels, Shorts & TikTok For You on Android",
                     "Reelquit blocks Reels, Shorts and For You feeds on Android. Your messages, stories, search and the people you follow keep working. 7-day free trial.",
                     body, ld))
 
@@ -178,7 +180,7 @@ def calculator():
 {cta_box("Turn the number down", "Reelquit closes the feed and keeps the chats. Free for 7 days at launch.")}
 </div>'''
     ld = [crumbs_ld(crumbs), {"@type": "WebApplication", "name": "Screen-time calculator", "url": SITE + "/calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]
-    write("/calculator/", page("/calculator/", "Screen-time calculator: what your daily scroll adds up to | Reelquit",
+    write("/calculator/", page("/calculator/", "Screen-time calculator: what your scroll adds up to | Reelquit",
                                "Turn minutes a day on Reels, Shorts and TikTok into hours a year and days over 10 years. Free calculator with a shareable result.", body, ld))
 
 # ---------------- PRICING ----------------
@@ -250,7 +252,8 @@ def article(a):
     if a.get("howto"):
         name, steps = a["howto"]
         ld.append({"@type": "HowTo", "name": name, "step": [{"@type": "HowToStep", "position": i + 1, "name": s[0], "text": s[1]} for i, s in enumerate(steps)]})
-    write(a["path"], page(a["path"], a["title"] + " | Reelquit", a["desc"], body, ld, "article"))
+    t = a["title"] + " | Reelquit" if len(a["title"]) <= 55 else a["title"]
+    write(a["path"], page(a["path"], t, a["desc"], body, ld, "article"))
 
 # ---------------- AUDIENCES ----------------
 def students():
@@ -275,7 +278,7 @@ def students():
 <div class="art" style="display:grid;place-items:center">{ph_focus()}</div></div>
 {cta_box("Ready before exam season", "Free for 7 days when it launches on Google Play. No account needed.")}
 </div>'''
-    write("/for/students/", page("/for/students/", "Reelquit for students: block Reels and Shorts, keep the group chat",
+    write("/for/students/", page("/for/students/", "Reelquit for students: block Reels, keep the group chat",
                                  "How students use Reelquit to block Reels, Shorts and TikTok's For You during study time while keeping messages and group chats.", body, [crumbs_ld(crumbs)]))
 
 PARENT_FAQ = [
@@ -313,7 +316,7 @@ def parents():
 <div class="art" style="display:grid;place-items:center">{ph_hard()}</div></div>
 <section aria-labelledby="pfaq"><h2 class="d2" id="pfaq" style="margin-bottom:28px">Parents ask</h2>{faq_html(PARENT_FAQ)}</section>
 </div>'''
-    write("/for/parents/", page("/for/parents/", "Reelquit for parents: an honest guide to what it can and can't do",
+    write("/for/parents/", page("/for/parents/", "Reelquit for parents: what it can and can't do",
                                 "Reelquit helps teens block Reels, Shorts and For You while keeping messages. It is not a parental-control app: no remote management. Here's when it fits.",
                                 body, [crumbs_ld(crumbs), faq_ld(PARENT_FAQ)]))
 
@@ -322,7 +325,7 @@ def about():
     crumbs = [("Home", "/"), ("About", "/about/")]
     body = f'''<div class="wrap">
 <header class="phead">{crumbs_html(crumbs)}<h1 class="d1">Made by Veyro.</h1>
-<p class="lead">Veyro is a small, independent app studio. We build focused mobile apps that do one job well and charge a fair price for it.</p></header>
+<p class="lead">Veyro is a small, independent app studio based in Belgrade, Serbia. We build focused mobile apps that do one job well and charge a fair price for it.</p></header>
 <div class="prose" style="padding-bottom:24px">
 <h2 style="margin-top:0">Why Reelquit exists</h2>
 <p>Most people don't want to delete Instagram, YouTube or TikTok. They want their friends, their subscriptions and their messages. What they don't want is the feed that was designed to have no end.</p>
@@ -337,7 +340,8 @@ def about():
 <p>Questions, bugs or ideas: <a href="mailto:{MAIL}">{MAIL}</a>. We reply within 2 business days.</p>
 </div></div>'''
     write("/about/", page("/about/", "About Veyro, the studio behind Reelquit",
-                          "Veyro is a small independent studio building focused mobile apps. Reelquit blocks short-video feeds and keeps the rest of your apps working.", body, [crumbs_ld(crumbs)]))
+                          "Veyro is a small independent app studio in Belgrade, Serbia. Its app Reelquit blocks short-video feeds on Android and keeps the rest of your apps working.", body,
+                          [crumbs_ld(crumbs), {"@type": "AboutPage", "name": "About Veyro", "url": SITE + "/about/", "about": {"@id": SITE + "/#org"}}]))
 
 def contact():
     crumbs = [("Home", "/"), ("Contact", "/contact/")]
@@ -384,6 +388,65 @@ def notfound():
     html = html.replace('<link rel="canonical" href="https://reelsblocker.app/404.html">', '<meta name="robots" content="noindex">')
     write("/404.html", html)
 
+
+# ---------------- LEGAL PAGES: head metadata only ----------------
+# The legal pages are hand-written; their visible text is never changed here. This step only
+# (re)writes the SEO block in <head> (description, canonical, absolute hreflang + x-default, OG,
+# WebPage/FAQPage JSON-LD), points internal links at the trailing-slash URLs (no 308 hop),
+# and wraps the body in <!--email_off--> so Cloudflare leaves the support address readable.
+LEGAL_DESC = {
+    "en": {"privacy": "Reelquit Privacy Policy: what the Android app processes, where and why. No account, it works on your phone, and messages, passwords and photos are never saved or sent.",
+           "terms": "Terms of Use for the Reelquit Android app: subscriptions and free trial through Google Play, cancelling, refunds, the right of withdrawal and your consumer rights.",
+           "support": "Reelquit help and FAQ: turning blocking on, Accessibility access, battery settings, cancelling, refunds and deleting your data. A real person answers."},
+    "de": {"privacy": "Datenschutzerklärung von Reelquit: welche Daten die Android-App wo und warum verarbeitet. Kein Konto, die App arbeitet auf deinem Handy.",
+           "terms": "Nutzungsbedingungen der Android-App Reelquit: Abo und Testzeitraum über Google Play, Kündigung, Erstattung, Widerrufsrecht und deine Verbraucherrechte.",
+           "support": "Hilfe & FAQ zu Reelquit: Blockieren einschalten, Bedienungshilfen, Akku-Einstellungen, Kündigung, Erstattung und Löschen deiner Daten."},
+    "sv": {"privacy": "Integritetspolicy för Reelquit: vilka uppgifter Android-appen behandlar, var och varför. Inget konto, appen gör sitt jobb på din telefon.",
+           "terms": "Användarvillkor för Android-appen Reelquit: prenumeration och provperiod via Google Play, uppsägning, återbetalning, ångerrätt och dina konsumenträttigheter.",
+           "support": "Hjälp och vanliga frågor om Reelquit: slå på blockering, tillgänglighet, batteriinställningar, uppsägning, återbetalning och radering av data."},
+    "fr": {"privacy": "Politique de confidentialité de Reelquit : quelles données l’app Android traite, où et pourquoi. Pas de compte, l’app fonctionne sur ton téléphone.",
+           "terms": "Conditions d’utilisation de l’app Android Reelquit : abonnement et essai via Google Play, résiliation, remboursement, droit de rétractation et tes droits.",
+           "support": "Aide et FAQ de Reelquit : activer le blocage, Accessibilité, réglages de batterie, résiliation, remboursement et suppression de tes données."},
+}
+OG_LOCALE = {"en": "en_US", "de": "de_DE", "sv": "sv_SE", "fr": "fr_FR"}
+
+def legal_pages():
+    import re as _re
+    for l in ("en", "de", "sv", "fr"):
+        for kind in LEGAL:
+            f = os.path.join(OUT, l, kind, "index.html")
+            h = open(f, encoding="utf-8").read()
+            h = _re.sub(r"\n?<!--seo:start-->.*?<!--seo:end-->", "", h, flags=_re.S)
+            h = _re.sub(r'\n?<link rel="alternate" hreflang="[^"]+" href="[^"]*">', "", h)
+            h = _re.sub(r'href="/(en|de|sv|fr)/(privacy|terms|support)(#[^"]*)?"', r'href="/\1/\2/\3"', h)
+            title = html.unescape(_re.search(r"<title>(.*?)</title>", h, _re.S).group(1))
+            url = f"{SITE}/{l}/{kind}/"
+            desc = LEGAL_DESC[l][kind]
+            alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{SITE}/{x}/{kind}/">\n' for x in ("en", "de", "sv", "fr"))
+            alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}/en/{kind}/">\n'
+            graph = [org(), {"@type": "WebPage", "@id": url, "name": title, "url": url, "inLanguage": l,
+                             "isPartOf": {"@type": "WebSite", "@id": SITE + "/#site", "name": "Reelquit", "url": SITE + "/"},
+                             "publisher": {"@id": SITE + "/#org"}, "dateModified": DATE}]
+            if kind == "support":
+                qa = _re.findall(r"<details><summary>(.*?)</summary>(.*?)</details>", h, _re.S)
+                clean = lambda s: _re.sub(r"\s+", " ", html.unescape(_re.sub(r"<[^>]+>", "", s))).strip()
+                if qa:
+                    graph.append({"@type": "FAQPage", "@id": url + "#faq", "inLanguage": l, "mainEntity": [
+                        {"@type": "Question", "name": clean(q), "acceptedAnswer": {"@type": "Answer", "text": clean(a)}} for q, a in qa]})
+            ldj = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+            block = (f'<!--seo:start-->\n<meta name="description" content="{esc(desc)}">\n<link rel="canonical" href="{url}">\n{alts}'
+                     f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Reelquit">\n'
+                     f'<meta property="og:locale" content="{OG_LOCALE[l]}">\n<meta property="og:title" content="{esc(title)}">\n'
+                     f'<meta property="og:description" content="{esc(desc)}">\n<meta property="og:url" content="{url}">\n'
+                     f'<meta property="og:image" content="{OG}">\n<meta name="twitter:card" content="summary_large_image">\n'
+                     f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">\n'
+                     f'<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
+                     f'<script type="application/ld+json">{ldj}</script>\n<!--seo:end-->')
+            h = _re.sub(r"(<title>.*?</title>)", lambda m: m.group(1) + "\n" + block, h, count=1, flags=_re.S)
+            if "<!--email_off-->" not in h:
+                h = h.replace("<body>", "<body>\n<!--email_off-->", 1).replace("</body>", "<!--/email_off-->\n</body>", 1)
+            open(f, "w", encoding="utf-8").write(h)
+
 # ---------------- META FILES ----------------
 PAGES = ["/", "/pricing/", "/calculator/", "/guides/"] + [a["path"] for a in ARTICLES] + ["/for/students/", "/for/parents/", "/about/", "/contact/", "/refunds/"]
 LEGAL = ["privacy", "terms", "support"]
@@ -396,12 +459,12 @@ def meta_files():
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{l}/{kind}/"/>' for l in ("en", "de", "sv", "fr"))
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/en/{kind}/"/>'
         for l in ("en", "de", "sv", "fr"):
-            urls.append(f"  <url><loc>{SITE}/{l}/{kind}/</loc>{alts}</url>")
+            urls.append(f"  <url><loc>{SITE}/{l}/{kind}/</loc><lastmod>{DATE}</lastmod>{alts}</url>")
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + "\n".join(urls) + "\n</urlset>\n")
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot", "Bingbot", "Googlebot"]
-    rb = "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {SITE}/sitemap.xml\n"
+    rb = "# Content-Signal: https://contentsignals.org/\nUser-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {SITE}/sitemap.xml\n"
     open(os.path.join(OUT, "robots.txt"), "w").write(rb)
     g = "\n".join(f"- [{a['title']}]({SITE}{a['path']}): {a['desc']}" for a in ARTICLES)
     llms = f"""# Reelquit
@@ -419,7 +482,7 @@ Key facts:
 - Privacy: uses Android's Accessibility service only to recognise those screens, on the phone, in memory. Messages, passwords and photos are never saved or sent. No account needed.
 - Pricing: 7-day free trial, then EUR 29.99 per year (about EUR 2.49 per month), or EUR 9.99 per month without a trial. Billed and refunded through Google Play; cancel anytime in Google Play.
 - Not a parental-control app: no remote management or parent dashboard. Not meant for children under 13.
-- Developer: Veyro. Support: {MAIL} (reply within 2 business days).
+- Developer: Veyro, an independent app studio in Belgrade, Serbia. Support: {MAIL} (reply within 2 business days).
 - Not affiliated with Meta, Google, TikTok or ByteDance.
 
 ## Pages
@@ -435,6 +498,10 @@ Key facts:
 {g}
 """
     open(os.path.join(OUT, "llms.txt"), "w").write(llms)
+    os.makedirs(os.path.join(OUT, ".well-known"), exist_ok=True)
+    open(os.path.join(OUT, ".well-known", "security.txt"), "w").write(
+        f"Contact: mailto:{MAIL}\nExpires: 2027-11-27T00:00:00Z\nPreferred-Languages: en, de, sv, fr\nCanonical: {SITE}/.well-known/security.txt\n")
+    open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY + "\n")
     open(os.path.join(OUT, "site.webmanifest"), "w").write(
         '{"name":"Reelquit","short_name":"Reelquit","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#f6f5f0","background_color":"#f6f5f0","display":"browser"}\n')
     open(os.path.join(OUT, "favicon.svg"), "w").write(
@@ -444,5 +511,5 @@ Key facts:
 if __name__ == "__main__":
     home(); calculator(); pricing(); guides_index()
     for a in ARTICLES: article(a)
-    students(); parents(); about(); contact(); refunds(); notfound(); meta_files()
+    students(); parents(); about(); contact(); refunds(); notfound(); legal_pages(); meta_files()
     print("built", len(PAGES) + 1, "pages into", OUT)

@@ -159,12 +159,14 @@ def footer():
 
 def org():
     return {"@type": "Organization", "@id": SITE + "/#org", "name": "Veyro", "url": SITE + "/about/",
-            "email": MAIL, "logo": SITE + "/icon-512.png",
+            "email": MAIL, "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png", "width": 512, "height": 512},
+            "address": {"@type": "PostalAddress", "addressLocality": "Belgrade", "addressCountry": "RS"},
+            "brand": {"@type": "Brand", "name": "Reelquit"},
             "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": MAIL, "availableLanguage": ["en", "de", "sv", "fr"]}}
 
 def app_ld():
     return {"@type": "MobileApplication", "@id": SITE + "/#app", "name": "Reelquit: Block Reels & Shorts", "alternateName": "Reelquit",
-            "operatingSystem": "Android 8.0 or later", "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Android 8.0 or later", "softwareRequirements": "Android 8.0 or later", "applicationCategory": "LifestyleApplication",
             "description": "Blocks Instagram Reels, YouTube Shorts, Facebook Reels and TikTok's For You feed on Android while messages, stories, search and posts from people you follow keep working.",
             "url": SITE + "/", "image": OG, "publisher": {"@id": SITE + "/#org"},
             "offers": [
@@ -239,11 +241,13 @@ def page(path, title, desc, body, ld=None, og_type="website"):
 <script type="application/ld+json">{ldj}</script>
 </head>
 <body>
+<!--email_off-->
 {header(path)}
 <main id="main">
 {body}
 </main>
 {footer()}
+<!--/email_off-->
 <script src="/assets/site.js" defer></script>
 </body>
 </html>

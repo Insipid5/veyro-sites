@@ -1,0 +1,4 @@
+Contact: mailto:support@reelsblocker.app
+Expires: 2027-11-27T00:00:00Z
+Preferred-Languages: en, de, sv, fr
+Canonical: https://reelsblocker.app/.well-known/security.txt
