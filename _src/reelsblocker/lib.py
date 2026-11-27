@@ -1,5 +1,8 @@
 """Shared layout, icons and phone mockups for the Reelquit site generator."""
-import json, html
+import json, html, hashlib, os
+_A=os.path.join(os.path.dirname(__file__),"..","..","reelsblocker","assets")
+def V(f):
+    return hashlib.md5(open(os.path.join(_A,f),"rb").read()).hexdigest()[:8]
 
 SITE = "https://reelsblocker.app"
 NAME = "Reelquit"
@@ -209,6 +212,8 @@ def smart(body):
     return "".join(parts)
 
 def page(path, title, desc, body, ld=None, og_type="website", home=False):
+    HOMECSS = f'<link rel="stylesheet" href="/assets/home.css?v={V("home.css")}">'
+    HOMEJS = f'<script src="/assets/home.js?v={V("home.js")}" defer></script>'
     body = smart(body)
     url = SITE + path
     graph = [org()] + (ld or [])
@@ -242,7 +247,7 @@ def page(path, title, desc, body, ld=None, og_type="website", home=False):
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">{'<link rel="stylesheet" href="/assets/home.css">' if home else ''}
+<link rel="stylesheet" href="/assets/site.css?v={V('site.css')}">{HOMECSS if home else ''}
 <script>{THEME_JS}</script>
 <script type="application/ld+json">{ldj}</script>
 </head>
@@ -254,7 +259,7 @@ def page(path, title, desc, body, ld=None, og_type="website", home=False):
 </main>
 {footer()}
 <!--/email_off-->
-<script src="/assets/site.js" defer></script>{'<script src="/assets/home.js" defer></script>' if home else ''}
+<script src="/assets/site.js?v={V('site.js')}" defer></script>{HOMEJS if home else ''}
 </body>
 </html>
 '''
