@@ -1,0 +1,42 @@
+(function(){
+  var d=document,root=d.documentElement;
+  // Theme toggle
+  var t=d.getElementById('theme');
+  if(t)t.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    t.setAttribute('aria-label',next==='dark'?'Switch to light mode':'Switch to dark mode');
+    try{localStorage.setItem('theme',next)}catch(e){}
+  });
+  // Mobile menu
+  var m=d.getElementById('menu'),n=d.getElementById('nav');
+  if(m&&n)m.addEventListener('click',function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
+  // Header border on scroll
+  var top=d.querySelector('.top');
+  if(top){var f=function(){top.classList.toggle('scrolled',scrollY>8)};addEventListener('scroll',f,{passive:true});f()}
+  // Screen-time calculator
+  d.querySelectorAll('[data-calc]').forEach(function(c){
+    var r=c.querySelector('input[type=range]'),q=function(s){return c.querySelector('[data-o='+s+']')};
+    var fmt=function(x){return Math.round(x).toLocaleString('en-US')};
+    var run=function(){
+      var m=+r.value,h=m*365/60,days=m*3650/1440,wake=m/(16*60)*100;
+      q('min').textContent=m;
+      q('hours').textContent=fmt(h)+' h';
+      q('days').textContent=fmt(days)+' days';
+      if(q('pct'))q('pct').textContent=(Math.round(wake*10)/10)+'%';
+      if(q('weeks'))q('weeks').textContent=(Math.round(h/40*10)/10)+' weeks';
+      if(q('share'))q('share').value=m+' minutes a day of short videos is '+fmt(h)+' hours a year, or '+fmt(days)+' full days over 10 years. Worked out on reelsblocker.app/calculator/';
+      r.setAttribute('aria-valuetext',m+' minutes a day');
+    };
+    r.addEventListener('input',run);
+    c.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){r.value=b.getAttribute('data-m');run()})});
+    var cp=c.querySelector('[data-copy]');
+    if(cp)cp.addEventListener('click',function(){
+      var txt=q('share').value,done=function(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy result'},1800)};
+      if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done,function(){q('share').select()})}
+      else{q('share').select()}
+    });
+    run();
+  });
+})();
