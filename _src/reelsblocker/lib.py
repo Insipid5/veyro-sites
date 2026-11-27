@@ -37,9 +37,15 @@ def ic(name, cls=""):
     c = f' class="{cls}"' if cls else ""
     return f'<svg{c} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 
-LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/>'
-        '<rect x="10" y="5" width="12" height="22" rx="3.2" fill="var(--paper)"/>'
-        '<rect x="5" y="17.5" width="22" height="4.5" rx="2.25" fill="var(--signal)"/></svg>')
+from brand import symbols as _brand_symbols
+BRAND_SYMBOLS, (WM_W, WM_H) = _brand_symbols()
+
+def wordmark(cls="wm", label=None):
+    """The REELQUIT wordmark (inline <use> of the page's symbol). Ink = currentColor, Q bar = --signal."""
+    a = f'role="img" aria-label="{esc(label)}"' if label else 'aria-hidden="true" focusable="false"'
+    return f'<svg class="{cls}" viewBox="0 -16 {WM_W:g} {WM_H:g}" {a}><use href="#rq-word"/></svg>'
+
+LOGO = wordmark()
 
 # ---------- phone mockups ----------
 def _sb():
@@ -136,7 +142,7 @@ def header(path):
         f'<a href="{h}"{" aria-current=page" if path == h or (h != "/#features" and path.startswith(h)) else ""}>{l}</a>' for h, l in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="/" aria-label="Reelquit home">{LOGO}Reelquit</a>
+<a class="brand" href="/" aria-label="Reelquit home">{LOGO}</a>
 <nav class="nav" id="nav" aria-label="Main">{links}</nav>
 <button class="icon-btn menu-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">{ic("menu")}</button>
 <button class="icon-btn" id="theme" aria-label="Switch colour theme">{ic("moon")}</button>
@@ -148,7 +154,7 @@ def footer():
                 for (h, _t), short in zip(GUIDES, ["Block Instagram Reels", "Turn off YouTube Shorts", "Stop TikTok For You", "Limits vs. blocking"]))
     return f'''<footer class="foot"><div class="wrap">
 <div class="fgrid">
-<div class="fbrand"><a class="brand" href="/" aria-label="Reelquit home">{LOGO}Reelquit</a><p>Blocks Reels, Shorts and For You on Android. Keeps your messages. Made by Veyro.</p></div>
+<div class="fbrand"><a class="brand" href="/" aria-label="Reelquit home">{LOGO}</a><p>Blocks Reels, Shorts and For You on Android. Keeps your messages. Made by Veyro.</p></div>
 <div><h2>Product</h2><ul><li><a href="/#features">Features</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/calculator/">Screen-time calculator</a></li><li><a href="/for/students/">For students</a></li><li><a href="/for/parents/">For parents</a></li></ul></div>
 <div><h2>Guides</h2><ul>{g}<li><a href="/guides/">All guides</a></li></ul></div>
 <div><h2>Support</h2><ul><li><a href="/en/support/">Help &amp; FAQ</a></li><li><a href="/contact/">Contact</a></li><li><a href="/refunds/">Refunds</a></li><li><a href="/about/">About Veyro</a></li></ul></div>
@@ -159,7 +165,7 @@ def footer():
 
 def org():
     return {"@type": "Organization", "@id": SITE + "/#org", "name": "Veyro", "url": SITE + "/about/",
-            "email": MAIL, "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png", "width": 512, "height": 512},
+            "email": MAIL, "logo": {"@type": "ImageObject", "url": SITE + "/assets/brand/reelquit-logo-512.png", "width": 512, "height": 512},
             "address": {"@type": "PostalAddress", "addressLocality": "Belgrade", "addressCountry": "RS"},
             "brand": {"@type": "Brand", "name": "Reelquit"},
             "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": MAIL, "availableLanguage": ["en", "de", "sv", "fr"]}}
@@ -232,6 +238,7 @@ def page(path, title, desc, body, ld=None, og_type="website"):
 <meta name="twitter:image" content="{OG}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
@@ -241,6 +248,7 @@ def page(path, title, desc, body, ld=None, og_type="website"):
 <script type="application/ld+json">{ldj}</script>
 </head>
 <body>
+{BRAND_SYMBOLS}
 <!--email_off-->
 {header(path)}
 <main id="main">

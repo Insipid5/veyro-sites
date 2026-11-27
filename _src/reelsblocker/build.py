@@ -59,6 +59,8 @@ def home():
 </tbody></table>'''
     body = f'''
 <section class="hero"><div class="wrap">
+<p class="hero-word">{wordmark("wm-hero", "Reelquit")}</p>
+<div class="hero-grid">
 <div>
 <h1 class="d1">Quit the feed. Keep your friends.</h1>
 <p class="lead">Reelquit blocks Instagram Reels, YouTube Shorts, Facebook Reels and TikTok's For You on Android. Messages, stories, search and the people you follow keep working.</p>
@@ -66,6 +68,7 @@ def home():
 <p class="fine">7-day free trial at launch. No account needed. Android 8.0 or later; iPhone later.</p>
 </div>
 <div class="stage"><div class="rail" aria-hidden="true">{rail}</div><div class="stopbar" aria-hidden="true"></div>{ph_home()}</div>
+</div>
 </div></section>
 
 <section class="section tight" aria-labelledby="works-h"><div class="wrap">
@@ -503,10 +506,9 @@ Key facts:
         f"Contact: mailto:{MAIL}\nExpires: 2027-11-27T00:00:00Z\nPreferred-Languages: en, de, sv, fr\nCanonical: {SITE}/.well-known/security.txt\n")
     open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY + "\n")
     open(os.path.join(OUT, "site.webmanifest"), "w").write(
-        '{"name":"Reelquit","short_name":"Reelquit","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#f6f5f0","background_color":"#f6f5f0","display":"browser"}\n')
-    open(os.path.join(OUT, "favicon.svg"), "w").write(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#000"/>'
-        '<rect x="10" y="5" width="12" height="22" rx="3.2" fill="#f6f5f0"/><rect x="5" y="17.5" width="22" height="4.5" rx="2.25" fill="#2632e0"/></svg>\n')
+        '{"name":"Reelquit","short_name":"Reelquit","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"/favicon.svg","sizes":"any","type":"image/svg+xml"}],"theme_color":"#f6f5f0","background_color":"#f6f5f0","display":"browser"}\n')
+    import brand
+    brand.build()  # mark, wordmark, lockup, favicons, icons, Android pack
 
 if __name__ == "__main__":
     home(); calculator(); pricing(); guides_index()
