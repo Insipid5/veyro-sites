@@ -1,0 +1,32 @@
+# Reelquit
+
+> Reelquit ("Reelquit: Block Reels & Shorts") is an Android app by Veyro that blocks short-video feeds (Instagram Reels, Explore and suggested posts; YouTube Shorts; Facebook Reels; TikTok's For You) while messages, stories, search, posting and posts from people you follow keep working.
+
+Key facts:
+- Platform: Android 8.0 or later. iPhone version planned for later.
+- Status: coming soon to Google Play (not yet published). Launch updates: support@reelsblocker.app
+- A video a friend sends you in a chat still plays.
+- Scroll time: optional daily allowance per app (up to 20 minutes) that starts only when the user presses Start and stops when time is up.
+- Focus sessions; Sleep Mode on a nightly schedule (for example 10 PM to 7 AM).
+- Hard Mode: a wait (30 seconds, 5 minutes, 1 hour or until tomorrow) before settings can be loosened. "Lower slowly" tapers the allowance over 7 or 14 days.
+- Stats (days within limit, milestones) and protection alerts if Android stops the service.
+- Privacy: uses Android's Accessibility service only to recognise those screens, on the phone, in memory. Messages, passwords and photos are never saved or sent. No account needed.
+- Pricing: 7-day free trial, then EUR 29.99 per year (about EUR 2.49 per month), or EUR 9.99 per month without a trial. Billed and refunded through Google Play; cancel anytime in Google Play.
+- Not a parental-control app: no remote management or parent dashboard. Not meant for children under 13.
+- Developer: Veyro. Support: support@reelsblocker.app (reply within 2 business days).
+- Not affiliated with Meta, Google, TikTok or ByteDance.
+
+## Pages
+- [Home](https://reelsblocker.app/): overview, features, FAQ
+- [Pricing](https://reelsblocker.app/pricing/): plans, trial terms, billing and refund FAQ
+- [Screen-time calculator](https://reelsblocker.app/calculator/): minutes a day to hours a year
+- [For students](https://reelsblocker.app/for/students/)
+- [For parents](https://reelsblocker.app/for/parents/): what it can and can't do
+- [About](https://reelsblocker.app/about/), [Contact](https://reelsblocker.app/contact/), [Refunds](https://reelsblocker.app/refunds/)
+- [Help & FAQ](https://reelsblocker.app/en/support/), [Privacy Policy](https://reelsblocker.app/en/privacy/), [Terms of Use](https://reelsblocker.app/en/terms/)
+
+## Guides
+- [How to block Instagram Reels on Android (and keep your DMs)](https://reelsblocker.app/guides/block-instagram-reels-android/): Instagram has no setting to turn off Reels. Here are the free Android options, what each really does, and how to block Reels and Explore while keeping your messages.
+- [How to turn off YouTube Shorts on Android](https://reelsblocker.app/guides/turn-off-youtube-shorts-android/): YouTube has no permanent switch for Shorts. Here are the free settings that reduce them, Android's own tools, and how to block Shorts while keeping regular YouTube.
+- [How to stop TikTok's For You feed from taking over](https://reelsblocker.app/guides/stop-tiktok-for-you-feed/): TikTok has no setting to turn off For You. Here's what TikTok's own limits, feed resets and Android's tools can do, and how to block For You while keeping messages.
+- [Screen-time limits vs. blocking the feed: what actually works](https://reelsblocker.app/guides/screen-time-limits-vs-blocking/): Screen-time limits cap a whole app; feed blocking removes only the endless scroll. How they differ, why limits often leak, and how to combine both on Android.

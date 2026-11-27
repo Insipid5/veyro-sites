@@ -173,6 +173,7 @@ h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.15}
 /* Calculator */
 .calc{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,44px);display:grid;gap:32px}
 @media (min-width:900px){.calc{grid-template-columns:1fr 1.1fr;align-items:center;gap:56px}}
+.calc.full{align-items:start}
 .calc label{font-weight:600;display:block;margin-bottom:10px}
 .mins{font-family:var(--display);font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;margin-bottom:18px}
 .mins small{font-family:var(--sans);font-size:1rem;font-weight:500;color:var(--muted);margin-left:6px}
@@ -257,11 +258,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .prose th,.prose td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
 .prose th{font-weight:600}
 .prose .tablewrap{overflow-x:auto}
-.answer{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--signal);border-radius:16px;padding:20px 22px;margin:0 0 32px;max-width:40rem}
+.answer{margin-bottom:40px!important;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--signal);border-radius:16px;padding:20px 22px;margin:0 0 32px;max-width:40rem}
 .answer h2{font-size:1rem;margin:0 0 6px}
 .answer p{margin:0}
 .byline{color:var(--muted);font-size:.95rem;display:flex;flex-wrap:wrap;gap:4px 18px}
 .article{display:grid;gap:40px}
+.article>*{min-width:0}
 @media (min-width:1040px){.article{grid-template-columns:15rem 1fr;gap:64px}.toc{position:sticky;top:96px;align-self:start}}
 .toc{font-size:.95rem}
 .toc h2{font-size:.95rem;margin-bottom:10px}

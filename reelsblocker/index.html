@@ -3,77 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reelquit: Reels &amp; Shorts Blocker</title>
-<meta name="description" content="Reelquit blocks Reels, Shorts and For You feeds on Android while keeping your messages, search and the people you follow.">
-<meta property="og:title" content="Reelquit: Reels & Shorts Blocker">
-<meta property="og:description" content="Keep the DMs. Lose the endless scroll.">
-<style>
-:root{--bg:#f6f5f0;--ink:#121212;--muted:#5c5c58;--line:#e3e1da;--card:#fff;--accent:#121212}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:960px;margin:0 auto;padding:0 24px}
-header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
-.logo{font-weight:700;letter-spacing:-.02em;font-size:20px;text-decoration:none}
-nav a{margin-left:20px;text-decoration:none;color:var(--muted);font-size:15px}
-nav a:hover{color:var(--ink)}
-.hero{padding:64px 0 48px;max-width:640px}
-h1{font-size:clamp(38px,6vw,60px);line-height:1.04;letter-spacing:-.035em;margin:0 0 20px}
-.lead{font-size:20px;color:var(--muted);margin:0 0 32px}
-.badge{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 22px;font-weight:600;text-decoration:none}
-.badge small{display:block;font-weight:400;opacity:.7;font-size:12px}
-.note{font-size:14px;color:var(--muted);margin-top:14px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:24px 0 56px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
-.card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.k{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px}
-.apps{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 56px;padding:0;list-style:none}
-.apps li{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:15px;background:var(--card)}
-.privacy{border-top:1px solid var(--line);padding:48px 0;display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.privacy h2{margin:0;font-size:28px;letter-spacing:-.02em;line-height:1.15}
-.privacy p{margin:0 0 12px;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
-footer a{margin-right:18px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.privacy{grid-template-columns:1fr}nav a{margin-left:14px}}
-</style>
+<title>Reelquit: Block Instagram Reels, YouTube Shorts &amp; TikTok For You on Android</title>
+<meta name="description" content="Reelquit blocks Reels, Shorts and For You feeds on Android. Your messages, stories, search and the people you follow keep working. 7-day free trial.">
+<link rel="canonical" href="https://reelsblocker.app/">
+<meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reelquit">
+<meta property="og:title" content="Reelquit: Block Instagram Reels, YouTube Shorts &amp; TikTok For You on Android">
+<meta property="og:description" content="Reelquit blocks Reels, Shorts and For You feeds on Android. Your messages, stories, search and the people you follow keep working. 7-day free trial.">
+<meta property="og:url" content="https://reelsblocker.app/">
+<meta property="og:image" content="https://reelsblocker.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reelquit: quit the feed, keep your friends.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reelquit: Block Instagram Reels, YouTube Shorts &amp; TikTok For You on Android">
+<meta name="twitter:description" content="Reelquit blocks Reels, Shorts and For You feeds on Android. Your messages, stories, search and the people you follow keep working. 7-day free trial.">
+<meta name="twitter:image" content="https://reelsblocker.app/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://reelsblocker.app/#org","name":"Veyro","url":"https://reelsblocker.app/about/","email":"support@reelsblocker.app","logo":"https://reelsblocker.app/icon-512.png","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@reelsblocker.app","availableLanguage":["en","de","sv","fr"]}},{"@type":"WebSite","@id":"https://reelsblocker.app/#site","name":"Reelquit","url":"https://reelsblocker.app/","publisher":{"@id":"https://reelsblocker.app/#org"}},{"@type":"MobileApplication","@id":"https://reelsblocker.app/#app","name":"Reelquit: Block Reels & Shorts","alternateName":"Reelquit","operatingSystem":"Android 8.0 or later","applicationCategory":"LifestyleApplication","description":"Blocks Instagram Reels, YouTube Shorts, Facebook Reels and TikTok's For You feed on Android while messages, stories, search and posts from people you follow keep working.","url":"https://reelsblocker.app/","image":"https://reelsblocker.app/og.png","publisher":{"@id":"https://reelsblocker.app/#org"},"offers":[{"@type":"Offer","name":"Yearly (7-day free trial)","price":"29.99","priceCurrency":"EUR","category":"subscription","priceSpecification":{"@type":"UnitPriceSpecification","price":"29.99","priceCurrency":"EUR","billingDuration":"P1Y","unitCode":"ANN"}},{"@type":"Offer","name":"Monthly","price":"9.99","priceCurrency":"EUR","category":"subscription","priceSpecification":{"@type":"UnitPriceSpecification","price":"9.99","priceCurrency":"EUR","billingDuration":"P1M","unitCode":"MON"}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Reelquit block the whole app?","acceptedAnswer":{"@type":"Answer","text":"No. It blocks only the endless short-video parts: Reels, Explore and suggested posts on Instagram, Shorts on YouTube, Reels on Facebook and For You on TikTok. Messages, stories, search, posting and posts from people you follow keep working."}},{"@type":"Question","name":"Will I still see videos my friends send me?","acceptedAnswer":{"@type":"Answer","text":"Yes. A Reel or Short that a friend sends you in a chat still plays. Reelquit stops the feed, not your conversations."}},{"@type":"Question","name":"Which apps does it work with?","acceptedAnswer":{"@type":"Answer","text":"Instagram, YouTube, Facebook and TikTok on Android. You choose which of them to protect."}},{"@type":"Question","name":"Why does Reelquit need Accessibility access?","acceptedAnswer":{"@type":"Answer","text":"Android's Accessibility service is the only way for an app to recognise which screen is open inside another app. Reelquit uses it to spot the feed screens and step you back out of them. It does this on your phone, in memory."}},{"@type":"Question","name":"Does Reelquit read my messages?","acceptedAnswer":{"@type":"Answer","text":"No. Messages, passwords and photos are never saved or sent anywhere. Reelquit only checks which screen is showing in the apps you protect. The Privacy Policy lists exactly what it looks at."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. There is no sign-up, no name and no email. Your settings and stats stay on your phone."}},{"@type":"Question","name":"Which phones does it run on?","acceptedAnswer":{"@type":"Answer","text":"Android phones with Android 8.0 or later. An iPhone version is planned for later."}},{"@type":"Question","name":"What if my phone stops Reelquit in the background?","acceptedAnswer":{"@type":"Answer","text":"Some phones close background apps to save battery. Reelquit tells you with a protection alert if blocking stops, and shows you how to take it off battery optimisation so it keeps running."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"A 7-day free trial, then €29.99 a year (about €2.49 a month). Or €9.99 a month without a trial. Cancel anytime in Google Play. See pricing."}},{"@type":"Question","name":"Can I still watch a few Reels?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you want to. Scroll time gives each app a small daily allowance, for example 20 minutes. It only starts when you press Start and stops when time is up."}}]}]}</script>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <a class="logo" href="/">Reelquit</a>
-  <nav><a href="/en/support/">Support</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a></nav>
-</header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="Reelquit home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><rect x="10" y="5" width="12" height="22" rx="3.2" fill="var(--paper)"/><rect x="5" y="17.5" width="22" height="4.5" rx="2.25" fill="var(--signal)"/></svg>Reelquit</a>
+<nav class="nav" id="nav" aria-label="Main"><a href="/#features">Features</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/calculator/">Calculator</a><a href="/for/parents/">Parents</a></nav>
+<button class="icon-btn menu-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button class="icon-btn" id="theme" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/></svg></button>
+<a class="btn" href="mailto:support@reelsblocker.app?subject=Notify%20me">Get notified</a>
+</div></header>
+<main id="main">
 
-<section class="hero">
-  <h1>Keep the DMs.<br>Lose the endless scroll.</h1>
-  <p class="lead">Reelquit blocks Reels, Shorts and For You feeds on Android. Messages, search, stories and the people you follow keep working.</p>
-  <span class="badge">Coming soon<small>on Google Play</small></span>
-  <p class="note">Android first. iPhone later.</p>
-</section>
-
-<p class="k">Works with</p>
-<ul class="apps"><li>Instagram</li><li>YouTube</li><li>Facebook</li><li>TikTok</li></ul>
-
-<section class="grid">
-  <div class="card"><h3>Block only the feed</h3><p>Reels, Shorts and For You disappear. The rest of each app stays, so you never have to delete it.</p></div>
-  <div class="card"><h3>Scroll time, on your terms</h3><p>Allow a few minutes a day. Press Start when you choose to scroll, and it stops when time is up.</p></div>
-  <div class="card"><h3>Focus and Sleep</h3><p>One tap blocks everything for a study session, or every night at bedtime.</p></div>
-  <div class="card"><h3>Lower it slowly</h3><p>Taper your daily minutes over 7 or 14 days instead of quitting cold.</p></div>
-</section>
-
-<section class="privacy">
-  <h2>It looks at the screen. It keeps nothing.</h2>
-  <div>
-    <p>Reelquit uses Android's accessibility service to recognise a Reel or a Short on screen. That check happens on your phone, in memory, and the screen text is dropped right away.</p>
-    <p>Your messages, passwords and photos are never saved or sent. Read the full <a href="/en/privacy/">privacy policy</a>.</p>
-  </div>
-</section>
-
-<footer>
-  <p><a href="/en/support/">Support</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="mailto:support@reelsblocker.app">support@reelsblocker.app</a></p>
-  <p>Reelquit is made by Veyro. Not affiliated with Instagram, Meta, YouTube, Google, TikTok or ByteDance. Their names only describe which apps Reelquit works with.</p>
-</footer>
+<section class="hero"><div class="wrap">
+<div>
+<h1 class="d1">Quit the feed. Keep your friends.</h1>
+<p class="lead">Reelquit blocks Instagram Reels, YouTube Shorts, Facebook Reels and TikTok’s For You on Android. Messages, stories, search and the people you follow keep working.</p>
+<div class="ctas"><a class="btn" href="mailto:support@reelsblocker.app?subject=Notify%20me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>Get notified</a><span class="store-badge" aria-label="Coming soon to Google Play"><span>Coming soon</span><b>to Google Play</b></span></div>
+<p class="fine">7-day free trial at launch. No account needed. Android 8.0 or later; iPhone later.</p>
 </div>
+<div class="stage"><div class="rail" aria-hidden="true"><div class="rail-col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="rail-col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="rail-col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="rail-col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="rail-col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="stopbar" aria-hidden="true"></div><div class="phone" role="img" aria-label="Reelquit home screen: Protection is on, 41 Reels blocked today, 12 minutes of scroll time left."><div class="scr"><div class="cam"></div><div class="sb"><span>9:41</span><span class="ic"><i></i><i></i></span></div><div class="body"><div class="ttl sm">Reelquit</div><div class="ac flat"><div class="shield"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.4 7.5 9.5 4.4-1.1 7.5-4.9 7.5-9.5V6L12 3Z" fill="currentColor" stroke="none"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8" stroke="#000" stroke-width="2.2"/></svg></span>Protection is on</div></div><div class="mute">Free trial: day 3 of 7</div><div class="stat2"><div><b>41</b><span>Reels blocked today</span></div><div><b>12 min</b><span>Scroll time left</span></div></div><div class="ac"><div class="ach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Scroll time</div><p class="mute" style="margin:.6em 0 0">Up to 20 minutes today, after you press Start.</p></div><div class="pill">Open Instagram</div><div class="lnks"><span>Stats</span><span>Settings</span></div></div><div class="tabbar"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-5.5H9V20H4Z"/></svg>Home</span><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Limits</span><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4M9.5 2.5h5"/></svg>Focus</span><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/></svg>Profile</span></div></div></div></div>
+</div></section>
+
+<section class="section tight" aria-labelledby="works-h"><div class="wrap">
+<h2 class="works-label" id="works-h">Stops the endless feed in</h2>
+<ul class="works"><li><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5Z" fill="currentColor"/></svg></span><span><b>Instagram</b><span>Reels, Explore, suggested posts</span></span></li><li><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5Z" fill="currentColor"/></svg></span><span><b>YouTube</b><span>Shorts</span></span></li><li><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5Z" fill="currentColor"/></svg></span><span><b>Facebook</b><span>Reels</span></span></li><li><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5Z" fill="currentColor"/></svg></span><span><b>TikTok</b><span>For You</span></span></li></ul>
+</div></section>
+
+<section class="section" aria-labelledby="how-h"><div class="wrap">
+<div class="section-head"><h2 class="d2" id="how-h">Set it up once. Then just use your phone.</h2></div>
+<ol class="steps">
+<li><h3>Turn on protection</h3><p>Allow Reelquit’s Accessibility service. It takes about a minute, and it is what lets Reelquit recognise the feed screens.</p></li>
+<li><h3>Choose what goes</h3><p>Pick the apps to protect. Block the feed completely, or keep a few minutes of scroll time a day.</p></li>
+<li><h3>Use your apps as usual</h3><p>Open Instagram to answer a friend. The chat opens. The Reels feed does not.</p></li>
+</ol>
+</div></section>
+
+<section class="section" aria-labelledby="ba-h" style="padding-top:0"><div class="wrap">
+<div class="section-head"><h2 class="d2" id="ba-h">Same app. No rabbit hole.</h2><p class="lead">Short-video feeds are built to never end. Reelquit gives them an end, and leaves the rest of the app alone.</p></div>
+<div class="ba">
+<figure><div class="frame before" aria-hidden="true"><div class="tiles"><i></i><i></i><i></i></div><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
+<figcaption><b>Before</b><span>One video leads to the next. There is no bottom, so you stop when you notice the time.</span></figcaption></figure>
+<figure><div class="frame" aria-hidden="true"><div class="stories"><i></i><i></i><i></i><i></i><i></i></div><div class="row"><i></i><span></span></div><div class="row"><i></i><span></span></div><div class="row"><i></i><span></span></div><div class="calm"><b>Feed blocked</b>Your chats, stories and friends are still here.</div><div class="bar"></div></div>
+<figcaption><b>With Reelquit</b><span>Messages, stories and the people you follow. The feed ends where you decided it should.</span></figcaption></figure>
+</div>
+</div></section>
+
+<section id="features" class="section" style="padding-top:0" aria-labelledby="feat-h"><div class="wrap">
+<div class="section-head"><h2 class="d2" id="feat-h">Everything that keeps the feed closed</h2></div>
+
+<div class="feature"><div class="copy"><h3 class="d3">Block only the feed</h3>
+<p>Deleting Instagram means losing your group chats. Reelquit removes the part that eats the evening and leaves the part you came for.</p>
+<ul class="ticks"><li>Choose the apps and the parts to block</li><li>A video a friend sends you still plays</li><li>No need to log out, switch accounts or use a browser</li></ul></div>
+<div class="art" style="display:block"><table class="bw"><caption class="vh">What Reelquit blocks and what keeps working in each app</caption>
+<thead><tr><th scope="col">App</th><th scope="col">Blocked</th><th scope="col">Keeps working</th></tr></thead><tbody>
+<tr><th scope="row">Instagram</th><td data-label="Blocked" class="no">Reels, Explore, suggested posts</td><td data-label="Keeps working">Messages, stories, posts from people you follow, search, posting</td></tr>
+<tr><th scope="row">YouTube</th><td data-label="Blocked" class="no">Shorts</td><td data-label="Keeps working">Regular videos, subscriptions, search</td></tr>
+<tr><th scope="row">Facebook</th><td data-label="Blocked" class="no">Reels</td><td data-label="Keeps working">Posts from friends, groups, search, posting</td></tr>
+<tr><th scope="row">TikTok</th><td data-label="Blocked" class="no">For You</td><td data-label="Keeps working">Messages, search, posting</td></tr>
+</tbody></table></div></div>
+
+<div class="feature flip"><div class="copy"><h3 class="d3">Scroll time, on purpose</h3>
+<p>Want a few Reels after dinner? Give each app a small daily allowance, up to 20 minutes. It doesn’t drain in the background: you start it yourself.</p>
+<ul class="ticks"><li>Press Start when you choose to watch</li><li>Feed closes again when time is up</li><li>Resets at midnight</li></ul></div>
+<div class="art"><div class="phone" role="img" aria-label="Reelquit Limits screen: Scroll time set to 20 minutes a day, Lower slowly over 7 days."><div class="scr"><div class="cam"></div><div class="sb"><span>9:41</span><span class="ic"><i></i><i></i></span></div><div class="body"><div class="ttl">Limits</div><div class="ac"><div class="ach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Scroll time</div><div class="big">20 min a day</div><div class="slider"><b style="width:100%"></b><u style="left:100%"></u></div><div class="lbls"><span>No Reels</span><span>20 min a day</span></div><p class="mute" style="margin:.9em 0 1.2em">Starts only when you press Start. Resets at midnight.</p><div class="ach" style="font-size:1.3em;margin-bottom:.7em">Lower slowly</div><div class="chips"><span>Off</span><span class="on">7 days</span><span>14 days</span></div></div><div class="ac"><div class="ach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4M9.5 2.5h5"/></svg>App limits</div><p class="mute" style="margin:.5em 0 0">YouTube: 30 min a day</p></div></div><div class="tabbar"><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-5.5H9V20H4Z"/></svg>Home</span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Limits</span><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4M9.5 2.5h5"/></svg>Focus</span><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/></svg>Profile</span></div></div></div></div></div>
+
+<div class="feature"><div class="copy"><h3 class="d3">Focus sessions and Sleep Mode</h3>
+<p>Start a Focus session for study or deep work. Set Sleep Mode once, for example from 10 PM to 7 AM, and it runs every night.</p>
+<ul class="ticks"><li>Focus timer for work and study blocks</li><li>Sleep Mode on a nightly schedule</li><li>Choose which apps close during Focus and sleep</li></ul></div>
+<div class="art"><div class="phone" role="img" aria-label="Reelquit Focus screen: a 25 minute focus session running, Sleep Mode on from 22:00 to 07:00."><div class="scr"><div class="cam"></div><div class="sb"><span>9:41</span><span class="ic"><i></i><i></i></span></div><div class="body"><div class="ttl">Focus</div><div class="ac" style="text-align:center"><div class="ring"><b>18:02</b></div><div class="mute" style="margin-bottom:1em">Focus session: 25 min</div><div class="pill">End early</div></div><div class="ac"><div class="row2"><div class="ach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/></svg>Sleep Mode</div><div class="tog"></div></div><div class="times">22:00<i>to</i>07:00</div><div class="mute">Every night. Short videos stay closed while you sleep.</div></div></div><div class="tabbar"><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-5.5H9V20H4Z"/></svg>Home</span><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Limits</span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4M9.5 2.5h5"/></svg>Focus</span><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/></svg>Profile</span></div></div></div></div></div>
+
+<div class="feature flip"><div class="copy"><h3 class="d3">Hard Mode and Lower slowly</h3>
+<p>The weak moment is the one where you raise your own limit. Hard Mode puts a wait in front of it. Lower slowly brings your allowance down step by step.</p>
+<ul class="ticks"><li>Wait 30 seconds, 5 minutes, 1 hour or until tomorrow before loosening settings</li><li>Taper your scroll time to zero over 7 or 14 days</li><li>Set it once and stop negotiating with yourself</li></ul></div>
+<div class="art"><div class="phone" role="img" aria-label="Reelquit Hard Mode: a one hour wait before you can raise your scroll time."><div class="scr"><div class="cam"></div><div class="sb"><span>9:41</span><span class="ic"><i></i><i></i></span></div><div class="body"><div class="ttl">Settings</div><div class="ac"><div class="ach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>Hard Mode</div><p class="mute" style="margin:.5em 0 .6em">Wait before you can loosen any setting.</p><div class="opts"><span>30 seconds</span><span>5 minutes</span><span class="on">1 hour</span><span>Until tomorrow</span></div></div><div class="dim"></div><div class="sheet" style="position:absolute;left:0;right:0;bottom:0"><div class="ach" style="font-size:1.6em">Raise scroll time?</div><p class="mute" style="margin:0">Hard Mode is on. You can make this change in 59 minutes.</p><div class="pill">Start the wait</div><div class="pill out">Keep my limit</div></div></div></div></div></div></div>
+
+<div class="feature"><div class="copy"><h3 class="d3">Stats and protection alerts</h3>
+<p>See how many days you stayed within your limit and collect milestones. If Android stops Reelquit in the background, you get told right away.</p>
+<ul class="ticks"><li>Days within limit, streaks and milestones</li><li>Alert if blocking stops working</li><li>Step-by-step fix for battery settings</li></ul></div>
+<div class="art"><div class="phone" role="img" aria-label="Reelquit Profile: a protection alert, 5 days within limit this week, and milestones."><div class="scr"><div class="cam"></div><div class="sb"><span>9:41</span><span class="ic"><i></i><i></i></span></div><div class="body"><div class="ttl">Profile</div><div class="alert"><b>Protection stopped</b><p>Android paused Reelquit. Tap to turn blocking back on.</p><em>Turn on</em></div><div class="ac"><div class="ach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>5 days within limit</div><div class="week"><span><i class="ok"></i>S</span><span><i class="ok"></i>M</span><span><i class="ok"></i>T</span><span><i class=""></i>W</span><span><i class="ok"></i>T</span><span><i class="ok"></i>F</span><span><i class=""></i>S</span></div></div><div class="ac"><div class="ach" style="margin-bottom:.2em">Milestones</div><div class="miles"><span><i class="got"></i>First block</span><span><i class="got"></i>3 days in a row</span><span><i class=""></i>7 days in a row</span><span><i class="got"></i>First Focus session</span><span><i class=""></i>14 days in a row</span><span><i class=""></i>30 days in a row</span></div></div></div><div class="tabbar"><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-5.5H9V20H4Z"/></svg>Home</span><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Limits</span><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4M9.5 2.5h5"/></svg>Focus</span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/></svg>Profile</span></div></div></div></div></div>
+</div></section>
+
+<section class="section" style="padding-top:0" aria-labelledby="priv-h"><div class="wrap"><div class="inverse">
+<h2 class="d2" id="priv-h">It looks at screens, not at you.</h2>
+<p class="lead" style="margin-top:18px">To block a feed, an app has to know the feed is open. Here is exactly how Reelquit does that.</p>
+<div class="pgrid">
+<div><h3>On your phone, in memory</h3><p>Reelquit uses Android’s Accessibility service only to recognise the feed screens in the apps you protect. The check happens on your phone.</p></div>
+<div><h3>Never saved, never sent</h3><p>Your messages, passwords and photos are never stored or sent anywhere. Not to us, not to anyone.</p></div>
+<div><h3>No account</h3><p>No sign-up, no name, no email. Settings and stats stay on your phone and go when you uninstall.</p></div>
+<div><h3>Written down in plain words</h3><p>Ad measurement is off unless you allow it. Every detail is in the <a href="/en/privacy/">Privacy Policy</a>.</p></div>
+</div></div></div></section>
+
+<section class="section" style="padding-top:0" aria-labelledby="calc-h"><div class="wrap">
+<div class="section-head"><h2 class="d2" id="calc-h">What does your scroll add up to?</h2>
+<p class="lead">The typical internet user spends 2 hours and 21 minutes a day on social media, according to GWI data in <a href="https://datareportal.com/reports/digital-2025-global-overview-report" rel="noopener">DataReportal’s Digital 2025 report</a>. Move the slider to see your own number.</p></div>
+<div class="calc" data-calc>
+<div><label for="mins-0">Minutes a day on Reels, Shorts and For You</label>
+<div class="mins" aria-hidden="true"><span data-o="min">45</span><small>min a day</small></div>
+<input id="mins-0" type="range" min="5" max="240" step="5" value="45">
+<div class="presets" aria-label="Quick picks"><button type="button" data-m="15">15 min</button><button type="button" data-m="30">30 min</button><button type="button" data-m="45">45 min</button><button type="button" data-m="60">60 min</button><button type="button" data-m="90">90 min</button><button type="button" data-m="120">120 min</button></div></div>
+<div><dl class="out" aria-live="polite">
+<div><dt>Hours a year</dt><dd data-o="hours">274 h</dd></div>
+<div><dt>Full days over 10 years</dt><dd data-o="days">114 days</dd></div>
+</dl></div>
+</div>
+<p style="margin-top:18px"><a href="/calculator/">Open the full calculator</a></p>
+</div></section>
+
+<section class="section" style="padding-top:0" aria-labelledby="price-h"><div class="wrap">
+<div class="section-head"><h2 class="d2" id="price-h">One plan. Every feature.</h2><p class="lead">Start with 7 days free. Cancel in Google Play before the trial ends and you pay nothing.</p></div>
+<div class="plans">
+<div class="plan best"><span class="tag">7 days free</span><h3>Yearly</h3><p class="muted" style="margin:0">Try everything free for 7 days.</p>
+<div class="price">€29.99<small> a year</small></div><p class="muted" style="margin:0">That is about €2.49 a month.</p>
+<ul class="ticks"><li>Every feature, every supported app</li><li>Reminder before the trial ends, if you allow notifications</li><li>Cancel anytime in Google Play</li></ul>
+<a class="btn" href="mailto:support@reelsblocker.app?subject=Notify%20me">Get notified at launch</a></div>
+<div class="plan"><h3>Monthly</h3><p class="muted" style="margin:0">No trial. Pay month by month.</p>
+<div class="price">€9.99<small> a month</small></div><p class="muted" style="margin:0">Billed every month until you cancel.</p>
+<ul class="ticks"><li>Every feature, every supported app</li><li>Good for a short reset before exams or a deadline</li><li>Cancel anytime in Google Play</li></ul>
+<a class="btn ghost" href="mailto:support@reelsblocker.app?subject=Notify%20me">Get notified at launch</a></div>
+</div>
+<p class="plan-note">Prices include VAT where it applies. Payment runs through Google Play, which shows the final price in your currency before you confirm. A free trial turns into a yearly subscription unless you cancel before day 7 ends.</p>
+</div></section>
+
+<section class="section" style="padding-top:0" aria-labelledby="faq-h"><div class="wrap">
+<div class="section-head"><h2 class="d2" id="faq-h">Questions</h2></div>
+<div class="faq"><details><summary>Does Reelquit block the whole app?</summary><div><p>No. It blocks only the endless short-video parts: Reels, Explore and suggested posts on Instagram, Shorts on YouTube, Reels on Facebook and For You on TikTok. Messages, stories, search, posting and posts from people you follow keep working.</p></div></details><details><summary>Will I still see videos my friends send me?</summary><div><p>Yes. A Reel or Short that a friend sends you in a chat still plays. Reelquit stops the feed, not your conversations.</p></div></details><details><summary>Which apps does it work with?</summary><div><p>Instagram, YouTube, Facebook and TikTok on Android. You choose which of them to protect.</p></div></details><details><summary>Why does Reelquit need Accessibility access?</summary><div><p>Android’s Accessibility service is the only way for an app to recognise which screen is open inside another app. Reelquit uses it to spot the feed screens and step you back out of them. It does this on your phone, in memory.</p></div></details><details><summary>Does Reelquit read my messages?</summary><div><p>No. Messages, passwords and photos are never saved or sent anywhere. Reelquit only checks which screen is showing in the apps you protect. The <a href="/en/privacy/">Privacy Policy</a> lists exactly what it looks at.</p></div></details><details><summary>Do I need an account?</summary><div><p>No. There is no sign-up, no name and no email. Your settings and stats stay on your phone.</p></div></details><details><summary>Which phones does it run on?</summary><div><p>Android phones with Android 8.0 or later. An iPhone version is planned for later.</p></div></details><details><summary>What if my phone stops Reelquit in the background?</summary><div><p>Some phones close background apps to save battery. Reelquit tells you with a protection alert if blocking stops, and shows you how to take it off battery optimisation so it keeps running.</p></div></details><details><summary>How much does it cost?</summary><div><p>A 7-day free trial, then €29.99 a year (about €2.49 a month). Or €9.99 a month without a trial. Cancel anytime in Google Play. See <a href="/pricing/">pricing</a>.</p></div></details><details><summary>Can I still watch a few Reels?</summary><div><p>Yes, if you want to. Scroll time gives each app a small daily allowance, for example 20 minutes. It only starts when you press Start and stops when time is up.</p></div></details></div>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap final">
+<h2 class="d1">The scroll stops here.</h2>
+<div><p class="lead">Reelquit is coming soon to Google Play. Leave your email and we’ll write once, on launch day.</p><div class="ctas"><a class="btn" href="mailto:support@reelsblocker.app?subject=Notify%20me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>Get notified</a></div></div>
+</div></section>
+
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div class="fbrand"><a class="brand" href="/" aria-label="Reelquit home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><rect x="10" y="5" width="12" height="22" rx="3.2" fill="var(--paper)"/><rect x="5" y="17.5" width="22" height="4.5" rx="2.25" fill="var(--signal)"/></svg>Reelquit</a><p>Blocks Reels, Shorts and For You on Android. Keeps your messages. Made by Veyro.</p></div>
+<div><h2>Product</h2><ul><li><a href="/#features">Features</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/calculator/">Screen-time calculator</a></li><li><a href="/for/students/">For students</a></li><li><a href="/for/parents/">For parents</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="/guides/block-instagram-reels-android/">Block Instagram Reels</a></li><li><a href="/guides/turn-off-youtube-shorts-android/">Turn off YouTube Shorts</a></li><li><a href="/guides/stop-tiktok-for-you-feed/">Stop TikTok For You</a></li><li><a href="/guides/screen-time-limits-vs-blocking/">Limits vs. blocking</a></li><li><a href="/guides/">All guides</a></li></ul></div>
+<div><h2>Support</h2><ul><li><a href="/en/support/">Help &amp; FAQ</a></li><li><a href="/contact/">Contact</a></li><li><a href="/refunds/">Refunds</a></li><li><a href="/about/">About Veyro</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="/en/privacy/">Privacy Policy</a></li><li><a href="/en/terms/">Terms of Use</a></li><li><a href="/en/privacy/#s12">Delete your data</a></li></ul></div>
+</div>
+<div class="legal-line"><span>© 2026 Veyro. Reelquit is not affiliated with Meta, Google, TikTok or ByteDance. Instagram, YouTube, Facebook and TikTok are trademarks of their owners.</span><span class="langs" aria-label="Legal pages in other languages">Legal pages in <a href="/de/privacy/" hreflang="de" lang="de">Deutsch</a><a href="/sv/privacy/" hreflang="sv" lang="sv">Svenska</a><a href="/fr/privacy/" hreflang="fr" lang="fr">Français</a></span></div>
+</div></footer>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,278 @@
+"""Shared layout, icons and phone mockups for the Reelquit site generator."""
+import json, html
+
+SITE = "https://reelsblocker.app"
+NAME = "Reelquit"
+MAIL = "support@reelsblocker.app"
+NOTIFY = "mailto:support@reelsblocker.app?subject=Notify%20me"
+DATE = "2026-11-27"
+DATE_H = "27 November 2026"
+OG = SITE + "/og.png"
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+# ---------- icons (24px, stroke, currentColor) ----------
+def ic(name, cls=""):
+    p = {
+        "shield": '<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.4 7.5 9.5 4.4-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/>',
+        "shieldok": '<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.4 7.5 9.5 4.4-1.1 7.5-4.9 7.5-9.5V6L12 3Z" fill="currentColor" stroke="none"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8" stroke="#000" stroke-width="2.2"/>',
+        "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+        "timer": '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4M9.5 2.5h5"/>',
+        "moon": '<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/>',
+        "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+        "home": '<path d="M4 10.5 12 4l8 6.5V20h-5v-5.5H9V20H4Z"/>',
+        "sliders": '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+        "person": '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/>',
+        "lock": '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>',
+        "chart": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+        "bell": '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z"/><path d="M10 21h4"/>',
+        "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
+        "mail": '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
+        "video": '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5Z" fill="currentColor"/>',
+        "cal": '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+        "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>',
+        "check": '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    }[name]
+    c = f' class="{cls}"' if cls else ""
+    return f'<svg{c} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
+
+LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/>'
+        '<rect x="10" y="5" width="12" height="22" rx="3.2" fill="var(--paper)"/>'
+        '<rect x="5" y="17.5" width="22" height="4.5" rx="2.25" fill="var(--signal)"/></svg>')
+
+# ---------- phone mockups ----------
+def _sb():
+    return '<div class="cam"></div><div class="sb"><span>9:41</span><span class="ic"><i></i><i></i></span></div>'
+
+def _tabs(on):
+    items = [("home", "Home"), ("sliders", "Limits"), ("timer", "Focus"), ("person", "Profile")]
+    out = "".join(f'<span class="{"on" if l == on else ""}">{ic(i)}{l}</span>' for i, l in items)
+    return f'<div class="tabbar">{out}</div>'
+
+def phone(inner, tab=None, label=""):
+    t = _tabs(tab) if tab else ""
+    return (f'<div class="phone" role="img" aria-label="{esc(label)}"><div class="scr">{_sb()}'
+            f'<div class="body">{inner}</div>{t}</div></div>')
+
+def ph_home():
+    return phone(
+        '<div class="ttl sm">Reelquit</div>'
+        f'<div class="ac flat"><div class="shield"><span>{ic("shieldok")}</span>Protection is on</div></div>'
+        '<div class="mute">Free trial: day 3 of 7</div>'
+        '<div class="stat2"><div><b>41</b><span>Reels blocked today</span></div><div><b>12 min</b><span>Scroll time left</span></div></div>'
+        f'<div class="ac"><div class="ach">{ic("clock")}Scroll time</div><p class="mute" style="margin:.6em 0 0">Up to 20 minutes today, after you press Start.</p></div>'
+        '<div class="pill">Open Instagram</div><div class="lnks"><span>Stats</span><span>Settings</span></div>',
+        "Home", "Reelquit home screen: Protection is on, 41 Reels blocked today, 12 minutes of scroll time left.")
+
+def ph_limits():
+    return phone(
+        '<div class="ttl">Limits</div>'
+        f'<div class="ac"><div class="ach">{ic("clock")}Scroll time</div><div class="big">20 min a day</div>'
+        '<div class="slider"><b style="width:100%"></b><u style="left:100%"></u></div>'
+        '<div class="lbls"><span>No Reels</span><span>20 min a day</span></div>'
+        '<p class="mute" style="margin:.9em 0 1.2em">Starts only when you press Start. Resets at midnight.</p>'
+        '<div class="ach" style="font-size:1.3em;margin-bottom:.7em">Lower slowly</div>'
+        '<div class="chips"><span>Off</span><span class="on">7 days</span><span>14 days</span></div></div>'
+        f'<div class="ac"><div class="ach">{ic("timer")}App limits</div><p class="mute" style="margin:.5em 0 0">YouTube: 30 min a day</p></div>',
+        "Limits", "Reelquit Limits screen: Scroll time set to 20 minutes a day, Lower slowly over 7 days.")
+
+def ph_focus():
+    return phone(
+        '<div class="ttl">Focus</div>'
+        '<div class="ac" style="text-align:center"><div class="ring"><b>18:02</b></div><div class="mute" style="margin-bottom:1em">Focus session: 25 min</div><div class="pill">End early</div></div>'
+        f'<div class="ac"><div class="row2"><div class="ach">{ic("moon")}Sleep Mode</div><div class="tog"></div></div>'
+        '<div class="times">22:00<i>to</i>07:00</div><div class="mute">Every night. Short videos stay closed while you sleep.</div></div>',
+        "Focus", "Reelquit Focus screen: a 25 minute focus session running, Sleep Mode on from 22:00 to 07:00.")
+
+def ph_hard():
+    return phone(
+        '<div class="ttl">Settings</div>'
+        f'<div class="ac"><div class="ach">{ic("lock")}Hard Mode</div><p class="mute" style="margin:.5em 0 .6em">Wait before you can loosen any setting.</p>'
+        '<div class="opts"><span>30 seconds</span><span>5 minutes</span><span class="on">1 hour</span><span>Until tomorrow</span></div></div>'
+        '<div class="dim"></div>'
+        '<div class="sheet" style="position:absolute;left:0;right:0;bottom:0"><div class="ach" style="font-size:1.6em">Raise scroll time?</div>'
+        '<p class="mute" style="margin:0">Hard Mode is on. You can make this change in 59 minutes.</p>'
+        '<div class="pill">Start the wait</div><div class="pill out">Keep my limit</div></div>',
+        None, "Reelquit Hard Mode: a one hour wait before you can raise your scroll time.")
+
+def ph_stats():
+    days = ["S", "M", "T", "W", "T", "F", "S"]
+    ok = [1, 1, 1, 0, 1, 1, 0]
+    week = "".join(f'<span><i class="{"ok" if o else ""}"></i>{d}</span>' for d, o in zip(days, ok))
+    miles = [("First block", 1), ("3 days in a row", 1), ("7 days in a row", 0), ("First Focus session", 1), ("14 days in a row", 0), ("30 days in a row", 0)]
+    m = "".join(f'<span><i class="{"got" if g else ""}"></i>{n}</span>' for n, g in miles)
+    return phone(
+        '<div class="ttl">Profile</div>'
+        '<div class="alert"><b>Protection stopped</b><p>Android paused Reelquit. Tap to turn blocking back on.</p><em>Turn on</em></div>'
+        f'<div class="ac"><div class="ach">{ic("cal")}5 days within limit</div><div class="week">{week}</div></div>'
+        f'<div class="ac"><div class="ach" style="margin-bottom:.2em">Milestones</div><div class="miles">{m}</div></div>',
+        "Profile", "Reelquit Profile: a protection alert, 5 days within limit this week, and milestones.")
+
+def ph_paywall():
+    return phone(
+        '<div class="ttl" style="font-size:2.6em;text-align:center;margin-top:1em;line-height:1.1">Get your 192 hours back.</div>'
+        '<ul class="chk"><li>Block Reels, Shorts and For You</li><li>Daily limits for every app</li><li>Sleep Mode and Focus timer</li></ul>'
+        '<div class="planrow on"><span class="r"></span><div><b>Yearly, 7 days free</b><br>billed €29.99/year</div><strong>€2.49<small>per month</small></strong></div>'
+        '<div class="planrow"><span class="r"></span><div><b>Monthly</b><br>billed monthly, no trial</div><strong>€9.99<small>per month</small></strong></div>'
+        '<p class="mute" style="text-align:center;margin:0">Cancel anytime in Google Play.</p>'
+        '<div class="pill">Start my 7 free days</div>',
+        None, "Reelquit subscription screen: yearly plan with 7 days free, €2.49 per month billed €29.99 per year, or monthly €9.99.")
+
+# ---------- layout ----------
+NAV = [("/#features", "Features"), ("/pricing/", "Pricing"), ("/guides/", "Guides"), ("/calculator/", "Calculator"), ("/for/parents/", "Parents")]
+
+THEME_JS = "(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()"
+
+GUIDES = [
+    ("/guides/block-instagram-reels-android/", "How to block Instagram Reels on Android (and keep your DMs)"),
+    ("/guides/turn-off-youtube-shorts-android/", "How to turn off YouTube Shorts on Android"),
+    ("/guides/stop-tiktok-for-you-feed/", "How to stop TikTok's For You feed from taking over"),
+    ("/guides/screen-time-limits-vs-blocking/", "Screen-time limits vs. blocking the feed: what actually works"),
+]
+
+def header(path):
+    links = "".join(
+        f'<a href="{h}"{" aria-current=page" if path == h or (h != "/#features" and path.startswith(h)) else ""}>{l}</a>' for h, l in NAV)
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="Reelquit home">{LOGO}Reelquit</a>
+<nav class="nav" id="nav" aria-label="Main">{links}</nav>
+<button class="icon-btn menu-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">{ic("menu")}</button>
+<button class="icon-btn" id="theme" aria-label="Switch colour theme">{ic("moon")}</button>
+<a class="btn" href="{NOTIFY}">Get notified</a>
+</div></header>'''
+
+def footer():
+    g = "".join(f'<li><a href="{h}">{short}</a></li>'
+                for (h, _t), short in zip(GUIDES, ["Block Instagram Reels", "Turn off YouTube Shorts", "Stop TikTok For You", "Limits vs. blocking"]))
+    return f'''<footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div class="fbrand"><a class="brand" href="/" aria-label="Reelquit home">{LOGO}Reelquit</a><p>Blocks Reels, Shorts and For You on Android. Keeps your messages. Made by Veyro.</p></div>
+<div><h2>Product</h2><ul><li><a href="/#features">Features</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/calculator/">Screen-time calculator</a></li><li><a href="/for/students/">For students</a></li><li><a href="/for/parents/">For parents</a></li></ul></div>
+<div><h2>Guides</h2><ul>{g}<li><a href="/guides/">All guides</a></li></ul></div>
+<div><h2>Support</h2><ul><li><a href="/en/support/">Help &amp; FAQ</a></li><li><a href="/contact/">Contact</a></li><li><a href="/refunds/">Refunds</a></li><li><a href="/about/">About Veyro</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="/en/privacy/">Privacy Policy</a></li><li><a href="/en/terms/">Terms of Use</a></li><li><a href="/en/privacy/#s12">Delete your data</a></li></ul></div>
+</div>
+<div class="legal-line"><span>© 2026 Veyro. Reelquit is not affiliated with Meta, Google, TikTok or ByteDance. Instagram, YouTube, Facebook and TikTok are trademarks of their owners.</span><span class="langs" aria-label="Legal pages in other languages">Legal pages in <a href="/de/privacy/" hreflang="de" lang="de">Deutsch</a><a href="/sv/privacy/" hreflang="sv" lang="sv">Svenska</a><a href="/fr/privacy/" hreflang="fr" lang="fr">Français</a></span></div>
+</div></footer>'''
+
+def org():
+    return {"@type": "Organization", "@id": SITE + "/#org", "name": "Veyro", "url": SITE + "/about/",
+            "email": MAIL, "logo": SITE + "/icon-512.png",
+            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": MAIL, "availableLanguage": ["en", "de", "sv", "fr"]}}
+
+def app_ld():
+    return {"@type": "MobileApplication", "@id": SITE + "/#app", "name": "Reelquit: Block Reels & Shorts", "alternateName": "Reelquit",
+            "operatingSystem": "Android 8.0 or later", "applicationCategory": "LifestyleApplication",
+            "description": "Blocks Instagram Reels, YouTube Shorts, Facebook Reels and TikTok's For You feed on Android while messages, stories, search and posts from people you follow keep working.",
+            "url": SITE + "/", "image": OG, "publisher": {"@id": SITE + "/#org"},
+            "offers": [
+                {"@type": "Offer", "name": "Yearly (7-day free trial)", "price": "29.99", "priceCurrency": "EUR", "category": "subscription",
+                 "priceSpecification": {"@type": "UnitPriceSpecification", "price": "29.99", "priceCurrency": "EUR", "billingDuration": "P1Y", "unitCode": "ANN"}},
+                {"@type": "Offer", "name": "Monthly", "price": "9.99", "priceCurrency": "EUR", "category": "subscription",
+                 "priceSpecification": {"@type": "UnitPriceSpecification", "price": "9.99", "priceCurrency": "EUR", "billingDuration": "P1M", "unitCode": "MON"}}]}
+
+def faq_ld(faqs):
+    import re
+    return {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in faqs]}
+
+def crumbs_ld(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
+
+def crumbs_html(items):
+    lis = "".join(f'<li><a href="{u}">{esc(n)}</a></li>' if i < len(items) - 1 else f'<li aria-current="page">{esc(n)}</li>'
+                  for i, (n, u) in enumerate(items))
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{lis}</ol></nav>'
+
+def faq_html(faqs):
+    return '<div class="faq">' + "".join(f'<details><summary>{esc(q)}</summary><div><p>{a}</p></div></details>' for q, a in faqs) + '</div>'
+
+def smart(body):
+    import re
+    parts = re.split(r'(<[^>]+>)', body)
+    for i in range(0, len(parts), 2):
+        t = parts[i].replace('&#x27;', "'").replace('&quot;', '"')
+        t = re.sub(r'(^|[\s(\[>])"', '\\1\u201c', t)
+        t = t.replace('"', '\u201d').replace("'", '\u2019')
+        parts[i] = t
+    return "".join(parts)
+
+def page(path, title, desc, body, ld=None, og_type="website"):
+    body = smart(body)
+    url = SITE + path
+    graph = [org()] + (ld or [])
+    ldj = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="Reelquit">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{OG}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reelquit: quit the feed, keep your friends.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{OG}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>{THEME_JS}</script>
+<script type="application/ld+json">{ldj}</script>
+</head>
+<body>
+{header(path)}
+<main id="main">
+{body}
+</main>
+{footer()}
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+'''
+
+def cta_box(title="Get Reelquit when it lands on Google Play", text="7-day free trial. No account needed. One email when it is live, nothing else."):
+    return f'<aside class="cta-box"><p class="d3">{esc(title)}</p><p>{esc(text)}</p><a class="btn" href="{NOTIFY}">{ic("mail")}Get notified</a></aside>'
+
+def store_badge():
+    return '<span class="store-badge" aria-label="Coming soon to Google Play"><span>Coming soon</span><b>to Google Play</b></span>'
+
+def calc_widget(full=False, start=45):
+    extra = ""
+    if full:
+        extra = ('<div><dt>Share of your waking hours</dt><dd data-o="pct"></dd></div>'
+                 '<div><dt>Full-time work weeks a year</dt><dd data-o="weeks"></dd></div>')
+    share = ""
+    if full:
+        share = ('<div class="share"><label for="share-text">Your result, ready to share</label>'
+                 '<textarea id="share-text" data-o="share" readonly rows="3"></textarea>'
+                 '<button class="btn ghost" type="button" data-copy>Copy result</button></div>')
+    presets = "".join(f'<button type="button" data-m="{m}">{m} min</button>' for m in (15, 30, 45, 60, 90, 120))
+    return f'''<div class="calc{' full' if full else ''}" data-calc>
+<div><label for="mins-{int(full)}">Minutes a day on Reels, Shorts and For You</label>
+<div class="mins" aria-hidden="true"><span data-o="min">{start}</span><small>min a day</small></div>
+<input id="mins-{int(full)}" type="range" min="5" max="240" step="5" value="{start}">
+<div class="presets" aria-label="Quick picks">{presets}</div></div>
+<div><dl class="out" aria-live="polite">
+<div><dt>Hours a year</dt><dd data-o="hours">{round(start*365/60)} h</dd></div>
+<div><dt>Full days over 10 years</dt><dd data-o="days">{round(start*3650/1440)} days</dd></div>
+{extra}</dl>{share}</div>
+</div>'''
