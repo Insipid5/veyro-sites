@@ -36,7 +36,7 @@
 
   // quotes arc carousel
   var qs=d.querySelectorAll('.carousel .q'),qi=0;
-  var spin=function(){qs.forEach(function(q,j){var k=((j-qi)%qs.length+qs.length)%qs.length;if(k>qs.length/2)k-=qs.length;q.style.transform='rotate('+(k*14)+'deg)';q.style.opacity=Math.abs(k)>2?0:1-Math.abs(k)*.3})};
+  var spin=function(){qs.forEach(function(q,j){var k=((j-qi)%qs.length+qs.length)%qs.length;if(k>qs.length/2)k-=qs.length;q.style.transform='rotate('+(k*14)+'deg)';q.style.opacity=Math.abs(k)>2?0:1-Math.abs(k)*.2})};
   if(qs.length){spin();setInterval(function(){qi=(qi+1)%qs.length;spin()},3200)}
 
   var tick=function(){
