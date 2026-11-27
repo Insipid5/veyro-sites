@@ -175,3 +175,14 @@
 .rem .dev[data-s=out]{transform:translateX(-95%) rotate(-16deg) scale(.85);opacity:0}
 .rem .dev[data-s=next]{transform:translateX(95%) rotate(16deg) scale(.85)}
 @media (max-width:720px){.fl{width:40px;opacity:.75}.fl:nth-child(1),.fl:nth-child(4){top:9%!important}.fl:nth-child(3),.fl:nth-child(6){top:80%!important}}
+/* real screenshots in device frames */
+.dev.shot .scr{padding:0;background:#000}
+.dev.shot .scr img{display:block;width:100%;height:100%;object-fit:cover}
+.dev.shot .notch{display:none}
+.dev.shot{border-radius:34px}
+.dev.shot .scr{border-radius:28px}
+.more .grid{grid-template-columns:repeat(4,auto)}
+@media (max-width:520px){.more .grid{grid-template-columns:repeat(2,auto)}}
+.rem .dev{width:clamp(210px,23vw,290px)}
+.rem .stick{padding-top:12svh}
+.rem .stage{align-items:start;padding-top:4svh}

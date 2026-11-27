@@ -2,26 +2,25 @@
 All art here is drawn by us: no third-party logos."""
 from lib import ic, NOTIFY, faq_html, calc_widget
 
-# ---------- our own art tiles (no brand logos) ----------
-TILES = {
-    "reel":   ("#ff9a3d", "#ff3d7f", '<rect x="15" y="15" width="34" height="34" rx="9" fill="none" stroke="#fff" stroke-width="4"/><path d="M15 25h34M24 15l5 10M35 15l5 10" stroke="#fff" stroke-width="3.5"/><path d="M28 31v11l9-5.5z" fill="#fff"/>'),
-    "short":  ("#ff4040", "#c80f2e", '<path d="M36 12 22 30h10l-4 22 15-21H33z" fill="#fff"/>'),
-    "foryou": ("#14e0d8", "#ff2f74", '<path d="M38 14v22a8 8 0 1 1-6-7.7V14c2 5 6 7 10 7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'),
-    "loop":   ("#4d6bff", "#8f4dff", '<path d="M20 32a12 12 0 0 1 20-9l4-4v12H32l4-4a7 7 0 1 0 1.8 7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'),
-    "auto":   ("#ffd23d", "#ff8a1f", '<circle cx="32" cy="32" r="15" fill="none" stroke="#fff" stroke-width="4"/><path d="M28 25v14l11-7z" fill="#fff"/>'),
-    "swipe":  ("#2a2a2a", "#555", '<rect x="21" y="11" width="22" height="42" rx="6" fill="none" stroke="#fff" stroke-width="4"/><path d="M32 40V22m-6 6 6-6 6 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'),
-}
+# ---------- real app logos (Simple Icons, CC0), crossed out ----------
+LOGOS = {'instagram': 'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077', 'youtubeshorts': 'm18.931 9.99-1.441-.601 1.717-.913a4.48 4.48 0 0 0 1.874-6.078 4.506 4.506 0 0 0-6.09-1.874L4.792 5.929a4.504 4.504 0 0 0-2.402 4.193 4.521 4.521 0 0 0 2.666 3.904c.036.012 1.442.6 1.442.6l-1.706.901a4.51 4.51 0 0 0-2.369 3.967A4.528 4.528 0 0 0 6.93 24c.725 0 1.437-.174 2.08-.508l10.21-5.406a4.494 4.494 0 0 0 2.39-4.192 4.525 4.525 0 0 0-2.678-3.904ZM9.597 15.19V8.824l6.007 3.184z', 'tiktok': 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z', 'facebook': 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z'}
+LOGO_BG = {"instagram": "url(#gIG{uid})", "youtubeshorts": "#ff0033", "tiktok": "#161616", "facebook": "#0866ff"}
 
 def tile(kind, uid):
-    a, b, g = TILES[kind]
-    return (f'<svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g{uid}" x1="0" y1="0" x2="1" y2="1">'
-            f'<stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs>'
-            f'<rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g{uid})"/>{g}'
-            f'<path d="M8 56 56 8" stroke="#000" stroke-width="9" stroke-linecap="round" opacity=".55"/>'
+    bg = LOGO_BG[kind].replace("{uid}", uid)
+    ig = (f'<defs><radialGradient id="gIG{uid}" cx=".3" cy="1.07" r="1.3"><stop offset="0" stop-color="#ffd776"/><stop offset=".25" stop-color="#f3a554"/>'
+          f'<stop offset=".5" stop-color="#e1306c"/><stop offset=".8" stop-color="#9b36b7"/><stop offset="1" stop-color="#515ecf"/></radialGradient></defs>') if kind == "instagram" else ""
+    tt = (f'<g transform="translate(15.8 16.2) scale(1.25)"><path d="{LOGOS[kind]}" fill="#25f4ee"/></g><g transform="translate(18.2 17.8) scale(1.25)"><path d="{LOGOS[kind]}" fill="#fe2c55"/></g>') if kind == "tiktok" else ""
+    return (f'<svg class="tile" viewBox="0 0 64 64" aria-hidden="true">{ig}<rect x="4" y="4" width="56" height="56" rx="15" fill="{bg}" stroke="#ffffff22" stroke-width="1.5"/>'
+            f'{tt}<g transform="translate(17 17) scale(1.25)"><path d="{LOGOS[kind]}" fill="#fff"/></g>'
+            f'<path d="M8 56 56 8" stroke="#000" stroke-width="9" stroke-linecap="round" opacity=".5"/>'
             f'<path d="M8 56 56 8" stroke="#ff4f2e" stroke-width="5" stroke-linecap="round"/></svg>')
 
-FLOAT = [("reel", "9%", "14%", -8, -1), ("auto", "6%", "44%", 6, -1), ("loop", "12%", "72%", -4, -1),
-         ("short", "86%", "15%", 8, 1), ("foryou", "88%", "45%", -6, 1), ("swipe", "83%", "73%", 5, 1)]
+FLOAT = [("instagram", "9%", "18%", -8, -1), ("tiktok", "11%", "62%", 6, -1),
+         ("youtubeshorts", "85%", "20%", 8, 1), ("facebook", "83%", "64%", -6, 1)]
+
+def shot(name, alt):
+    return f'<img src="/assets/shots/{name}.webp" alt="{alt}" width="540" height="1200" loading="lazy" decoding="async">'
 
 def _dev(cls, inner, tabs="", extra=""):
     return f'<div class="dev {cls}"{extra}><div class="notch"></div><div class="scr">{inner}{tabs}</div></div>'
@@ -51,16 +50,15 @@ def scr_feed(kind):
         return scr_video()
     return top + p + pb
 
-def ring(t, n=5):
-    left = (t + .5) / n * 100
-    return (f'<svg class="ring" style="left:{left:.0f}%;width:34%" viewBox="0 0 100 30" preserveAspectRatio="none">'
+def ring(pos):
+    left, top = pos
+    return (f'<svg class="ring" style="left:{left}%;top:{top}%;bottom:auto;width:30%;height:7%;transform:translate(-50%,-50%) rotate(-4deg)" viewBox="0 0 100 30" preserveAspectRatio="none">'
             '<path d="M8 18C10 5 80 2 92 12 99 20 70 29 40 28 15 27 2 20 12 8"/></svg>')
 
-REMOVES = [  # word, css (colour or g=gradient), screen, which tab gets circled
-    ("Reels", "g", "feed", 1),
-    ("Shorts", "#ff3b3b", "video", 1),
-    ("For You", "#14e0d8", "feed", 0),
-    ("Facebook Reels", "#4d7bff", "feed", 2),
+REMOVES = [  # word, colour (g = gradient), screenshot, alt, ring (left %, top %)
+    ("Reels", "g", "ig-reels-off", "Instagram on Android with Reelquit on: the Reels tab is crossed out and a pill says Reels are off", (30, 95)),
+    ("Shorts", "#ff3b3b", "yt-shorts-hidden", "YouTube on Android with Reelquit on: the Shorts tab is crossed out and a pill says Shorts hidden", (37.5, 95)),
+    ("For You", "#14e0d8", "tt-following", "TikTok on Android with Reelquit on: it opens on Following instead of For You", (77, 4.5)),
 ]
 
 IDEAS = [  # what ~2h21m a day back could be (worked out, not testimonials)
@@ -76,11 +74,11 @@ IDEAS = [  # what ~2h21m a day back could be (worked out, not testimonials)
 def body(plans_html, faq):
     fl = "".join(f'<span class="fl" style="left:{x};top:{y};--r:{r}deg;--dx:{d*260};animation-delay:-{i*0.8}s">{tile(k, "f"+str(i))}</span>'
                  for i, (k, x, y, r, d) in enumerate(FLOAT))
-    more = "".join(f'<span style="transition-delay:{i*.12}s">{tile(k, "m"+str(i))}</span>' for i, k in enumerate(["reel", "short", "auto", "foryou", "loop", "swipe"]))
+    more = "".join(f'<span style="transition-delay:{i*.12}s">{tile(k, "m"+str(i))}</span>' for i, k in enumerate(["instagram", "youtubeshorts", "tiktok", "facebook"]))
     rem_phones = "".join(
-        _dev("", scr_feed(s) + _tabs(t) + ring(t), extra=f' data-i="{i}" data-s="{"in" if i == 0 else "next"}"')
-        for i, (w, c, s, t) in enumerate(REMOVES))
-    rem_words = "|".join(f"{w}~{c}" for w, c, _s, _t in REMOVES)
+        _dev("shot", shot(s, alt) + ring(pos), extra=f' data-i="{i}" data-s="{"in" if i == 0 else "next"}"')
+        for i, (w, c, s, alt, pos) in enumerate(REMOVES))
+    rem_words = "|".join(f"{w}~{c}" for w, c, *_ in REMOVES)
     keep = ["Messages", "Stories", "Search", "Posting", "Friends' posts", "Group chats", "Subscriptions", "Comments", "Notifications", "Profiles"]
     where = ["Instagram", "YouTube", "Facebook", "TikTok", "Android 8+", "iPhone later"]
     lane = lambda xs: "".join(f"<span>{x}</span>" for x in xs * 2)
@@ -106,17 +104,13 @@ def body(plans_html, faq):
 
 <section class="fan" data-sticky="fan" aria-label="Reelquit on three screens">
 <div class="stick"><div class="row">
-{_dev("l", scr_chat() + _tabs())}
-{_dev("c", scr_home() + _tabs(None, 4))}
-{_dev("r", scr_video() + _tabs(1))}
+{_dev("l shot", shot("ig-reels-off", "Instagram with the Reels tab blocked by Reelquit"))}
+{_dev("c shot", shot("rq-home", "Reelquit home screen on Android: Protection is on"))}
+{_dev("r shot", shot("yt-shorts-hidden", "YouTube with Shorts hidden by Reelquit"))}
 </div>
 <svg class="arc" viewBox="0 0 1200 260" aria-hidden="true"><path id="arcp" d="M60 220 Q600 40 1140 220" fill="none"/><text text-anchor="middle"><textPath href="#arcp" startOffset="50%">Stop the scroll</textPath></text></svg>
 <h2 class="vh">Stop the scroll</h2>
 </div></section>
-
-<section class="pix" data-sticky="pix" aria-label="The feed has an end now">
-<div class="stick"><div class="card"><canvas width="320" height="180" data-pix></canvas><span class="mute">No sound needed</span></div></div>
-</section>
 
 <section class="rem" data-sticky="rem" data-words="{rem_words}" aria-labelledby="rem-h">
 <div class="stick">
@@ -125,33 +119,16 @@ def body(plans_html, faq):
 </div></section>
 
 <section class="more" data-reveal>
-<h2 class="h-dis">And whatever they invent next</h2>
+<h2 class="h-dis">One switch for every feed</h2>
 <div class="grid" aria-hidden="true">{more}</div>
-<p class="sub">Your apps. Minus the endless part.</p>
+<p class="sub">Instagram, YouTube, TikTok and Facebook. Minus the endless part.</p>
 </section>
-
-<section class="feed" data-sticky="feed" aria-label="Your feed, your rules">
-<div class="stick"><div class="card">
-<div class="say"><span>Your <em>feed</em>,<br>your rules</span></div>
-<div class="ph"><div class="reel"><div class="sw"></div><div class="side"><i></i><i></i><i></i></div></div>
-<div class="clean"><div class="sx-st"><i></i><i></i><i></i><i></i></div><div class="sx-chat"><i></i><span><div class="sx-line"></div><div class="sx-line s"></div></span></div><div class="sx-post b" style="height:12em"></div><div class="sx-line"></div><div class="sx-line s"></div><div class="sx-chat"><i></i><span><div class="sx-line"></div></span></div></div></div>
-<div class="togs"><div class="tg" data-k="1">Block Reels<i></i></div><div class="tg" data-k="2">Block Explore<i></i></div><div class="tg" data-k="3">Block suggested posts<i></i></div></div>
-<div class="blob"></div>
-</div></div></section>
 
 <section class="mq" aria-labelledby="mq-h">
 <h2 id="mq-h">Everything you actually opened the app for<br>keeps working.</h2>
 <div class="lane"><div class="run">{lane(keep)}</div></div>
 <div class="lane b"><div class="run">{lane(where)}</div></div>
 </section>
-
-<section class="flip" data-sticky="flip" aria-labelledby="flip-h">
-<div class="stick">
-<h2 class="h-dis" id="flip-h">Reelquit is coming<br><span class="grad2">to iPhone.</span></h2>
-<p>Android first. The iPhone version is in the works, with the same blocking, scroll time and Sleep Mode.</p>
-<div class="dev"><div class="back"><span class="cam"></span></div><div class="face"><div class="scr" style="inset:5px">{scr_home()}</div></div></div>
-<span class="btn-soon">Coming soon</span>
-</div></section>
 
 <section class="lit" data-sticky="lit" aria-label="How much time the feed takes">
 <div class="stick"><div>

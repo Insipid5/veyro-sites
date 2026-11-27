@@ -19,3 +19,8 @@ Same structure and motion. Our own words, art and logo. No third-party logos, no
 | 12 | Hand-drawn globe, "Less scrolling. More of your world.", store badges | Chalk-drawn sunrise over hills, "Less feed. / More life.", Get notified |
 | 13 | Research quotes on a curved carousel | Curved carousel of "what 2 hours a day back could be" (books, runs, calls home), worked out, not testimonials |
 | 14 | Dark footer, big faded logo | Same, big faded mark |
+
+## Changes 2026-11-27 (Filip's review)
+- Removed: #4 pixel video card, #7 zoom-into-video card, #9 "Coming to iPhone".
+- Hero and "One switch for every feed" use the real Instagram, YouTube Shorts, TikTok and Facebook logos (Simple Icons, CC0), crossed out. Only apps Reelquit actually covers.
+- The 3 hero phones and the "Reelquit removes" phones are real emulator screenshots of 0.9.9 (other people's photos and ads blurred; Reelquit's own pills left sharp). Files: reelsblocker/assets/shots/.
