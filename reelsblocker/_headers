@@ -1,6 +1,16 @@
+/assets/shots/*
+  Cache-Control: public, max-age=31536000, immutable
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
-/assets/*
+/assets/site.css
+  Cache-Control: public, max-age=3600
+/assets/home.css
+  Cache-Control: public, max-age=3600
+/assets/site.js
+  Cache-Control: public, max-age=3600
+/assets/home.js
+  Cache-Control: public, max-age=3600
+/assets/brand/*
   Cache-Control: public, max-age=3600
 /*
   X-Content-Type-Options: nosniff

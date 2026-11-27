@@ -197,3 +197,7 @@
 .irow figcaption b{display:block;color:var(--fg);font-size:1.1rem;margin-bottom:4px}
 .irow figure:nth-child(even){transform:translateY(40px)}
 @media (max-width:820px){.irow{grid-template-columns:repeat(2,1fr)}.irow figure:nth-child(even){transform:none}}
+/* a11y contrast */
+.lit .wd{color:#74736c}
+.mq .run{color:#8f8e88}.mq .lane.b .run{color:#85847e}
+.home .bw{background:#111}

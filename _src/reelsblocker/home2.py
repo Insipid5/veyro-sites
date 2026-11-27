@@ -20,7 +20,8 @@ FLOAT = [("instagram", "9%", "18%", -8, -1), ("tiktok", "11%", "62%", 6, -1),
          ("youtubeshorts", "85%", "20%", 8, 1), ("facebook", "83%", "64%", -6, 1)]
 
 def shot(name, alt):
-    return f'<img src="/assets/shots/{name}.webp" alt="{alt}" width="810" height="1800" loading="lazy" decoding="async">'
+    return (f'<img src="/assets/shots/{name}-405.webp" srcset="/assets/shots/{name}-405.webp 405w, /assets/shots/{name}.webp 810w" '
+            f'sizes="(max-width:720px) 60vw, 290px" alt="{alt}" width="810" height="1800" loading="lazy" decoding="async">')
 
 def _dev(cls, inner, tabs="", extra=""):
     return f'<div class="dev {cls}"{extra}><div class="notch"></div><div class="scr">{inner}{tabs}</div></div>'
@@ -112,7 +113,7 @@ def body(plans_html, faq):
 <h2 class="vh">Stop the scroll</h2>
 </div></section>
 
-<section class="rem" data-sticky="rem" data-words="{rem_words}" aria-labelledby="rem-h">
+<section class="rem" id="features" data-sticky="rem" data-words="{rem_words}" aria-labelledby="rem-h">
 <div class="stick">
 <h2 class="h-dis" id="rem-h">Reelquit removes <span class="w">Reels</span></h2>
 <div class="stage">{rem_phones}</div>
@@ -148,7 +149,38 @@ def body(plans_html, faq):
 <p class="src">Based on GWI data in DataReportal's Digital 2025 report. <a href="/calculator/">See your own number.</a></p>
 </div></div></section>
 
-<section class="blk" id="features" aria-labelledby="calc-h"><div class="wrap">
+
+<section class="blk facts2" aria-labelledby="bk-h"><div class="wrap">
+<div class="section-head"><h2 class="d2" id="bk-h">What Reelquit blocks, and what keeps working</h2>
+<p class="lead">Reelquit is an Android app that blocks the endless short-video feeds inside Instagram, YouTube, TikTok and Facebook. The rest of each app keeps working.</p></div>
+<table class="bw"><caption class="vh">What Reelquit blocks and what keeps working in each app</caption>
+<thead><tr><th scope="col">App</th><th scope="col">Blocked</th><th scope="col">Keeps working</th></tr></thead><tbody>
+<tr><th scope="row">Instagram</th><td data-label="Blocked" class="no">Reels, Explore, suggested posts</td><td data-label="Keeps working">Messages, stories, posts from people you follow, search, posting</td></tr>
+<tr><th scope="row">YouTube</th><td data-label="Blocked" class="no">Shorts</td><td data-label="Keeps working">Regular videos, subscriptions, search</td></tr>
+<tr><th scope="row">TikTok</th><td data-label="Blocked" class="no">For You</td><td data-label="Keeps working">Following, messages, search, posting</td></tr>
+<tr><th scope="row">Facebook</th><td data-label="Blocked" class="no">Reels</td><td data-label="Keeps working">Posts from friends, groups, search, posting</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="blk" aria-labelledby="how-h"><div class="wrap">
+<div class="section-head"><h2 class="d2" id="how-h">Set it up once. Then just use your phone.</h2></div>
+<ol class="steps">
+<li><h3>Turn on protection</h3><p>Allow Reelquit's Accessibility service. It takes about a minute, and it is what lets Reelquit recognise the feed screens.</p></li>
+<li><h3>Choose what goes</h3><p>Pick the apps to protect. Block the feed completely, or keep a few minutes of scroll time a day that you start yourself.</p></li>
+<li><h3>Use your apps as usual</h3><p>Open Instagram to answer a friend. The chat opens. The Reels feed does not. A video a friend sends you still plays.</p></li>
+</ol>
+</div></section>
+
+<section class="blk" aria-labelledby="priv-h"><div class="wrap">
+<div class="section-head"><h2 class="d2" id="priv-h">It looks at screens, not at you.</h2></div>
+<div class="pgrid">
+<div><h3>On your phone, in memory</h3><p>Reelquit uses Android's Accessibility service only to recognise the feed screens in the apps you protect. The check happens on your phone.</p></div>
+<div><h3>Never saved, never sent</h3><p>Your messages, passwords and photos are never stored or sent anywhere.</p></div>
+<div><h3>No account</h3><p>No sign-up, no name, no email. Settings and stats stay on your phone.</p></div>
+<div><h3>In plain words</h3><p>Every detail is in the <a href="/en/privacy/">Privacy Policy</a>.</p></div>
+</div></div></section>
+
+<section class="blk" id="calc" aria-labelledby="calc-h"><div class="wrap">
 <div class="section-head"><h2 class="d2" id="calc-h">What does your scroll add up to?</h2></div>
 {calc_widget(False, 45)}
 </div></section>
