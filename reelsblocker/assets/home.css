@@ -186,3 +186,14 @@
 .rem .dev{width:clamp(210px,23vw,290px)}
 .rem .stick{padding-top:12svh}
 .rem .stage{align-items:start;padding-top:4svh}
+/* inside reelquit */
+.inside{padding:10vh 0;text-align:center}
+.inside h2{font-size:clamp(2.3rem,5.6vw,4.8rem);margin:0}
+.inside .sub{color:var(--dim);margin:12px 0 7vh}
+.irow{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,34px);align-items:start}
+.irow figure{margin:0}
+.irow .dev{position:relative;bottom:auto;width:100%;max-width:270px;margin:0 auto}
+.irow figcaption{margin-top:18px;font-size:.95rem;color:var(--dim);line-height:1.4}
+.irow figcaption b{display:block;color:var(--fg);font-size:1.1rem;margin-bottom:4px}
+.irow figure:nth-child(even){transform:translateY(40px)}
+@media (max-width:820px){.irow{grid-template-columns:repeat(2,1fr)}.irow figure:nth-child(even){transform:none}}

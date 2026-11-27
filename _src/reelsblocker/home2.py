@@ -20,7 +20,7 @@ FLOAT = [("instagram", "9%", "18%", -8, -1), ("tiktok", "11%", "62%", 6, -1),
          ("youtubeshorts", "85%", "20%", 8, 1), ("facebook", "83%", "64%", -6, 1)]
 
 def shot(name, alt):
-    return f'<img src="/assets/shots/{name}.webp" alt="{alt}" width="540" height="1200" loading="lazy" decoding="async">'
+    return f'<img src="/assets/shots/{name}.webp" alt="{alt}" width="810" height="1800" loading="lazy" decoding="async">'
 
 def _dev(cls, inner, tabs="", extra=""):
     return f'<div class="dev {cls}"{extra}><div class="notch"></div><div class="scr">{inner}{tabs}</div></div>'
@@ -56,9 +56,9 @@ def ring(pos):
             '<path d="M8 18C10 5 80 2 92 12 99 20 70 29 40 28 15 27 2 20 12 8"/></svg>')
 
 REMOVES = [  # word, colour (g = gradient), screenshot, alt, ring (left %, top %)
-    ("Reels", "g", "ig-reels-off", "Instagram on Android with Reelquit on: the Reels tab is crossed out and a pill says Reels are off", (30, 95)),
-    ("Shorts", "#ff3b3b", "yt-shorts-hidden", "YouTube on Android with Reelquit on: the Shorts tab is crossed out and a pill says Shorts are off", (37.5, 95.5)),
-    ("For You", "#14e0d8", "tt-following", "TikTok on Android with Reelquit on: it opens on Following instead of For You", (75, 6.4)),
+    ("Reels", "g", "ig-reels-off-2", "Instagram on Android with Reelquit on: the Reels tab is crossed out and a pill says Reels are off", (30, 95)),
+    ("Shorts", "#ff3b3b", "yt-shorts-off-2", "YouTube on Android with Reelquit on: the Shorts tab is crossed out and a pill says Shorts are off", (37.5, 95.5)),
+    ("For You", "#14e0d8", "tt-following-2", "TikTok on Android with Reelquit on: it opens on Following instead of For You", (75, 6.4)),
 ]
 
 IDEAS = [  # what ~2h21m a day back could be (worked out, not testimonials)
@@ -104,9 +104,9 @@ def body(plans_html, faq):
 
 <section class="fan" data-sticky="fan" aria-label="Reelquit on three screens">
 <div class="stick"><div class="row">
-{_dev("l shot", shot("ig-reels-off", "Instagram with the Reels tab blocked by Reelquit"))}
-{_dev("c shot", shot("rq-home", "Reelquit home screen on Android: Protection is on"))}
-{_dev("r shot", shot("yt-shorts-hidden", "YouTube with Shorts turned off by Reelquit"))}
+{_dev("l shot", shot("ig-reels-off-2", "Instagram with the Reels tab blocked by Reelquit"))}
+{_dev("c shot", shot("rq-home-2", "Reelquit home screen on Android: Protection is on"))}
+{_dev("r shot", shot("yt-shorts-off-2", "YouTube with Shorts turned off by Reelquit"))}
 </div>
 <svg class="arc" viewBox="0 0 1200 260" aria-hidden="true"><path id="arcp" d="M60 220 Q600 40 1140 220" fill="none"/><text text-anchor="middle"><textPath href="#arcp" startOffset="50%">Stop the scroll</textPath></text></svg>
 <h2 class="vh">Stop the scroll</h2>
@@ -123,6 +123,17 @@ def body(plans_html, faq):
 <div class="grid" aria-hidden="true">{more}</div>
 <p class="sub">Instagram, YouTube, TikTok and Facebook. Minus the endless part.</p>
 </section>
+
+
+<section class="inside" aria-labelledby="in-h"><div class="wrap">
+<h2 class="h-dis" id="in-h">Inside Reelquit</h2>
+<p class="sub">Real screens from the app on Android.</p>
+<div class="irow">
+<figure>{_dev("shot", shot("rq-limits-2", "Reelquit Limits: daily Reels allowance set to No Reels, Lower slowly, app limits"))}<figcaption><b>Limits</b>No Reels, or a few minutes a day you start yourself.</figcaption></figure>
+<figure>{_dev("shot", shot("rq-focus-2", "Reelquit Focus: a 30 minute focus session ready to start"))}<figcaption><b>Focus</b>Block the apps you pick for 15 to 60 minutes.</figcaption></figure>
+<figure>{_dev("shot", shot("rq-stats-2", "Reelquit Stats: Reels attempts blocked today, suggested posts hidden, time saved, streak"))}<figcaption><b>Stats</b>Reels blocked, posts hidden, time saved.</figcaption></figure>
+<figure>{_dev("shot", shot("rq-profile-2", "Reelquit Profile: days within limit this week and milestones"))}<figcaption><b>Profile</b>Days within your limit and milestones.</figcaption></figure>
+</div></div></section>
 
 <section class="mq" aria-labelledby="mq-h">
 <h2 id="mq-h">Everything you actually opened the app for<br>keeps working.</h2>
