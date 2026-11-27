@@ -23,7 +23,7 @@ h1{font-size:clamp(38px,6vw,60px);line-height:1.04;letter-spacing:-.035em;margin
 .badge{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 22px;font-weight:600;text-decoration:none}
 .badge small{display:block;font-weight:400;opacity:.7;font-size:12px}
 .note{font-size:14px;color:var(--muted);margin-top:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:24px 0 56px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:24px 0 56px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
 .card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em}
 .card p{margin:0;color:var(--muted);font-size:15px}
@@ -35,7 +35,7 @@ h1{font-size:clamp(38px,6vw,60px);line-height:1.04;letter-spacing:-.035em;margin
 .privacy p{margin:0 0 12px;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
 footer a{margin-right:18px}
-@media(max-width:700px){.privacy{grid-template-columns:1fr}nav a{margin-left:14px}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.privacy{grid-template-columns:1fr}nav a{margin-left:14px}}
 </style>
 </head>
 <body>
