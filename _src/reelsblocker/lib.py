@@ -8,8 +8,8 @@ SITE = "https://reelsblocker.app"
 NAME = "Reelquit"
 MAIL = "support@reelsblocker.app"
 NOTIFY = "mailto:support@reelsblocker.app?subject=Notify%20me"
-DATE = "2026-11-27"
-DATE_H = "27 November 2026"
+DATE = "2026-11-30"
+DATE_H = "30 November 2026"
 OG = SITE + "/og.png"
 
 def esc(s):
@@ -41,9 +41,10 @@ def ic(name, cls=""):
     return f'<svg{c} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 
 # ---------- logo: phone outline cut by a coral stop bar ----------
-MARK = ('<svg class="mk" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
-        '<rect x="15" y="9" width="18" height="30" rx="5.5" fill="none" stroke="currentColor" stroke-width="4"/>'
-        '<rect x="9" y="21.5" width="30" height="5.5" rx="2.75" fill="#ff4f2e"/></svg>')
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(__file__))
+from brand import glyph_svg as _glyph
+MARK = _glyph(cls="mk")
 
 def wordmark(cls="wm", label=None):
     return f'<span class="{cls}">{MARK}<span class="wt">reelquit</span></span>'

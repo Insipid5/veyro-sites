@@ -401,7 +401,7 @@ Key facts:
     open(os.path.join(OUT, "site.webmanifest"), "w").write(
         '{"name":"Reelquit","short_name":"Reelquit","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"/favicon.svg","sizes":"any","type":"image/svg+xml"}],"theme_color":"#000000","background_color":"#000000","display":"browser"}\n')
     import brand
-    brand.build()  # mark, wordmark, lockup, favicons, icons, Android pack
+    brand.build()  # E2 mark, favicons, icons, Android pack
 
 if __name__ == "__main__":
     home(); calculator(); pricing(); guides_index()
