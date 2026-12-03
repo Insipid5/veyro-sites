@@ -18,6 +18,7 @@ Key facts:
 
 ## Pages
 - [Home](https://reelsblocker.app/): overview, features, FAQ
+- Landing pages per market: [English](https://reelsblocker.app/en/), [Deutsch: Reels blockieren](https://reelsblocker.app/de/) (Germany, Austria, Switzerland), [Français : bloquer les Reels](https://reelsblocker.app/fr/) (France, Belgium, Switzerland), [Svenska: blockera Reels](https://reelsblocker.app/sv/) (Sweden)
 - [Pricing](https://reelsblocker.app/pricing/): plans, trial terms, billing and refund FAQ
 - [Screen-time calculator](https://reelsblocker.app/calculator/): minutes a day to hours a year
 - [For students](https://reelsblocker.app/for/students/)

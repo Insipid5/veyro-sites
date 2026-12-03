@@ -10,6 +10,8 @@
   Cache-Control: public, max-age=3600
 /assets/home.js
   Cache-Control: public, max-age=3600
+/assets/market.css
+  Cache-Control: public, max-age=3600
 /assets/brand/*
   Cache-Control: public, max-age=3600
 /*

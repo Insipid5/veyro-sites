@@ -164,6 +164,7 @@ def footer():
 <div><h2>Support</h2><ul><li><a href="/en/support/">Help &amp; FAQ</a></li><li><a href="/contact/">Contact</a></li><li><a href="/refunds/">Refunds</a></li><li><a href="/about/">About Veyro</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="/en/privacy/">Privacy Policy</a></li><li><a href="/en/terms/">Terms of Use</a></li><li><a href="/en/privacy/#s12">Delete your data</a></li></ul></div>
 </div>
+<p class="langs mk-langs">Reelquit in <a href="/en/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/sv/" hreflang="sv" lang="sv">Svenska</a></p>
 <div class="legal-line"><span>© 2026 Veyro. Reelquit is not affiliated with Meta, Google, TikTok or ByteDance. Instagram, YouTube, Facebook and TikTok are trademarks of their owners.</span><span class="langs" aria-label="Legal pages in other languages">Legal pages in <a href="/de/privacy/" hreflang="de" lang="de">Deutsch</a><a href="/sv/privacy/" hreflang="sv" lang="sv">Svenska</a><a href="/fr/privacy/" hreflang="fr" lang="fr">Français</a></span></div>
 </div></footer>'''
 
@@ -213,21 +214,21 @@ def smart(body):
         parts[i] = t
     return "".join(parts)
 
-def page(path, title, desc, body, ld=None, og_type="website", home=False):
+def page(path, title, desc, body, ld=None, og_type="website", home=False, lang="en", head_extra="", hdr=None, ftr=None, extra_css=None, quotes=True):
     HOMECSS = f'<link rel="stylesheet" href="/assets/home.css?v={V("home.css")}">'
     HOMEJS = f'<script src="/assets/home.js?v={V("home.js")}" defer></script>'
-    body = smart(body)
+    body = smart(body) if quotes else body
     url = SITE + path
     graph = [org()] + (ld or [])
     ldj = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f'''<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{head_extra}
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Reelquit">
@@ -249,17 +250,17 @@ def page(path, title, desc, body, ld=None, og_type="website", home=False):
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v={V('site.css')}">{HOMECSS if home else ''}
+<link rel="stylesheet" href="/assets/site.css?v={V('site.css')}">{HOMECSS if home else ''}{f'<link rel="stylesheet" href="/assets/{extra_css}?v={V(extra_css)}">' if extra_css else ''}
 <script>{THEME_JS}</script>
 <script type="application/ld+json">{ldj}</script>
 </head>
 <body{' class="home"' if home else ''}>
 <!--email_off-->
-{header(path)}
+{hdr if hdr is not None else header(path)}
 <main id="main">
 {body}
 </main>
-{footer()}
+{ftr if ftr is not None else footer()}
 <!--/email_off-->
 <script src="/assets/site.js?v={V('site.js')}" defer></script>{HOMEJS if home else ''}
 </body>
