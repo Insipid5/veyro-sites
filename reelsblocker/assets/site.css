@@ -407,3 +407,10 @@ main#main{padding-top:86px}
 @media (max-width:720px){.top{top:8px}.top .wrap{margin:0 8px;padding:0 6px 0 14px}}
 
 .mk-langs{margin:36px 0 0;font-size:.92rem}
+
+/* 2026-12-04 seo-1: real app screenshots inside guides */
+.shots{display:flex;flex-wrap:wrap;gap:20px;margin:1.8em 0}
+.shot{margin:0;flex:1 1 200px;max-width:260px}
+.shot img{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);background:var(--card)}
+.shot figcaption{font-size:.9rem;line-height:1.45;color:var(--muted);margin-top:10px}
+@media (max-width:520px){.shots{gap:14px}.shot{flex-basis:calc(50% - 7px)}}

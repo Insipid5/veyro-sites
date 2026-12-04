@@ -28,6 +28,14 @@ Key facts:
 
 ## Guides
 - [How to block Instagram Reels on Android (and keep your DMs)](https://reelsblocker.app/guides/block-instagram-reels-android/): Instagram has no setting to turn off Reels. Here are the free Android options, what each really does, and how to block Reels and Explore while keeping your messages.
-- [How to turn off YouTube Shorts on Android](https://reelsblocker.app/guides/turn-off-youtube-shorts-android/): YouTube has no permanent switch for Shorts. Here are the free settings that reduce them, Android's own tools, and how to block Shorts while keeping regular YouTube.
+- [How to turn off YouTube Shorts on Android](https://reelsblocker.app/guides/turn-off-youtube-shorts-android/): YouTube now lets you set the Shorts feed limit to 0 minutes. Here is how, what it still lets through, and how to block Shorts fully while keeping regular YouTube.
 - [How to stop TikTok's For You feed from taking over](https://reelsblocker.app/guides/stop-tiktok-for-you-feed/): TikTok has no setting to turn off For You. Here's what TikTok's own limits, feed resets and Android's tools can do, and how to block For You while keeping messages.
 - [Screen-time limits vs. blocking the feed: what actually works](https://reelsblocker.app/guides/screen-time-limits-vs-blocking/): Screen-time limits cap a whole app; feed blocking removes only the endless scroll. How they differ, why limits often leak, and how to combine both on Android.
+- [SocialLite alternative for Android: Reelquit vs SocialLite](https://reelsblocker.app/guides/sociallite-alternative-android/): Reelquit and SocialLite both remove Reels and Shorts and keep your DMs. A fair comparison of apps covered, phones, price and trial, using each app's own facts.
+- [Reels addiction: why you can't stop scrolling, and what helps](https://reelsblocker.app/guides/reels-addiction/): Why short-video feeds are so hard to put down, what a 2025 review of 71 studies found, and five practical steps to stop scrolling Reels and Shorts.
+- [How to hide Reels on Facebook for Android](https://reelsblocker.app/guides/hide-facebook-reels-android/): Facebook has no setting to turn off Reels. Here's how to see fewer for free, stop autoplay, and block Facebook Reels on Android while groups keep working.
+- [Digital minimalism on Android: a practical setup](https://reelsblocker.app/guides/digital-minimalism-android/): Digital minimalism without a dumb phone: a step-by-step Android setup for a quiet home screen, people-only notifications, no endless feeds and calmer nights.
+
+## Deutsch
+- [SocialLite-Alternative für Android: Reelquit im Vergleich](https://reelsblocker.app/de/ratgeber/sociallite-alternative/): Reelquit und SocialLite entfernen beide Reels und Shorts und lassen deine DMs in Ruhe. Ein fairer Vergleich: Apps, Handys, Preis und Testzeitraum.
+- [Reels-Sucht: Warum du nicht aufhören kannst und was hilft](https://reelsblocker.app/de/ratgeber/reels-sucht/): Warum Kurzvideo-Feeds so schwer wegzulegen sind, was eine Übersicht über 71 Studien zeigt und fünf Schritte, mit denen du weniger Reels und Shorts schaust.

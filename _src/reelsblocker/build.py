@@ -7,7 +7,38 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import *
 from guides import ARTICLES
+from posts import POSTS_EN, POSTS_DE
 import markets
+
+for _a in ARTICLES:
+    if _a["path"] == "/guides/turn-off-youtube-shorts-android/":
+        _a["modified"] = "2026-12-04"  # YouTube's 0-minute Shorts feed limit added
+ARTICLES = ARTICLES + POSTS_EN
+ALL_POSTS = ARTICLES + POSTS_DE
+
+MONTHS = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+          "de": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]}
+def human_date(d, lang="en"):
+    y, m, day = d.split("-")
+    return f"{int(day)} {MONTHS[lang][int(m) - 1]} {y}" if lang == "en" else f"{int(day)}. {MONTHS[lang][int(m) - 1]} {y}"
+
+AL = {
+    "en": dict(home=("Home", "/"), section=("Guides", "/guides/"), by="By Veyro team", pub="Published", upd="Updated", read="min read",
+               short="Short answer", toc="On this page", faq="FAQ",
+               note='App menus change often. If a step here no longer matches your phone, <a href="/contact/">tell us</a> and we\'ll update the guide.',
+               cta=None),
+    "de": dict(home=("Start", "/de/"), section=None, by="Von Veyro", pub="Veröffentlicht", upd="Aktualisiert", read="Min. Lesezeit",
+               short="Kurz gesagt", toc="Auf dieser Seite", faq="Häufige Fragen",
+               note=f'App-Menüs ändern sich oft. Passt ein Schritt nicht mehr zu deinem Handy? <a href="mailto:{MAIL}">Schreib uns</a>, dann passen wir den Ratgeber an.',
+               cta=("Reelquit, sobald es bei Google Play ist", "Kostenlos testen beim Jahresabo. Kein Konto nötig. Eine E-Mail, wenn es live ist, sonst nichts.")),
+}
+
+def market_chrome(lang):
+    """Header and footer of the market pages, with in-page anchors pointed back at /<lang>/."""
+    c = dict(markets.C[lang])
+    fix = lambda items: [(("/" + lang + "/" + h) if h.startswith("#") else h, t) for h, t in items]
+    c["nav"] = fix(c["nav"]); c["foot_app"] = fix(c["foot_app"])
+    return markets.header(lang, c), markets.footer(lang, c)
 
 OUT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "reelsblocker"))
 DATAREPORTAL = "https://datareportal.com/reports/digital-2025-global-overview-report"
@@ -126,32 +157,50 @@ def guides_index():
                            "Step-by-step guides to blocking Instagram Reels, turning off YouTube Shorts, taming TikTok's For You feed and choosing between limits and blocking.", body, ld))
 
 def article(a):
-    crumbs = [("Home", "/"), ("Guides", "/guides/"), (a["short"], a["path"])]
+    lang = a.get("lang", "en"); L = AL[lang]
+    crumbs = [L["home"]] + ([L["section"]] if L["section"] else []) + [(a["short"], a["path"])]
     toc = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in a["toc"])
     faqs = a["faq"]
+    pub = a.get("date", DATE); mod = a.get("modified", pub)
+    dates = f'<span>{L["pub"]} <time datetime="{pub}">{human_date(pub, lang)}</time></span>'
+    if mod != pub:
+        dates += f'<span>{L["upd"]} <time datetime="{mod}">{human_date(mod, lang)}</time></span>'
+    cta = cta_box(*L["cta"]).replace(">Get notified</a>", ">Benachrichtigen</a>") if L["cta"] else cta_box()
     body = f'''<div class="wrap">
 <header class="phead">{crumbs_html(crumbs)}<h1 class="d1" style="max-width:22ch;font-size:clamp(2.1rem,4.8vw,3.6rem);line-height:1.02">{esc(a["title"])}</h1>
-<p class="byline"><span>By Veyro team</span><span>Published <time datetime="{DATE}">{DATE_H}</time></span><span>{a["mins"]} min read</span></p></header>
-<div class="answer"><h2>Short answer</h2><p>{a["answer"]}</p></div>
+<p class="byline"><span>{L["by"]}</span>{dates}<span>{a["mins"]} {L["read"]}</span></p></header>
+<div class="answer"><h2>{L["short"]}</h2><p>{a["answer"]}</p></div>
 <div class="article">
-<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol>{toc}<li><a href="#faq">FAQ</a></li></ol></nav>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">{L["toc"]}</h2><ol>{toc}<li><a href="#faq">{L["faq"]}</a></li></ol></nav>
 <article class="prose">
 {a["body"]}
-{cta_box()}
-<h2 id="faq">FAQ</h2>
+{cta}
+<h2 id="faq">{L["faq"]}</h2>
 {faq_html(faqs)}
-<p class="small" style="margin-top:32px">App menus change often. If a step here no longer matches your phone, <a href="/contact/">tell us</a> and we'll update the guide.</p>
+<p class="small" style="margin-top:32px">{L["note"]}</p>
 </article></div></div>'''
+    shots = [SITE + f"/assets/shots/{n}-2.webp" for n in a.get("shots", [])]
     ld = [crumbs_ld(crumbs),
-          {"@type": "Article", "headline": a["title"], "description": a["desc"], "datePublished": DATE, "dateModified": DATE,
-           "author": {"@type": "Organization", "name": "Veyro team", "url": SITE + "/about/"}, "publisher": {"@id": SITE + "/#org"},
-           "mainEntityOfPage": SITE + a["path"], "image": OG, "inLanguage": "en"},
+          {"@type": "Article", "@id": SITE + a["path"] + "#article", "headline": a["title"], "description": a["desc"],
+           "datePublished": pub, "dateModified": mod, "inLanguage": lang,
+           "author": {"@type": "Organization", "name": "Veyro", "url": SITE + "/about/"}, "publisher": {"@id": SITE + "/#org"},
+           "mainEntityOfPage": SITE + a["path"], "image": [OG] + shots,
+           "about": {"@type": "MobileApplication", "@id": SITE + "/#app", "name": "Reelquit: Block Reels & Shorts"}},
           faq_ld(faqs)]
     if a.get("howto"):
         name, steps = a["howto"]
         ld.append({"@type": "HowTo", "name": name, "step": [{"@type": "HowToStep", "position": i + 1, "name": s[0], "text": s[1]} for i, s in enumerate(steps)]})
+    head = f'\n<meta property="article:published_time" content="{pub}">\n<meta property="article:modified_time" content="{mod}">'
+    if a.get("alts"):
+        group = {lang: a["path"], **a["alts"]}
+        head += "".join(f'\n<link rel="alternate" hreflang="{l}" href="{SITE}{p}">' for l, p in sorted(group.items()))
+        head += f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{group.get("en", a["path"])}">'
     t = a["title"] + " | Reelquit" if len(a["title"]) <= 55 else a["title"]
-    write(a["path"], page(a["path"], t, a["desc"], body, ld, "article"))
+    kw = {}
+    if lang != "en":
+        hdr, ftr = market_chrome(lang)
+        kw = dict(lang=lang, hdr=hdr, ftr=ftr, extra_css="market.css", quotes=False)
+    write(a["path"], page(a["path"], t, a["desc"], body, ld, "article", head_extra=head, **kw))
 
 # ---------------- AUDIENCES ----------------
 def students():
@@ -306,6 +355,7 @@ LEGAL_DESC = {
            "terms": "Conditions d’utilisation de l’app Android Reelquit : abonnement et essai via Google Play, résiliation, remboursement, droit de rétractation et tes droits.",
            "support": "Aide et FAQ de Reelquit : activer le blocage, Accessibilité, réglages de batterie, résiliation, remboursement et suppression de tes données."},
 }
+LEGAL_MOD = {"privacy": "2026-12-02"}  # privacy policy revised 2026-12-02 (PostHog line)
 OG_LOCALE = {"en": "en_US", "de": "de_DE", "sv": "sv_SE", "fr": "fr_FR"}
 
 def legal_pages():
@@ -324,7 +374,7 @@ def legal_pages():
             alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}/en/{kind}/">\n'
             graph = [org(), {"@type": "WebPage", "@id": url, "name": title, "url": url, "inLanguage": l,
                              "isPartOf": {"@type": "WebSite", "@id": SITE + "/#site", "name": "Reelquit", "url": SITE + "/"},
-                             "publisher": {"@id": SITE + "/#org"}, "dateModified": DATE}]
+                             "publisher": {"@id": SITE + "/#org"}, "dateModified": LEGAL_MOD.get(kind, DATE)}]
             if kind == "support":
                 qa = _re.findall(r"<details><summary>(.*?)</summary>(.*?)</details>", h, _re.S)
                 clean = lambda s: _re.sub(r"\s+", " ", html.unescape(_re.sub(r"<[^>]+>", "", s))).strip()
@@ -351,8 +401,17 @@ LEGAL = ["privacy", "terms", "support"]
 
 def meta_files():
     urls = []
-    for p in PAGES:
-        urls.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{DATE}</lastmod></url>")
+    posts = {a["path"]: a for a in ALL_POSTS}
+    for p in PAGES + [a["path"] for a in POSTS_DE]:
+        a = posts.get(p)
+        if not a:
+            urls.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{DATE}</lastmod></url>"); continue
+        alts = ""
+        if a.get("alts"):
+            group = {a.get("lang", "en"): p, **a["alts"]}
+            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{q}"/>' for l, q in sorted(group.items()))
+            alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{group.get("en", p)}"/>'
+        urls.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{a.get('modified', a.get('date', DATE))}</lastmod>{alts}</url>")
     m_alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{l}/"/>' for l in markets.LANGS)
     m_alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/en/"/>'
     for l in markets.LANGS:
@@ -369,6 +428,7 @@ def meta_files():
     rb = "# Content-Signal: https://contentsignals.org/\nUser-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {SITE}/sitemap.xml\n"
     open(os.path.join(OUT, "robots.txt"), "w").write(rb)
     g = "\n".join(f"- [{a['title']}]({SITE}{a['path']}): {a['desc']}" for a in ARTICLES)
+    gde = "\n".join(f"- [{a['title']}]({SITE}{a['path']}): {a['desc']}" for a in POSTS_DE)
     llms = f"""# Reelquit
 
 > Reelquit ("Reelquit: Block Reels & Shorts") is an Android app by Veyro that blocks short-video feeds (Instagram Reels, Explore and suggested posts; YouTube Shorts; Facebook Reels; TikTok's For You) while messages, stories, search, posting and posts from people you follow keep working.
@@ -399,6 +459,9 @@ Key facts:
 
 ## Guides
 {g}
+
+## Deutsch
+{gde}
 """
     open(os.path.join(OUT, "llms.txt"), "w").write(llms)
     os.makedirs(os.path.join(OUT, ".well-known"), exist_ok=True)
@@ -412,7 +475,7 @@ Key facts:
 
 if __name__ == "__main__":
     home(); calculator(); pricing(); guides_index()
-    for a in ARTICLES: article(a)
+    for a in ALL_POSTS: article(a)
     markets.build(write)
     students(); parents(); about(); contact(); refunds(); notfound(); legal_pages(); meta_files()
     print("built", len(PAGES) + 1, "pages into", OUT)

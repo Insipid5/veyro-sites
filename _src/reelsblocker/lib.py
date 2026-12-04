@@ -139,6 +139,8 @@ GUIDES = [
     ("/guides/turn-off-youtube-shorts-android/", "How to turn off YouTube Shorts on Android"),
     ("/guides/stop-tiktok-for-you-feed/", "How to stop TikTok's For You feed from taking over"),
     ("/guides/screen-time-limits-vs-blocking/", "Screen-time limits vs. blocking the feed: what actually works"),
+    ("/guides/reels-addiction/", "Reels addiction: why you can't stop scrolling, and what helps"),
+    ("/guides/sociallite-alternative-android/", "SocialLite alternative for Android: Reelquit vs SocialLite"),
 ]
 
 def header(path):
@@ -155,7 +157,7 @@ def header(path):
 
 def footer():
     g = "".join(f'<li><a href="{h}">{short}</a></li>'
-                for (h, _t), short in zip(GUIDES, ["Block Instagram Reels", "Turn off YouTube Shorts", "Stop TikTok For You", "Limits vs. blocking"]))
+                for (h, _t), short in zip(GUIDES, ["Block Instagram Reels", "Turn off YouTube Shorts", "Stop TikTok For You", "Limits vs. blocking", "Reels addiction", "SocialLite alternative"]))
     return f'''<footer class="foot"><div class="wrap">
 <div class="fgrid">
 <div class="fbrand"><a class="brand" href="/" aria-label="Reelquit home">{LOGO}</a><p>Blocks Reels, Shorts and For You on Android. Keeps your messages. Made by Veyro.</p><span class="bigmark" aria-hidden="true">{MARK}</span></div>
@@ -228,7 +230,7 @@ def page(path, title, desc, body, ld=None, og_type="website", home=False, lang="
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{url}">{head_extra}
+<link rel="canonical" href="{url}">{head_extra}{'' if 'og:locale' in head_extra else f'{chr(10)}<meta property="og:locale" content="{ {"en": "en_US", "de": "de_DE", "fr": "fr_FR", "sv": "sv_SE"}[lang] }">'}
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Reelquit">
