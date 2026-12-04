@@ -54,7 +54,7 @@ IG_BODY = f"""
 <tr><td>Following feed + snooze suggestions</td><td>No, reduces them</td><td>Yes</td><td>Free</td></tr>
 <tr><td>Instagram's time limit</td><td>No, reminder only</td><td>Yes</td><td>Free</td></tr>
 <tr><td>Digital Wellbeing app timer</td><td>Pauses the whole app</td><td>No, once time is up</td><td>Free</td></tr>
-<tr><td>Reelquit</td><td>Yes, plus Explore and suggestions</td><td>Yes</td><td>7 days free, then €29.99/year</td></tr>
+<tr><td>Reelquit</td><td>Yes, plus Explore and suggestions</td><td>Yes</td><td>€29.99/year or €9.99/month</td></tr>
 </tbody></table></div>
 <p>If you rarely open Reels and just want fewer suggestions, the free settings may be enough. If you open Instagram to reply to someone and lose half an hour, the problem is the feed itself, and blocking it is the fix that doesn't rely on willpower in the moment.</p>
 
@@ -80,7 +80,7 @@ IG = {
         ("Will I still see Reels my friends send me?", "With Reelquit, yes. A Reel sent to you in a chat still plays. Only the feeds are blocked."),
         ("Does blocking Reels affect my account?", "No. Blocking happens on your phone. Nothing is posted, nobody is notified, and your account and followers are unchanged."),
         ("Does deleting and reinstalling Instagram remove Reels?", "No. Reels are part of every current version of the app and come back after reinstalling or updating."),
-        ("Is there a free way to block only Reels?", "Not reliably. The free options either reduce Reels (Following feed, snoozing suggestions) or pause the whole app (Digital Wellbeing). Reelquit has a 7-day free trial if you want to test feed blocking."),
+        ("Is there a free way to block only Reels?", "Not reliably. The free options either reduce Reels (Following feed, snoozing suggestions) or pause the whole app (Digital Wellbeing). Reelquit costs €29.99 a year or €9.99 a month and you can cancel anytime in Google Play."),
     ],
     "howto": ("Block Instagram Reels on Android with Reelquit", [
         ("Install Reelquit", "Install Reelquit from Google Play."),
@@ -124,7 +124,7 @@ YT_BODY = f"""
 
 <h2 id="reelquit">Option 3: Block Shorts and keep YouTube with Reelquit</h2>
 <p>Reelquit blocks <strong>YouTube Shorts</strong> on Android while regular videos, subscriptions and search keep working. When the Shorts player or tab opens, Reelquit recognises it on your phone and steps you back out or covers it, and mutes any Short playing underneath. Nothing you watch is saved or sent anywhere.</p>
-{figs(("yt-shorts-off", "YouTube with Reelquit on: the Shorts tab is crossed out, everything else works."), ("rq-home", "Reelquit home: protection is on for the apps you picked."))}
+{figs(("yt-shorts-off", "YouTube with Reelquit on: the Shorts tab is crossed out, everything else works."), ("rq-home-nt", "Reelquit home: protection is on for the apps you picked."))}
 <h3>Step by step</h3>
 <ol>
 <li><strong>Install Reelquit</strong> from Google Play (coming soon; <a href="mailto:support@reelsblocker.app?subject=Notify%20me">get notified</a>).</li>
@@ -144,7 +144,7 @@ YT_BODY = f"""
 <tr><td>Watch history off</td><td>Fewer recommendations, tab stays</td><td>Fewer recommendations</td><td>Free</td></tr>
 <tr><td>Break and bedtime reminders</td><td>Reminder only</td><td>Reminder only</td><td>Free</td></tr>
 <tr><td>Digital Wellbeing timer</td><td>Pauses all of YouTube</td><td>Paused too</td><td>Free</td></tr>
-<tr><td>Reelquit</td><td>Blocked</td><td>Work as usual</td><td>7 days free, then €29.99/year</td></tr>
+<tr><td>Reelquit</td><td>Blocked</td><td>Work as usual</td><td>€29.99/year or €9.99/month</td></tr>
 </tbody></table></div>
 
 
@@ -235,7 +235,7 @@ TT_BODY = f"""
 <tr><td>TikTok screen time limit</td><td>Passcode prompt after the limit</td><td>Prompt applies to the whole app</td><td>Free</td></tr>
 <tr><td>Refresh feed, keywords, Not interested</td><td>Changes content, not time</td><td>Work</td><td>Free</td></tr>
 <tr><td>Digital Wellbeing timer</td><td>Pauses all of TikTok</td><td>Paused too</td><td>Free</td></tr>
-<tr><td>Reelquit</td><td>Blocked</td><td>Work</td><td>7 days free, then €29.99/year</td></tr>
+<tr><td>Reelquit</td><td>Blocked</td><td>Work</td><td>€29.99/year or €9.99/month</td></tr>
 </tbody></table></div>
 
 

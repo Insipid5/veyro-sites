@@ -11,7 +11,7 @@ Key facts:
 - Hard Mode: a wait (30 seconds, 5 minutes, 1 hour or until tomorrow) before settings can be loosened. "Lower slowly" tapers the allowance over 7 or 14 days.
 - Stats (days within limit, milestones) and protection alerts if Android stops the service.
 - Privacy: uses Android's Accessibility service only to recognise those screens, on the phone, in memory. Messages, passwords and photos are never saved or sent. No account needed.
-- Pricing: 7-day free trial, then EUR 29.99 per year (about EUR 2.49 per month), or EUR 9.99 per month without a trial. Billed and refunded through Google Play; cancel anytime in Google Play.
+- Pricing: EUR 29.99 per year (about EUR 2.49 per month) or EUR 9.99 per month. Billed and refunded through Google Play; cancel anytime in Google Play. Introductory offers, if any, vary and are shown by Google Play before purchase; no free trial is promised.
 - Not a parental-control app: no remote management or parent dashboard. Not meant for children under 13.
 - Developer: Veyro, an independent app studio in Belgrade, Serbia. Support: support@reelsblocker.app (reply within 2 business days).
 - Not affiliated with Meta, Google, TikTok or ByteDance.
@@ -19,7 +19,7 @@ Key facts:
 ## Pages
 - [Home](https://reelsblocker.app/): overview, features, FAQ
 - Landing pages per market: [English](https://reelsblocker.app/en/), [Deutsch: Reels blockieren](https://reelsblocker.app/de/) (Germany, Austria, Switzerland), [Français : bloquer les Reels](https://reelsblocker.app/fr/) (France, Belgium, Switzerland), [Svenska: blockera Reels](https://reelsblocker.app/sv/) (Sweden)
-- [Pricing](https://reelsblocker.app/pricing/): plans, trial terms, billing and refund FAQ
+- [Pricing](https://reelsblocker.app/pricing/): plans, billing and refund FAQ
 - [Screen-time calculator](https://reelsblocker.app/calculator/): minutes a day to hours a year
 - [For students](https://reelsblocker.app/for/students/)
 - [For parents](https://reelsblocker.app/for/parents/): what it can and can't do
@@ -31,11 +31,11 @@ Key facts:
 - [How to turn off YouTube Shorts on Android](https://reelsblocker.app/guides/turn-off-youtube-shorts-android/): YouTube now lets you set the Shorts feed limit to 0 minutes. Here is how, what it still lets through, and how to block Shorts fully while keeping regular YouTube.
 - [How to stop TikTok's For You feed from taking over](https://reelsblocker.app/guides/stop-tiktok-for-you-feed/): TikTok has no setting to turn off For You. Here's what TikTok's own limits, feed resets and Android's tools can do, and how to block For You while keeping messages.
 - [Screen-time limits vs. blocking the feed: what actually works](https://reelsblocker.app/guides/screen-time-limits-vs-blocking/): Screen-time limits cap a whole app; feed blocking removes only the endless scroll. How they differ, why limits often leak, and how to combine both on Android.
-- [SocialLite alternative for Android: Reelquit vs SocialLite](https://reelsblocker.app/guides/sociallite-alternative-android/): Reelquit and SocialLite both remove Reels and Shorts and keep your DMs. A fair comparison of apps covered, phones, price and trial, using each app's own facts.
+- [SocialLite alternative for Android: Reelquit vs SocialLite](https://reelsblocker.app/guides/sociallite-alternative-android/): Reelquit and SocialLite both remove Reels and Shorts and keep your DMs. A fair comparison of apps covered, phones, price and plans, using each app's own facts.
 - [Reels addiction: why you can't stop scrolling, and what helps](https://reelsblocker.app/guides/reels-addiction/): Why short-video feeds are so hard to put down, what a 2025 review of 71 studies found, and five practical steps to stop scrolling Reels and Shorts.
 - [How to hide Reels on Facebook for Android](https://reelsblocker.app/guides/hide-facebook-reels-android/): Facebook has no setting to turn off Reels. Here's how to see fewer for free, stop autoplay, and block Facebook Reels on Android while groups keep working.
 - [Digital minimalism on Android: a practical setup](https://reelsblocker.app/guides/digital-minimalism-android/): Digital minimalism without a dumb phone: a step-by-step Android setup for a quiet home screen, people-only notifications, no endless feeds and calmer nights.
 
 ## Deutsch
-- [SocialLite-Alternative für Android: Reelquit im Vergleich](https://reelsblocker.app/de/ratgeber/sociallite-alternative/): Reelquit und SocialLite entfernen beide Reels und Shorts und lassen deine DMs in Ruhe. Ein fairer Vergleich: Apps, Handys, Preis und Testzeitraum.
+- [SocialLite-Alternative für Android: Reelquit im Vergleich](https://reelsblocker.app/de/ratgeber/sociallite-alternative/): Reelquit und SocialLite entfernen beide Reels und Shorts und lassen deine DMs in Ruhe. Ein fairer Vergleich: Apps, Handys, Preis und Abos.
 - [Reels-Sucht: Warum du nicht aufhören kannst und was hilft](https://reelsblocker.app/de/ratgeber/reels-sucht/): Warum Kurzvideo-Feeds so schwer wegzulegen sind, was eine Übersicht über 71 Studien zeigt und fünf Schritte, mit denen du weniger Reels und Shorts schaust.

@@ -28,7 +28,7 @@ Limits: no keyword-volume tool (no DataForSEO, GSC or Ahrefs data), so difficult
 ## Content and accuracy findings
 
 1. **The YouTube guide was wrong.** It said YouTube has no way to turn off Shorts. Since April 2026 the app lets you set the Shorts feed limit to 0 minutes (9to5Google, 15 April 2026; heise online). Shorts still show in Subscriptions. This is the kind of outdated claim that AI answers penalise. Fixed: new section, steps, table row, short answer, FAQ and "Updated 4 December 2026".
-2. Trial length is inconsistent. The English pages and JSON-LD say "7-day free trial", while the market pages (`/en/ /de/ /fr/ /sv/`) avoid a length because of a paywall A/B test. The new pages say "free trial on the yearly plan". Decide which is true at launch and align them.
+2. Trial wording (fixed 2026-12-04, after Filip's decision). The paywall A/B test gives some users no trial and some a €0.39 7-day intro offer, so no page may promise a free trial. All site copy, schema offers, FAQ answers and llms.txt now say "€29.99 a year or €9.99 a month. Cancel anytime in Google Play." (with DE/FR/SV versions). The trial line in the home-screen screenshot is blurred (file renamed to `rq-home-nt-*` because shots are cached as immutable). Still open: the hand-written Terms and Help pages (all 4 languages) describe free-trial mechanics conditionally ("the length of any free trial…") and don't mention a paid intro offer. Update them before launch.
 3. `/` and `/en/` are both English home pages, each with its own canonical. They are written differently enough not to be duplicates, but `/` isn't in the hreflang group. Fine for now; if `/en/` turns out to be the main English landing page, point the `x-default` at `/` or 301 `/en/` to `/`.
 4. Market pages link to the Play listing, which returns 404 until the app is public. That's fine, because the site goes live together with the app.
 
@@ -76,7 +76,7 @@ Ranked by intent (how close to installing) and how beatable the current results 
 ## What Filip should do at launch
 
 1. Merge this PR together with PR #1 when the app is public, then in Google Search Console and Bing Webmaster Tools resubmit `https://reelsblocker.app/sitemap.xml` and request indexing for the 6 new URLs and the updated YouTube guide.
-2. Decide the trial wording (7 days or "free trial") and make the home, pricing and llms.txt match.
+2. Update the Terms and Help pages (EN/DE/FR/SV) so they cover the €0.39 intro offer and no-trial arm; the rest of the site no longer promises a trial.
 3. Once the Play listing is live, add it as `sameAs` and `downloadUrl` on the home page app schema.
 4. After launch, test the app next to SocialLite on Android and update the comparison table. Recheck SocialLite's prices every few months; the page says when they were checked.
 5. Get mentioned: reply in Reddit threads about blocking Reels on Android, and ask habitdoom.com and similar "SocialLite alternatives" lists to include Reelquit.

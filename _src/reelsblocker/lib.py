@@ -69,7 +69,7 @@ def ph_home():
     return phone(
         '<div class="ttl sm">Reelquit</div>'
         f'<div class="ac flat"><div class="shield"><span>{ic("shieldok")}</span>Protection is on</div></div>'
-        '<div class="mute">Free trial: day 3 of 7</div>'
+        '<div class="mute">Yearly plan · renews in Google Play</div>'
         '<div class="stat2"><div><b>41</b><span>Reels blocked today</span></div><div><b>12 min</b><span>Scroll time left</span></div></div>'
         f'<div class="ac"><div class="ach">{ic("clock")}Scroll time</div><p class="mute" style="margin:.6em 0 0">Up to 20 minutes today, after you press Start.</p></div>'
         '<div class="pill">Open Instagram</div><div class="lnks"><span>Stats</span><span>Settings</span></div>',
@@ -123,11 +123,11 @@ def ph_paywall():
     return phone(
         '<div class="ttl" style="font-size:2.6em;text-align:center;margin-top:1em;line-height:1.1">Get your 192 hours back.</div>'
         '<ul class="chk">' + "".join(f'<li><span>{ic("check")}</span>{x}</li>' for x in ("Block Reels, Shorts and For You", "Daily limits for every app", "Sleep Mode and Focus timer")) + '</ul>'
-        '<div class="planrow on"><span class="r"></span><div><b>Yearly, 7 days free</b><br>billed €29.99/year</div><strong>€2.49<small>per month</small></strong></div>'
-        '<div class="planrow"><span class="r"></span><div><b>Monthly</b><br>billed monthly, no trial</div><strong>€9.99<small>per month</small></strong></div>'
+        '<div class="planrow on"><span class="r"></span><div><b>Yearly</b><br>billed €29.99/year</div><strong>€2.49<small>per month</small></strong></div>'
+        '<div class="planrow"><span class="r"></span><div><b>Monthly</b><br>billed monthly</div><strong>€9.99<small>per month</small></strong></div>'
         '<p class="mute" style="text-align:center;margin:0">Cancel anytime in Google Play.</p>'
         '<div class="pill">Start my 7 free days</div>',
-        None, "Reelquit subscription screen: yearly plan with 7 days free, €2.49 per month billed €29.99 per year, or monthly €9.99.")
+        None, "Reelquit subscription screen: yearly plan at €2.49 per month billed €29.99 per year, or monthly €9.99.")
 
 # ---------- layout ----------
 NAV = [("/#features", "Features"), ("/pricing/", "Pricing"), ("/guides/", "Guides"), ("/calculator/", "Calculator"), ("/for/parents/", "Parents")]
@@ -182,9 +182,9 @@ def app_ld():
             "operatingSystem": "Android 8.0 or later", "softwareRequirements": "Android 8.0 or later", "applicationCategory": "LifestyleApplication",
             "description": "Blocks Instagram Reels, YouTube Shorts, Facebook Reels and TikTok's For You feed on Android while messages, stories, search and posts from people you follow keep working.",
             "url": SITE + "/", "image": OG, "publisher": {"@id": SITE + "/#org"},
-            "screenshot": [SITE + f"/assets/shots/{n}-2.webp" for n in ("rq-home", "ig-reels-off", "yt-shorts-off", "rq-limits", "rq-focus", "rq-stats")],
+            "screenshot": [SITE + f"/assets/shots/{n}-2.webp" for n in ("rq-home-nt", "ig-reels-off", "yt-shorts-off", "rq-limits", "rq-focus", "rq-stats")],
             "offers": [
-                {"@type": "Offer", "name": "Yearly (7-day free trial)", "price": "29.99", "priceCurrency": "EUR", "category": "subscription",
+                {"@type": "Offer", "name": "Yearly", "price": "29.99", "priceCurrency": "EUR", "category": "subscription",
                  "priceSpecification": {"@type": "UnitPriceSpecification", "price": "29.99", "priceCurrency": "EUR", "billingDuration": "P1Y", "unitCode": "ANN"}},
                 {"@type": "Offer", "name": "Monthly", "price": "9.99", "priceCurrency": "EUR", "category": "subscription",
                  "priceSpecification": {"@type": "UnitPriceSpecification", "price": "9.99", "priceCurrency": "EUR", "billingDuration": "P1M", "unitCode": "MON"}}]}
@@ -269,7 +269,7 @@ def page(path, title, desc, body, ld=None, og_type="website", home=False, lang="
 </html>
 '''
 
-def cta_box(title="Get Reelquit when it lands on Google Play", text="7-day free trial. No account needed. One email when it is live, nothing else."):
+def cta_box(title="Get Reelquit when it lands on Google Play", text="€29.99 a year or €9.99 a month. No account needed. One email when it is live, nothing else."):
     return f'<aside class="cta-box"><p class="d3">{esc(title)}</p><p>{esc(text)}</p><a class="btn" href="{NOTIFY}">{ic("mail")}Get notified</a></aside>'
 
 def store_badge():

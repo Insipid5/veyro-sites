@@ -26,7 +26,7 @@ def url(lang):
 # Copy per market. Not translations of each other: each is written for how people there search
 # and talk (DE "Reels blockieren", FR "bloquer les Reels", SV "blockera Reels"). App terms match
 # the app's own strings (Fokus, Schlafmodus, Mode Sommeil, Sovläge, Für dich, Pour toi, För dig).
-# Trial: an A/B test runs on the paywall, so no trial length is promised anywhere.
+# Trial: an A/B test runs on the paywall (some users get no trial), so no trial is promised anywhere.
 # --------------------------------------------------------------------------------------------
 C = {}
 
@@ -35,7 +35,7 @@ C["en"] = dict(
     desc="Reelquit blocks Instagram Reels, YouTube Shorts, Facebook Reels and TikTok’s For You feed on Android. Your DMs, stories and friends’ posts keep working.",
     h1=("Block Reels.", "Keep your DMs."),
     lead="Reelquit is an Android app that shuts the endless video feeds inside Instagram, YouTube, Facebook and TikTok. Your chats, stories and the people you follow stay exactly where they were.",
-    gp=("GET IT ON", "Google Play"), trial=("Yearly plan", "Free trial"),
+    gp=("GET IT ON", "Google Play"), trial=("Yearly plan", "€29.99 a year"),
     facts=[("4", "apps covered"), ("0", "accounts needed"), ("8.0+", "Android")],
     explore="Scroll to see it", skip="Skip to content", menu="Menu", theme="Switch colour theme",
     here="here, not on Reels", here_t="Time you have spent on this page instead of on Reels",
@@ -74,16 +74,16 @@ C["en"] = dict(
           ("No account", "No sign-up, no name, no email. Settings and stats stay on your phone."),
           ("Written down", 'Every detail is in the <a href="/en/privacy/">Privacy Policy</a>.')],
     price_h="Two plans. Every feature.",
-    price_lead="Free trial on the yearly plan, where it is offered. Google Play shows you the exact terms before you confirm anything.",
+    price_lead="€29.99 a year or €9.99 a month. Cancel anytime in Google Play. Google Play shows you the exact terms before you confirm anything.",
     better="Better value",
-    yearly=("Yearly", "€29.99", " a year", "About €2.50 a month.", "Free trial on the yearly plan, where offered"),
-    monthly=("Monthly", "€9.99", " a month", "No trial. Billed every month.", "Good for a short reset before exams or a deadline"),
+    yearly=("Yearly", "€29.99", " a year", "About €2.50 a month.", "Billed once a year, cancel anytime"),
+    monthly=("Monthly", "€9.99", " a month", "Billed every month.", "Good for a short reset before exams or a deadline"),
     both=["Every feature, every supported app", "Cancel anytime in Google Play"],
     price_note="Prices include VAT where it applies. Google Play shows the final price in your currency before you confirm.",
     faq_h="Questions",
     faq=[("Does Reelquit block the whole Instagram app?", "No. It blocks only the endless short-video parts: Reels, Explore and suggested posts on Instagram, Shorts on YouTube, Reels on Facebook and For You on TikTok. DMs, stories and posts from people you follow keep working."),
          ("Can’t I just turn Reels off in Instagram?", "Instagram has no switch for that. You can set a daily limit for the whole app, in Instagram or in Android’s Digital Wellbeing, but a timer can’t tell a chat from a Reel, so it cuts off your DMs too. Reelquit closes only the feed."),
-         ("How much does it cost?", "€29.99 a year (about €2.50 a month), with a free trial on the yearly plan where it is offered. Or €9.99 a month without a trial. Billing runs through Google Play and you can cancel there anytime."),
+         ("How much does it cost?", "€29.99 a year (about €2.50 a month) or €9.99 a month. Billing runs through Google Play and you can cancel there anytime."),
          ("Why does it need Accessibility access?", "It is the only way for an Android app to see which screen is open inside another app. Reelquit uses it to spot the feed screens and step you back out of them, on your phone. Messages, passwords and photos are never saved or sent."),
          ("Do I need an account?", "No. There is no sign-up. Your purchase is tied to your Google Play account, and your settings stay on your phone."),
          ("Is there an iPhone version?", "Not yet. Reelquit runs on Android phones with Android 8.0 or later."),
@@ -104,7 +104,7 @@ C["de"] = dict(
     desc="Reelquit blockiert Instagram Reels, YouTube Shorts, Facebook Reels und „Für dich“ bei TikTok. Chats, Storys und Beiträge deiner Freunde bleiben.",
     h1=("Reels blockieren.", "Chats behalten."),
     lead="Reelquit ist eine Android-App, die die endlosen Video-Feeds in Instagram, YouTube, Facebook und TikTok dichtmacht. Deine Nachrichten, Storys und die Leute, denen du folgst, bleiben genau da, wo sie sind.",
-    gp=("JETZT BEI", "Google Play"), trial=("Jahresabo", "Kostenlos testen"),
+    gp=("JETZT BEI", "Google Play"), trial=("Jahresabo", "29,99 € im Jahr"),
     facts=[("4", "Apps abgedeckt"), ("0", "Konten nötig"), ("8.0+", "Android")],
     explore="Scroll weiter", skip="Zum Inhalt springen", menu="Menü", theme="Farbschema wechseln",
     here="hier, nicht auf Reels", here_t="Zeit auf dieser Seite statt auf Reels",
@@ -143,16 +143,16 @@ C["de"] = dict(
           ("Kein Konto", "Keine Registrierung, kein Name, keine E-Mail. Einstellungen und Statistik bleiben auf deinem Handy."),
           ("Schwarz auf weiß", 'Jedes Detail steht in der <a href="/de/privacy/">Datenschutzerklärung</a>.')],
     price_h="Zwei Abos. Alle Funktionen.",
-    price_lead="Beim Jahresabo gibt es eine kostenlose Testphase, wenn sie dir angeboten wird. Google Play zeigt dir die genauen Bedingungen, bevor du etwas bestätigst.",
+    price_lead="29,99 € im Jahr oder 9,99 € im Monat. Jederzeit in Google Play kündbar. Google Play zeigt dir die genauen Bedingungen, bevor du etwas bestätigst.",
     better="Günstiger",
-    yearly=("Jährlich", "29,99 €", " im Jahr", "Rund 2,50 € im Monat.", "Kostenlose Testphase beim Jahresabo, wenn angeboten"),
-    monthly=("Monatlich", "9,99 €", " im Monat", "Ohne Testphase. Monatlich abgerechnet.", "Gut für eine kurze Pause vor Prüfungen oder einer Deadline"),
+    yearly=("Jährlich", "29,99 €", " im Jahr", "Rund 2,50 € im Monat.", "Einmal im Jahr abgerechnet, jederzeit kündbar"),
+    monthly=("Monatlich", "9,99 €", " im Monat", "Monatlich abgerechnet.", "Gut für eine kurze Pause vor Prüfungen oder einer Deadline"),
     both=["Alle Funktionen, alle unterstützten Apps", "Jederzeit in Google Play kündbar"],
     price_note="Preise inkl. MwSt., wo sie anfällt. Google Play zeigt dir vor dem Bestätigen den Endpreis in deiner Währung, in der Schweiz also in Franken.",
     faq_h="Fragen",
     faq=[("Blockiert Reelquit die ganze Instagram-App?", "Nein. Nur die endlosen Kurzvideo-Teile: Reels, Entdecken und vorgeschlagene Beiträge bei Instagram, Shorts bei YouTube, Reels bei Facebook und „Für dich“ bei TikTok. Nachrichten, Storys und Beiträge von Leuten, denen du folgst, funktionieren weiter."),
          ("Kann ich Reels nicht einfach in Instagram abschalten?", "Dafür gibt es in Instagram keinen Schalter. Du kannst ein Tageslimit für die ganze App setzen, in Instagram oder im Digital Wellbeing von Android. Ein Timer unterscheidet aber nicht zwischen Chat und Reel, er sperrt also auch deine Nachrichten. Reelquit macht nur den Feed zu."),
-         ("Was kostet Reelquit?", "29,99 € im Jahr (rund 2,50 € im Monat), mit kostenloser Testphase beim Jahresabo, wenn sie angeboten wird. Oder 9,99 € im Monat ohne Testphase. Abgerechnet wird über Google Play, dort kannst du jederzeit kündigen."),
+         ("Was kostet Reelquit?", "29,99 € im Jahr (rund 2,50 € im Monat) oder 9,99 € im Monat. Abgerechnet wird über Google Play, dort kannst du jederzeit kündigen."),
          ("Warum braucht Reelquit die Bedienungshilfen?", "Nur so kann eine Android-App erkennen, welcher Bildschirm in einer anderen App offen ist. Reelquit erkennt damit die Feed-Bildschirme und holt dich dort raus, direkt auf deinem Handy. Nachrichten, Passwörter und Fotos werden nie gespeichert oder gesendet."),
          ("Gibt es Reelquit auch in Österreich und der Schweiz?", "Ja. Die App ist auf Deutsch und kommt über Google Play. In der Schweiz zeigt Google Play den Preis in Franken an."),
          ("Gibt es eine iPhone-Version?", "Noch nicht. Reelquit läuft auf Android-Handys ab Android 8.0."),
@@ -173,7 +173,7 @@ C["fr"] = dict(
     desc="Reelquit bloque les Reels Instagram, les Shorts YouTube, les Reels Facebook et « Pour toi » sur TikTok. Tes messages, stories et posts d’amis restent là.",
     h1=("Bloquer les Reels.", "Garder les messages."),
     lead="Reelquit est une appli Android qui ferme les fils de vidéos sans fin d’Instagram, YouTube, Facebook et TikTok. Tes messages, tes stories et les gens que tu suis restent exactement où ils sont.",
-    gp=("DISPONIBLE SUR", "Google Play"), trial=("Abonnement annuel", "Essai gratuit"),
+    gp=("DISPONIBLE SUR", "Google Play"), trial=("Abonnement annuel", "29,99 € par an"),
     facts=[("4", "applis couvertes"), ("0", "compte à créer"), ("8.0+", "Android")],
     explore="Fais défiler", skip="Aller au contenu", menu="Menu", theme="Changer de thème",
     here="ici, pas sur les Reels", here_t="Temps passé sur cette page au lieu des Reels",
@@ -212,16 +212,16 @@ C["fr"] = dict(
           ("Pas de compte", "Pas d’inscription, pas de nom, pas d’e-mail. Réglages et stats restent sur ton téléphone."),
           ("Noir sur blanc", 'Tous les détails sont dans la <a href="/fr/privacy/">politique de confidentialité</a>.')],
     price_h="Deux formules. Toutes les fonctions.",
-    price_lead="Essai gratuit sur l’abonnement annuel, quand il t’est proposé. Google Play t’affiche les conditions exactes avant que tu confirmes quoi que ce soit.",
+    price_lead="29,99 € par an ou 9,99 € par mois. Résiliable à tout moment dans Google Play. Google Play t’affiche les conditions exactes avant que tu confirmes quoi que ce soit.",
     better="Plus avantageux",
-    yearly=("Annuel", "29,99 €", " par an", "Environ 2,50 € par mois.", "Essai gratuit sur l’abonnement annuel, si proposé"),
-    monthly=("Mensuel", "9,99 €", " par mois", "Sans essai. Facturé chaque mois.", "Pratique pour une courte pause avant les examens ou une deadline"),
+    yearly=("Annuel", "29,99 €", " par an", "Environ 2,50 € par mois.", "Facturé une fois par an, résiliable à tout moment"),
+    monthly=("Mensuel", "9,99 €", " par mois", "Facturé chaque mois.", "Pratique pour une courte pause avant les examens ou une deadline"),
     both=["Toutes les fonctions, toutes les applis prises en charge", "Résiliable à tout moment dans Google Play"],
     price_note="Prix TTC là où la TVA s’applique. Google Play affiche le prix final dans ta devise avant la confirmation, en francs suisses si tu es en Suisse.",
     faq_h="Questions",
     faq=[("Reelquit bloque-t-il tout Instagram ?", "Non. Seulement les parties de vidéos courtes sans fin : Reels, Explorer et publications suggérées sur Instagram, Shorts sur YouTube, Reels sur Facebook et « Pour toi » sur TikTok. Messages, stories et posts des comptes que tu suis continuent de marcher."),
          ("On ne peut pas désactiver les Reels dans Instagram ?", "Instagram n’a pas d’option pour ça. Tu peux fixer une limite quotidienne pour toute l’appli, dans Instagram ou dans le Bien-être numérique d’Android, mais un minuteur ne fait pas la différence entre une discussion et un Reel : il coupe aussi tes messages. Reelquit ne ferme que le fil."),
-         ("Combien ça coûte ?", "29,99 € par an (environ 2,50 € par mois), avec un essai gratuit sur l’abonnement annuel quand il est proposé. Ou 9,99 € par mois sans essai. Le paiement passe par Google Play, où tu peux résilier à tout moment."),
+         ("Combien ça coûte ?", "29,99 € par an (environ 2,50 € par mois) ou 9,99 € par mois. Le paiement passe par Google Play, où tu peux résilier à tout moment."),
          ("Pourquoi l’accès Accessibilité ?", "C’est la seule façon pour une appli Android de savoir quel écran est ouvert dans une autre appli. Reelquit s’en sert pour repérer les écrans du fil et t’en faire sortir, sur ton téléphone. Messages, mots de passe et photos ne sont jamais enregistrés ni envoyés."),
          ("L’appli est-elle en français ? Et en Belgique ou en Suisse ?", "Oui, l’appli est en français et s’installe depuis Google Play. En Suisse, Google Play affiche le prix en francs."),
          ("Et sur iPhone ?", "Pas encore. Reelquit fonctionne sur les téléphones Android à partir d’Android 8.0."),
@@ -242,7 +242,7 @@ C["sv"] = dict(
     desc="Reelquit blockerar Instagram Reels, YouTube Shorts, Facebook Reels och För dig på TikTok. Chattar, stories och vänners inlägg fungerar som vanligt.",
     h1=("Blockera Reels.", "Behåll chattarna."),
     lead="Reelquit är en Android-app som stänger de oändliga videoflödena i Instagram, YouTube, Facebook och TikTok. Dina meddelanden, stories och de du följer finns kvar precis där de var.",
-    gp=("LADDA NED PÅ", "Google Play"), trial=("Årsabonnemang", "Gratis provperiod"),
+    gp=("LADDA NED PÅ", "Google Play"), trial=("Årsabonnemang", "29,99 € per år"),
     facts=[("4", "appar"), ("0", "konton behövs"), ("8.0+", "Android")],
     explore="Scrolla vidare", skip="Hoppa till innehållet", menu="Meny", theme="Byt färgtema",
     here="här, inte på Reels", here_t="Tid på den här sidan i stället för på Reels",
@@ -281,16 +281,16 @@ C["sv"] = dict(
           ("Inget konto", "Ingen registrering, inget namn, ingen e-post. Inställningar och statistik stannar på telefonen."),
           ("Svart på vitt", 'Alla detaljer står i <a href="/sv/privacy/">integritetspolicyn</a>.')],
     price_h="Två planer. Alla funktioner.",
-    price_lead="Gratis provperiod på årsabonnemanget, när den erbjuds. Google Play visar exakta villkor innan du bekräftar något.",
+    price_lead="29,99 € per år eller 9,99 € i månaden. Säg upp när du vill i Google Play. Google Play visar exakta villkor innan du bekräftar något.",
     better="Mest prisvärd",
-    yearly=("Årsvis", "29,99 €", " per år", "Ungefär 2,50 € i månaden.", "Gratis provperiod på årsabonnemanget, när den erbjuds"),
-    monthly=("Månadsvis", "9,99 €", " i månaden", "Ingen provperiod. Debiteras varje månad.", "Bra för en kort paus inför tentor eller en deadline"),
+    yearly=("Årsvis", "29,99 €", " per år", "Ungefär 2,50 € i månaden.", "Debiteras en gång per år, säg upp när du vill"),
+    monthly=("Månadsvis", "9,99 €", " i månaden", "Debiteras varje månad.", "Bra för en kort paus inför tentor eller en deadline"),
     both=["Alla funktioner, alla appar som stöds", "Säg upp när du vill i Google Play"],
     price_note="Priserna inkluderar moms där den gäller. Google Play visar slutpriset i kronor innan du bekräftar.",
     faq_h="Frågor",
     faq=[("Blockerar Reelquit hela Instagram?", "Nej. Bara de oändliga kortvideodelarna: Reels, Utforska och föreslagna inlägg på Instagram, Shorts på YouTube, Reels på Facebook och För dig på TikTok. Meddelanden, stories och inlägg från dem du följer fungerar som vanligt."),
          ("Kan jag inte bara stänga av Reels i Instagram?", "Det finns ingen sådan inställning i Instagram. Du kan sätta en daglig gräns för hela appen, i Instagram eller i Androids Digitalt välmående, men en timer kan inte skilja en chatt från en Reel, så den stänger dina meddelanden också. Reelquit stänger bara flödet."),
-         ("Vad kostar det?", "29,99 € per år (ungefär 2,50 € i månaden), med gratis provperiod på årsabonnemanget när den erbjuds. Eller 9,99 € i månaden utan provperiod. Betalningen går via Google Play, som visar priset i kronor, och där säger du upp när du vill."),
+         ("Vad kostar det?", "29,99 € per år (ungefär 2,50 € i månaden) eller 9,99 € i månaden. Betalningen går via Google Play, som visar priset i kronor, och där säger du upp när du vill."),
          ("Varför behöver Reelquit Tillgänglighet?", "Det är det enda sättet för en Android-app att se vilken skärm som är öppen i en annan app. Reelquit använder det för att hitta flödesskärmarna och ta dig ut ur dem, på din telefon. Meddelanden, lösenord och bilder sparas eller skickas aldrig."),
          ("Finns appen på svenska?", "Ja. Appen finns på svenska och du laddar ned den från Google Play."),
          ("Fungerar det på iPhone?", "Inte än. Reelquit fungerar på Android-telefoner med Android 8.0 eller senare."),
@@ -409,7 +409,7 @@ def body(lang, c):
 <section class="fan" data-sticky="fan" aria-label="{c["fan_label"]}">
 <div class="stick"><div class="row">
 {_dev("l shot", shot("ig-reels-off-2", esc(c["alt_ig"])))}
-{_dev("c shot", shot("rq-home-2", esc(c["alt_home"])))}
+{_dev("c shot", shot("rq-home-nt-2", esc(c["alt_home"])))}
 {_dev("r shot", shot("yt-shorts-off-2", esc(c["alt_yt"])))}
 </div>
 <svg class="arc" viewBox="0 0 1200 260" aria-hidden="true"><path id="arcp" d="M60 220 Q600 40 1140 220" fill="none"/><text text-anchor="middle"><textPath href="#arcp" startOffset="50%">{c["arc"]}</textPath></text></svg>
@@ -485,7 +485,7 @@ def strip_tags(s):
 
 def ld(lang, c):
     u = url(lang)
-    shots = [SITE + f"/assets/shots/{n}-2.webp" for n in ("rq-home", "ig-reels-off", "yt-shorts-off", "tt-following", "rq-limits", "rq-focus", "rq-stats")]
+    shots = [SITE + f"/assets/shots/{n}-2.webp" for n in ("rq-home-nt", "ig-reels-off", "yt-shorts-off", "tt-following", "rq-limits", "rq-focus", "rq-stats")]
     offer = lambda name, price, dur, unit: {"@type": "Offer", "name": name, "price": price, "priceCurrency": "EUR", "category": "subscription", "url": play_url(lang),
                                             "priceSpecification": {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "EUR", "billingDuration": dur, "unitCode": unit}}
     return [

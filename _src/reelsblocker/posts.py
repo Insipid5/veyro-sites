@@ -16,7 +16,7 @@ FB_AA = "https://www.androidauthority.com/how-to-hide-all-reels-on-facebook-3288
 NOTIFY = "mailto:support@reelsblocker.app?subject=Notify%20me"
 
 SHOT_ALT = {
-    "rq-home": ("Reelquit home screen on Android: protection is on, with Instagram, YouTube, TikTok and Facebook in the app list",
+    "rq-home-nt": ("Reelquit home screen on Android: protection is on, with Instagram, YouTube, TikTok and Facebook in the app list",
                 "Reelquit-Startbildschirm auf Android: Schutz ist an, mit Instagram, YouTube, TikTok und Facebook in der App-Liste"),
     "ig-reels-off": ("Instagram on Android with Reelquit on: the Reels tab is crossed out and a pill says Reels are off",
                      "Instagram auf Android mit Reelquit: Der Reels-Tab ist durchgestrichen, ein Hinweis zeigt, dass Reels aus sind"),
@@ -59,7 +59,7 @@ SL_EN_BODY = f"""
 <tr><th scope="row">What it removes</th><td>Instagram Reels, Explore and suggested posts; YouTube Shorts; Facebook Reels; TikTok's For You</td><td>Instagram Reels, YouTube Shorts, Snapchat Spotlight. The App Store listing also names explore pages, live streams, shopping tabs and ads.</td></tr>
 <tr><th scope="row">Messages and stories</th><td>Keep working</td><td>Keep working</td></tr>
 <tr><th scope="row">Price</th><td>€9.99 a month or €29.99 a year</td><td>US reference price $9.99 a month or $29.99 a year</td></tr>
-<tr><th scope="row">Free trial</th><td>On the yearly plan</td><td>Depends on eligibility, plan, platform and region</td></tr>
+<tr><th scope="row">Free trial</th><td>Not promised; Google Play shows any offer before you pay</td><td>Depends on eligibility, plan, platform and region</td></tr>
 <tr><th scope="row">Family or parent plan</th><td>No. It's a self-control app.</td><td>Family and Parent plans "where available"</td></tr>
 <tr><th scope="row">Account</th><td>None needed</td><td>Not stated on the pages we checked</td></tr>
 <tr><th scope="row">Available today</th><td>Not yet. Coming to Google Play.</td><td>Yes, App Store and Google Play</td></tr>
@@ -101,7 +101,7 @@ SL_EN_BODY = f"""
 </ul>
 
 <h2 id="free">Try the free options first</h2>
-<p>Neither app is free after the trial. Before you pay for either, check what the apps themselves now offer:</p>
+<p>Neither app is free. Before you pay for either, check what the apps themselves now offer:</p>
 <ul>
 <li><strong>YouTube</strong> lets you set the Shorts feed limit to 0 minutes. It takes Shorts off the home page but not out of Subscriptions. Our <a href="/guides/turn-off-youtube-shorts-android/">YouTube Shorts guide</a> shows where.</li>
 <li><strong>Instagram</strong> has a Following feed and can snooze suggested posts. Neither removes Reels. See <a href="/guides/block-instagram-reels-android/">how to block Instagram Reels on Android</a>.</li>
@@ -117,9 +117,9 @@ SL_EN = {
     "path": "/guides/sociallite-alternative-android/",
     "title": "SocialLite alternative for Android: Reelquit vs SocialLite",
     "short": "SocialLite alternative",
-    "desc": "Reelquit and SocialLite both remove Reels and Shorts and keep your DMs. A fair comparison of apps covered, phones, price and trial, using each app's own facts.",
+    "desc": "Reelquit and SocialLite both remove Reels and Shorts and keep your DMs. A fair comparison of apps covered, phones, price and plans, using each app's own facts.",
     "mins": 5,
-    "answer": "SocialLite and Reelquit both remove short-video feeds and keep your messages. SocialLite is available now on iPhone and Android, covers Snapchat Spotlight, and lists a US reference price of $9.99 a month or $29.99 a year. Reelquit is Android-only, covers Instagram (Reels, Explore, suggested posts), YouTube Shorts, Facebook Reels and TikTok's For You, needs no account, and costs €9.99 a month or €29.99 a year with a free trial on the yearly plan. It isn't on Google Play yet.",
+    "answer": "SocialLite and Reelquit both remove short-video feeds and keep your messages. SocialLite is available now on iPhone and Android, covers Snapchat Spotlight, and lists a US reference price of $9.99 a month or $29.99 a year. Reelquit is Android-only, covers Instagram (Reels, Explore, suggested posts), YouTube Shorts, Facebook Reels and TikTok's For You, needs no account, and costs €29.99 a year or €9.99 a month, cancel anytime in Google Play. It isn't on Google Play yet.",
     "body": SL_EN_BODY,
     "shots": ["ig-reels-off", "rq-limits"],
     "alts": {"de": "/de/ratgeber/sociallite-alternative/"},
@@ -149,7 +149,7 @@ SL_DE_BODY = f"""
 <tr><th scope="row">Was wegfällt</th><td>Instagram Reels, Entdecken und vorgeschlagene Beiträge; YouTube Shorts; Facebook Reels; „Für dich“ bei TikTok</td><td>Instagram Reels, YouTube Shorts, Snapchat Spotlight. Der App-Store-Eintrag nennt außerdem Explore-Seiten, Livestreams, Shopping-Tabs und Werbung.</td></tr>
 <tr><th scope="row">Nachrichten und Storys</th><td>Funktionieren weiter</td><td>Funktionieren weiter</td></tr>
 <tr><th scope="row">Preis</th><td>9,99 € im Monat oder 29,99 € im Jahr</td><td>US-Referenzpreis 9,99 $ im Monat oder 29,99 $ im Jahr</td></tr>
-<tr><th scope="row">Kostenlos testen</th><td>Beim Jahresabo</td><td>Je nach Berechtigung, Abo, Plattform und Region</td></tr>
+<tr><th scope="row">Kostenlos testen</th><td>Nicht zugesagt; Google Play zeigt vor dem Kauf, ob es ein Angebot gibt</td><td>Je nach Berechtigung, Abo, Plattform und Region</td></tr>
 <tr><th scope="row">Familien- oder Eltern-Abo</th><td>Nein, Reelquit ist eine App zur Selbstkontrolle.</td><td>Family- und Parent-Abos „where available“</td></tr>
 <tr><th scope="row">Konto</th><td>Nicht nötig</td><td>Auf den geprüften Seiten nicht angegeben</td></tr>
 <tr><th scope="row">Heute erhältlich</th><td>Noch nicht. Kommt bald zu Google Play.</td><td>Ja, im App Store und bei Google Play</td></tr>
@@ -191,7 +191,7 @@ SL_DE_BODY = f"""
 </ul>
 
 <h2 id="gratis">Erst die Gratis-Optionen testen</h2>
-<p>Nach der Testphase kosten beide Apps Geld. Schau vorher, was die Apps selbst inzwischen können:</p>
+<p>Beide Apps kosten Geld. Schau vorher, was die Apps selbst inzwischen können:</p>
 <ul>
 <li><strong>YouTube</strong> lässt dich das Shorts-Feed-Limit auf 0 Minuten stellen (Profilbild › Einstellungen › Zeitmanagement). Shorts verschwinden dann von der Startseite, aber nicht aus den Abos.</li>
 <li><strong>Instagram</strong> hat einen „Gefolgt“-Feed und kann vorgeschlagene Beiträge pausieren. Reels entfernt beides nicht.</li>
@@ -207,9 +207,9 @@ SL_DE = {
     "path": "/de/ratgeber/sociallite-alternative/",
     "title": "SocialLite-Alternative für Android: Reelquit im Vergleich",
     "short": "SocialLite-Alternative",
-    "desc": "Reelquit und SocialLite entfernen beide Reels und Shorts und lassen deine DMs in Ruhe. Ein fairer Vergleich: Apps, Handys, Preis und Testzeitraum.",
+    "desc": "Reelquit und SocialLite entfernen beide Reels und Shorts und lassen deine DMs in Ruhe. Ein fairer Vergleich: Apps, Handys, Preis und Abos.",
     "mins": 5,
-    "answer": "SocialLite und Reelquit entfernen beide Kurzvideo-Feeds und lassen deine Nachrichten in Ruhe. SocialLite gibt es schon für iPhone und Android, es deckt Snapchat Spotlight ab und nennt als US-Referenzpreis 9,99 $ im Monat oder 29,99 $ im Jahr. Reelquit läuft nur auf Android, deckt Instagram (Reels, Entdecken, vorgeschlagene Beiträge), YouTube Shorts, Facebook Reels und „Für dich“ bei TikTok ab, braucht kein Konto und kostet 9,99 € im Monat oder 29,99 € im Jahr, mit kostenloser Testphase beim Jahresabo. Es ist noch nicht bei Google Play.",
+    "answer": "SocialLite und Reelquit entfernen beide Kurzvideo-Feeds und lassen deine Nachrichten in Ruhe. SocialLite gibt es schon für iPhone und Android, es deckt Snapchat Spotlight ab und nennt als US-Referenzpreis 9,99 $ im Monat oder 29,99 $ im Jahr. Reelquit läuft nur auf Android, deckt Instagram (Reels, Entdecken, vorgeschlagene Beiträge), YouTube Shorts, Facebook Reels und „Für dich“ bei TikTok ab, braucht kein Konto und kostet 29,99 € im Jahr oder 9,99 € im Monat, jederzeit in Google Play kündbar. Es ist noch nicht bei Google Play.",
     "body": SL_DE_BODY,
     "shots": ["ig-reels-off", "rq-limits"],
     "alts": {"en": "/guides/sociallite-alternative-android/"},
@@ -386,7 +386,7 @@ FB_EN_BODY = f"""
 
 <h2 id="reelquit">Option 3: Block Facebook Reels with Reelquit</h2>
 <p>Reelquit blocks <strong>Reels on Facebook</strong> on Android. When a Reels screen opens, it recognises it on your phone and steps you back out or covers that part of the screen. Your feed, groups, Marketplace and profile keep working. Reelquit doesn't log into your account and never saves or sends what you see.</p>
-{figs(("rq-home", "Pick the apps to protect. Facebook sits next to Instagram, YouTube and TikTok."), ("rq-stats", "Stats show how often the feed was blocked."))}
+{figs(("rq-home-nt", "Pick the apps to protect. Facebook sits next to Instagram, YouTube and TikTok."), ("rq-stats", "Stats show how often the feed was blocked."))}
 <h3>Step by step</h3>
 <ol>
 <li><strong>Install Reelquit</strong> from Google Play. It's coming soon; <a href="{NOTIFY}">get notified</a> on launch day.</li>
@@ -405,7 +405,7 @@ FB_EN_BODY = f"""
 <tr><td>Autoplay off</td><td>Don't start on their own</td><td>Unaffected</td><td>Free</td></tr>
 <tr><td>Unfollow pages</td><td>Fewer from those pages</td><td>Unaffected</td><td>Free</td></tr>
 <tr><td>Digital Wellbeing timer</td><td>Pauses all of Facebook</td><td>Paused too</td><td>Free</td></tr>
-<tr><td>Reelquit</td><td>Blocked</td><td>Work as usual</td><td>Free trial, then €29.99/year</td></tr>
+<tr><td>Reelquit</td><td>Blocked</td><td>Work as usual</td><td>€29.99/year or €9.99/month</td></tr>
 </tbody></table></div>
 <p>Start with autoplay off and a few unfollows. If you still end up in the Video tab every evening, block the feed.</p>
 
@@ -422,7 +422,7 @@ FB_EN = {
     "mins": 5,
     "answer": "Facebook has no setting that turns Reels off. For free you can tap Hide reel to see fewer, set autoplay to Never in Settings › Media, and unfollow pages that post them, or pause all of Facebook with an Android Digital Wellbeing timer. To block Facebook Reels on Android while your feed, groups and Marketplace keep working, use a feed blocker such as Reelquit.",
     "body": FB_EN_BODY,
-    "shots": ["rq-home", "rq-stats"],
+    "shots": ["rq-home-nt", "rq-stats"],
     "faq": [
         ("Can I remove the Video tab from Facebook?", "Not with Facebook's own settings. On Android, a blocker like Reelquit stops Reels screens from opening, so the tab takes you back instead of into the feed."),
         ("Will blocking Reels affect Messenger?", "No. Messenger is a separate app and isn't touched."),
@@ -469,7 +469,7 @@ DM_EN_BODY = f"""
 <li><strong>TikTok</strong>: start on Following and set a daily limit (<a href="/guides/stop-tiktok-for-you-feed/">how to</a>).</li>
 </ul>
 <p>If the built-in settings don't hold, Reelquit blocks Instagram Reels, Explore and suggested posts, YouTube Shorts, Facebook Reels and TikTok's For You on Android while messages and posts from people you follow keep working.</p>
-{figs(("rq-home", "One switch per app: the feeds go, the apps stay."), ("rq-focus", "Focus closes chosen apps for a set time."))}
+{figs(("rq-home-nt", "One switch per app: the feeds go, the apps stay."), ("rq-focus", "Focus closes chosen apps for a set time."))}
 
 <h2 id="night">Step 5: A phone that goes to sleep</h2>
 <p>In Digital Wellbeing, turn on <strong>Bedtime mode</strong> on a schedule. It can switch the screen to greyscale and silence notifications. Greyscale sounds trivial, but colour is a lot of what makes feeds appealing. If you use Reelquit, Sleep Mode closes the short-video feeds on the same schedule.</p>
@@ -499,7 +499,7 @@ DM_EN = {
     "mins": 6,
     "answer": "Digital minimalism means using a few tools on purpose and dropping the rest, an idea Cal Newport popularised in his 2019 book. On Android you can do it without a dumb phone: check Digital Wellbeing to see where your time goes, keep only tools and people on the home screen, allow notifications only from people, remove the endless feeds inside Instagram, YouTube, Facebook and TikTok while keeping messages, and put the phone to sleep with Bedtime mode.",
     "body": DM_EN_BODY,
-    "shots": ["rq-home", "rq-focus"],
+    "shots": ["rq-home-nt", "rq-focus"],
     "faq": [
         ("Do I need a dumb phone for digital minimalism?", "No. A dumb phone is one way to do it, but most people need maps, banking and messaging. A smartphone with a quiet setup and no endless feeds gets you most of the benefit."),
         ("What is a digital declutter?", "Cal Newport's suggestion in Digital Minimalism: take a 30-day break from optional technology, then bring back only the tools that clearly support something you value."),
