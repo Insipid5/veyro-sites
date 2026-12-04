@@ -2,7 +2,7 @@
 Same dark scroll-driven house style as the home page (home.css/home.js), copy written per market,
 own H1 on the local search keyword, Google Play button with a UTM-tagged link, hreflang cluster."""
 import json
-from lib import SITE, OG, MAIL, LOGO, MARK, ic, esc, page, org
+from lib import SITE, OG, MAIL, LOGO, MARK, ic, esc, page, org, PLAY_LIVE, waitlist
 from home2 import tile, shot, _dev, ring, FLOAT
 
 LANGS = ["en", "de", "fr", "sv"]
@@ -323,8 +323,13 @@ C["fr"] = _fr_typo(C["fr"])
 
 
 # --------------------------------------------------------------------------------------------
+SOON = {"en": "COMING SOON ON", "de": "BALD BEI", "fr": "BIENTÔT SUR", "sv": "SNART PÅ"}
+
 def gp_button(lang, c, cls="gp"):
     small, big = c["gp"]
+    if not PLAY_LIVE:
+        return (f'<span class="{cls} soon" role="img" aria-label="{SOON[lang].capitalize()} Google Play">{GP_ICON}'
+                f'<span><small>{SOON[lang]}</small><b>{big}</b></span></span>')
     return (f'<a class="{cls}" href="{esc(play_url(lang))}" rel="noopener" data-gp="{lang}">{GP_ICON}'
             f'<span><small>{small}</small><b>{big}</b></span></a>')
 
@@ -486,7 +491,7 @@ def strip_tags(s):
 def ld(lang, c):
     u = url(lang)
     shots = [SITE + f"/assets/shots/{n}-2.webp" for n in ("rq-apps", "ig-reels-off", "yt-shorts-off", "tt-following", "rq-limits", "rq-focus", "rq-stats")]
-    offer = lambda name, price, dur, unit: {"@type": "Offer", "name": name, "price": price, "priceCurrency": "EUR", "category": "subscription", "url": play_url(lang),
+    offer = lambda name, price, dur, unit: {"@type": "Offer", "name": name, "price": price, "priceCurrency": "EUR", "category": "subscription", **({"url": play_url(lang)} if PLAY_LIVE else {}),
                                             "priceSpecification": {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "EUR", "billingDuration": dur, "unitCode": unit}}
     return [
         {"@type": "WebPage", "@id": u, "url": u, "name": c["title"], "description": c["desc"], "inLanguage": lang,
@@ -495,7 +500,7 @@ def ld(lang, c):
         {"@type": "SoftwareApplication", "@id": u + "#app", "name": "Reelquit: Block Reels & Shorts", "alternateName": "Reelquit",
          "description": c["app_desc"], "inLanguage": lang, "url": u, "image": OG, "screenshot": shots,
          "operatingSystem": "Android 8.0 or later", "applicationCategory": "LifestyleApplication",
-         "downloadUrl": play_url(lang), "installUrl": play_url(lang), "publisher": {"@id": SITE + "/#org"},
+         **({"downloadUrl": play_url(lang), "installUrl": play_url(lang)} if PLAY_LIVE else {}), "publisher": {"@id": SITE + "/#org"},
          "offers": [offer(c["yearly"][0], "29.99", "P1Y", "ANN"), offer(c["monthly"][0], "9.99", "P1M", "MON")]},
         {"@type": "FAQPage", "@id": u + "#faq", "inLanguage": lang, "mainEntity": [
             {"@type": "Question", "name": strip_tags(q), "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in c["faq"]]},
@@ -511,6 +516,6 @@ def build(write):
         assert 110 <= len(c["desc"]) <= 160, (lang, len(c["desc"]))
         og = f'\n<meta property="og:locale" content="{OG_LOCALE[lang]}">' + "".join(
             f'\n<meta property="og:locale:alternate" content="{OG_LOCALE[l]}">' for l in LANGS if l != lang)
-        html_ = page(f"/{lang}/", c["title"], c["desc"], body(lang, c), ld(lang, c), home=True, lang=lang,
+        html_ = page(f"/{lang}/", c["title"], c["desc"], body(lang, c) + waitlist(lang, f"/{lang}/"), ld(lang, c), home=True, lang=lang,
                      head_extra=alts + og, hdr=header(lang, c), ftr=footer(lang, c), extra_css="market.css", quotes=False)
         write(f"/{lang}/", html_)

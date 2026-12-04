@@ -414,3 +414,23 @@ main#main{padding-top:86px}
 .shot img{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);background:var(--card)}
 .shot figcaption{font-size:.9rem;line-height:1.45;color:var(--muted);margin-top:10px}
 @media (max-width:520px){.shots{gap:14px}.shot{flex-basis:calc(50% - 7px)}}
+
+/* 2026-12-04 seo-1: Google Play "coming soon" + iPhone waitlist */
+.gp.soon{cursor:default;opacity:.78}
+.gp.soon:hover{transform:none}
+.store-badge[href]{cursor:pointer;text-decoration:none;color:var(--ink);border-style:solid}
+.wl{max-width:var(--wrap);margin:clamp(48px,8vw,96px) auto 0;padding:0 var(--gut)}
+.wl-in{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,44px);max-width:52rem;margin:0 auto;text-align:left}
+.wl .d2{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.08;margin:0 0 12px}
+.wl-p{color:var(--muted);margin:0 0 22px;max-width:40rem}
+.wl-row{display:flex;flex-wrap:wrap;gap:12px}
+.wl-row input[type=email]{flex:1 1 240px;min-width:0;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:14px 20px;font:400 1.02rem var(--sans)}
+.wl-row input[type=email]:focus{outline:3px solid var(--signal);outline-offset:2px}
+.wl-row .btn{flex:0 0 auto}
+.wl-consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.88rem;line-height:1.5;color:var(--muted)}
+.wl-consent input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--signal)}
+.wl-consent a{color:inherit}
+.wl-msg{margin:14px 0 0;font-weight:600;min-height:1.4em}
+.wl-msg.err{color:var(--alert-ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

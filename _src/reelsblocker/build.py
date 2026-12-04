@@ -81,7 +81,7 @@ HOME_FAQ = [
 
 def home():
     from home2 import body as home_body
-    body = home_body(plans(), HOME_FAQ)
+    body = home_body(plans(), HOME_FAQ) + waitlist("en", "/")
     ld = [{"@type": "WebSite", "@id": SITE + "/#site", "name": "Reelquit", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}},
           app_ld(), faq_ld(HOME_FAQ)]
     write("/", page("/", "Reelquit: Block Reels, Shorts & TikTok For You on Android",
@@ -355,7 +355,7 @@ LEGAL_DESC = {
            "terms": "Conditions d’utilisation de l’app Android Reelquit : abonnement via Google Play, résiliation, remboursement, droit de rétractation et tes droits.",
            "support": "Aide et FAQ de Reelquit : activer le blocage, Accessibilité, réglages de batterie, résiliation, remboursement et suppression de tes données."},
 }
-LEGAL_MOD = {"privacy": "2026-12-02", "terms": "2026-12-04", "support": "2026-12-04"}  # terms/help: introductory offers  # privacy policy revised 2026-12-02 (PostHog line)
+LEGAL_MOD = {"privacy": "2026-12-04", "terms": "2026-12-04", "support": "2026-12-04"}  # terms/help: introductory offers  # privacy policy revised 2026-12-02 (PostHog line)
 OG_LOCALE = {"en": "en_US", "de": "de_DE", "sv": "sv_SE", "fr": "fr_FR"}
 
 def legal_pages():
@@ -434,7 +434,7 @@ def meta_files():
 > Reelquit ("Reelquit: Block Reels & Shorts") is an Android app by Veyro that blocks short-video feeds (Instagram Reels, Explore and suggested posts; YouTube Shorts; Facebook Reels; TikTok's For You) while messages, stories, search, posting and posts from people you follow keep working.
 
 Key facts:
-- Platform: Android 8.0 or later. iPhone version planned for later.
+- Platform: Android 8.0 or later. iPhone version planned for later. iPhone waitlist: the form on the home and market pages ({SITE}/#iphone).
 - Status: coming soon to Google Play (not yet published). Launch updates: {MAIL}
 - A video a friend sends you in a chat still plays.
 - Scroll time: optional daily allowance per app (up to 20 minutes) that starts only when the user presses Start and stops when time is up.

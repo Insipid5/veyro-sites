@@ -40,3 +40,21 @@
     run();
   });
 })();
+
+/* iPhone waitlist: progressive enhancement of the plain POST form */
+(function(){
+  document.querySelectorAll('form[data-waitlist]').forEach(function(f){
+    var msg=f.querySelector('.wl-msg');
+    if(/[?&]waitlist=ok\b/.test(location.search)){msg.textContent=f.getAttribute('data-ok')}
+    f.addEventListener('submit',function(e){
+      if(!window.fetch||!window.FormData)return;
+      e.preventDefault();
+      var b=f.querySelector('button[type=submit]');b.disabled=true;msg.className='wl-msg';msg.textContent='…';
+      fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+        .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+        .then(function(x){msg.textContent=x.j.message||f.getAttribute(x.ok?'data-ok':'data-err');if(x.ok){f.reset()}else{msg.className='wl-msg err'}})
+        .catch(function(){msg.className='wl-msg err';msg.textContent=f.getAttribute('data-err')})
+        .then(function(){b.disabled=false});
+    });
+  });
+})();

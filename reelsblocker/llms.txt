@@ -3,7 +3,7 @@
 > Reelquit ("Reelquit: Block Reels & Shorts") is an Android app by Veyro that blocks short-video feeds (Instagram Reels, Explore and suggested posts; YouTube Shorts; Facebook Reels; TikTok's For You) while messages, stories, search, posting and posts from people you follow keep working.
 
 Key facts:
-- Platform: Android 8.0 or later. iPhone version planned for later.
+- Platform: Android 8.0 or later. iPhone version planned for later. iPhone waitlist: the form on the home and market pages (https://reelsblocker.app/#iphone).
 - Status: coming soon to Google Play (not yet published). Launch updates: support@reelsblocker.app
 - A video a friend sends you in a chat still plays.
 - Scroll time: optional daily allowance per app (up to 20 minutes) that starts only when the user presses Start and stops when time is up.

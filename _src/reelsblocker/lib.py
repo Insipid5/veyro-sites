@@ -11,6 +11,10 @@ NOTIFY = "mailto:support@reelsblocker.app?subject=Notify%20me"
 DATE = "2026-11-30"
 DATE_H = "30 November 2026"
 OG = SITE + "/og.png"
+# Launch switch: False = Google Play buttons render as "Coming soon on Google Play" (no link to the unpublished
+# listing, no Play URLs in schema). On launch day set True and rebuild.
+PLAY_LIVE = False
+PLAY_ID = "app.reelquit.android"
 
 def esc(s):
     return html.escape(s, quote=True)
@@ -273,7 +277,9 @@ def cta_box(title="Get Reelquit when it lands on Google Play", text="€29.99 a 
     return f'<aside class="cta-box"><p class="d3">{esc(title)}</p><p>{esc(text)}</p><a class="btn" href="{NOTIFY}">{ic("mail")}Get notified</a></aside>'
 
 def store_badge():
-    return '<span class="store-badge" aria-label="Coming soon to Google Play"><span>Coming soon</span><b>to Google Play</b></span>'
+    if PLAY_LIVE:
+        return f'<a class="store-badge" href="https://play.google.com/store/apps/details?id={PLAY_ID}" rel="noopener"><span>Get it on</span><b>Google Play</b></a>'
+    return '<span class="store-badge" aria-label="Coming soon on Google Play"><span>Coming soon</span><b>on Google Play</b></span>'
 
 def calc_widget(full=False, start=45):
     extra = ""
@@ -296,3 +302,42 @@ def calc_widget(full=False, start=45):
 <div><dt>Full days over 10 years</dt><dd data-o="days">{round(start*3650/1440)} days</dd></div>
 {extra}</dl>{share}</div>
 </div>'''
+
+
+# ---------------- iPhone waitlist (POST /api/waitlist, Cloudflare Pages Function in /functions) ----------------
+WL = {
+    "en": dict(h="Get Reelquit for iPhone: join the waitlist",
+               p="Reelquit is Android-only for now. Leave your email and we'll write to you once, when the iPhone version is ready. No newsletter.",
+               label="Email address", btn="Join the waitlist",
+               consent='I agree that Veyro stores my email address to tell me when Reelquit is on iPhone. I can ask for it to be deleted anytime at support@reelsblocker.app. More in the <a href="/en/privacy/#s8">Privacy Policy</a>.',
+               ok="You're on the list. We'll email you once, when Reelquit is on iPhone.", err="Something went wrong. Please try again or email support@reelsblocker.app."),
+    "de": dict(h="Reelquit fürs iPhone: trag dich in die Warteliste ein",
+               p="Reelquit gibt es vorerst nur für Android. Hinterlass deine E-Mail-Adresse, dann schreiben wir dir einmal, wenn die iPhone-Version fertig ist. Kein Newsletter.",
+               label="E-Mail-Adresse", btn="Auf die Warteliste",
+               consent='Ich bin einverstanden, dass Veyro meine E-Mail-Adresse speichert, um mir zu sagen, wenn Reelquit fürs iPhone da ist. Ich kann die Löschung jederzeit unter support@reelsblocker.app verlangen. Mehr in der <a href="/de/privacy/#s8">Datenschutzerklärung</a>.',
+               ok="Du stehst auf der Liste. Wir schreiben dir einmal, wenn Reelquit fürs iPhone da ist.", err="Das hat nicht geklappt. Bitte versuch es noch mal oder schreib an support@reelsblocker.app."),
+    "fr": dict(h="Reelquit pour iPhone : rejoins la liste d’attente",
+               p="Reelquit est pour l’instant réservé à Android. Laisse ton e-mail et on t’écrira une seule fois, quand la version iPhone sera prête. Pas de newsletter.",
+               label="Adresse e-mail", btn="Rejoindre la liste",
+               consent='J’accepte que Veyro conserve mon adresse e-mail pour me prévenir quand Reelquit sera disponible sur iPhone. Je peux demander sa suppression à tout moment à support@reelsblocker.app. Plus d’infos dans la <a href="/fr/privacy/#s8">politique de confidentialité</a>.',
+               ok="C’est noté. On t’écrit une seule fois, quand Reelquit arrive sur iPhone.", err="Ça n’a pas marché. Réessaie ou écris à support@reelsblocker.app."),
+    "sv": dict(h="Reelquit för iPhone: ställ dig på väntelistan",
+               p="Reelquit finns bara för Android än så länge. Lämna din e-post så mejlar vi dig en gång, när iPhone-versionen är klar. Inget nyhetsbrev.",
+               label="E-postadress", btn="Ställ mig på listan",
+               consent='Jag godkänner att Veyro sparar min e-postadress för att meddela mig när Reelquit finns för iPhone. Jag kan när som helst be om radering via support@reelsblocker.app. Mer i <a href="/sv/privacy/#s8">integritetspolicyn</a>.',
+               ok="Du står på listan. Vi mejlar dig en gång, när Reelquit finns för iPhone.", err="Något gick fel. Försök igen eller mejla support@reelsblocker.app."),
+}
+
+def waitlist(lang="en", source="/"):
+    t = WL[lang]
+    return f'''<section class="wl" id="iphone" aria-labelledby="wl-h"><div class="wl-in">
+<h2 class="d2" id="wl-h">{t["h"]}</h2><p class="wl-p">{t["p"]}</p>
+<form class="wl-form" method="post" action="/api/waitlist" data-waitlist data-ok="{esc(t["ok"])}" data-err="{esc(t["err"])}">
+<input type="hidden" name="locale" value="{lang}"><input type="hidden" name="source" value="{esc(source)}">
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="wl-row"><label class="sr" for="wl-email-{lang}">{t["label"]}</label>
+<input id="wl-email-{lang}" type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="{t["label"]}">
+<button class="btn" type="submit">{t["btn"]}</button></div>
+<label class="wl-consent"><input type="checkbox" name="consent" value="yes" required> <span>{t["consent"]}</span></label>
+<p class="wl-msg" role="status" aria-live="polite"></p>
+</form></div></section>'''
