@@ -7,11 +7,13 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import *
 from guides import ARTICLES
+import markets
 
 OUT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "reelsblocker"))
 DATAREPORTAL = "https://datareportal.com/reports/digital-2025-global-overview-report"
 GP_REFUND = "https://support.google.com/googleplay/answer/2479637"
 GP_CANCEL = "https://support.google.com/googleplay/answer/7018481"
+MARKETS_DATE = "2026-12-04"
 INDEXNOW_KEY = "8311d57d48eeab876250f926646f665f"  # IndexNow (Bing, Yandex, Seznam...): key file is served at /<key>.txt
 
 def write(path, content):
@@ -351,6 +353,10 @@ def meta_files():
     urls = []
     for p in PAGES:
         urls.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{DATE}</lastmod></url>")
+    m_alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{l}/"/>' for l in markets.LANGS)
+    m_alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/en/"/>'
+    for l in markets.LANGS:
+        urls.append(f"  <url><loc>{SITE}/{l}/</loc><lastmod>{MARKETS_DATE}</lastmod>{m_alts}</url>")
     for kind in LEGAL:
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{l}/{kind}/"/>' for l in ("en", "de", "sv", "fr"))
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/en/{kind}/"/>'
@@ -383,6 +389,7 @@ Key facts:
 
 ## Pages
 - [Home]({SITE}/): overview, features, FAQ
+- Landing pages per market: [English]({SITE}/en/), [Deutsch: Reels blockieren]({SITE}/de/) (Germany, Austria, Switzerland), [Français : bloquer les Reels]({SITE}/fr/) (France, Belgium, Switzerland), [Svenska: blockera Reels]({SITE}/sv/) (Sweden)
 - [Pricing]({SITE}/pricing/): plans, trial terms, billing and refund FAQ
 - [Screen-time calculator]({SITE}/calculator/): minutes a day to hours a year
 - [For students]({SITE}/for/students/)
@@ -406,5 +413,6 @@ Key facts:
 if __name__ == "__main__":
     home(); calculator(); pricing(); guides_index()
     for a in ARTICLES: article(a)
+    markets.build(write)
     students(); parents(); about(); contact(); refunds(); notfound(); legal_pages(); meta_files()
     print("built", len(PAGES) + 1, "pages into", OUT)

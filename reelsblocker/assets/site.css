@@ -405,3 +405,5 @@ main#main{padding-top:86px}
 .bigmark .mk{width:96px;height:96px}
 @media (max-width:900px){.here{display:none}}
 @media (max-width:720px){.top{top:8px}.top .wrap{margin:0 8px;padding:0 6px 0 14px}}
+
+.mk-langs{margin:36px 0 0;font-size:.92rem}
