@@ -16,8 +16,8 @@ FB_AA = "https://www.androidauthority.com/how-to-hide-all-reels-on-facebook-3288
 NOTIFY = "mailto:support@reelsblocker.app?subject=Notify%20me"
 
 SHOT_ALT = {
-    "rq-home-nt": ("Reelquit home screen on Android: protection is on, with Instagram, YouTube, TikTok and Facebook in the app list",
-                "Reelquit-Startbildschirm auf Android: Schutz ist an, mit Instagram, YouTube, TikTok und Facebook in der App-Liste"),
+    "rq-apps": ("Reelquit home screen on Android: protection check all good, with Instagram, YouTube, TikTok and Facebook in the app list",
+                "Reelquit-Startbildschirm auf Android: Schutzprüfung in Ordnung, mit Instagram, YouTube, TikTok und Facebook in der App-Liste"),
     "ig-reels-off": ("Instagram on Android with Reelquit on: the Reels tab is crossed out and a pill says Reels are off",
                      "Instagram auf Android mit Reelquit: Der Reels-Tab ist durchgestrichen, ein Hinweis zeigt, dass Reels aus sind"),
     "yt-shorts-off": ("YouTube on Android with Reelquit on: the Shorts tab is crossed out",
@@ -32,10 +32,12 @@ SHOT_ALT = {
                  "Reelquit-Fokus: eine Fokus-Sitzung, bereit zum Start"),
 }
 
+SHOT_H = {"rq-apps": 1160}  # cropped below the plan line
+
 def fig(name, cap, lang="en"):
     alt = SHOT_ALT[name][0 if lang == "en" else 1]
     return (f'<figure class="shot"><img src="/assets/shots/{name}-2-405.webp" srcset="/assets/shots/{name}-2-405.webp 405w, '
-            f'/assets/shots/{name}-2.webp 810w" sizes="(max-width:720px) 70vw, 260px" alt="{alt}" width="810" height="1800" '
+            f'/assets/shots/{name}-2.webp 810w" sizes="(max-width:720px) 70vw, 260px" alt="{alt}" width="810" height="{SHOT_H.get(name, 1800)}" '
             f'loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>')
 
 def figs(*items, lang="en"):
@@ -386,7 +388,7 @@ FB_EN_BODY = f"""
 
 <h2 id="reelquit">Option 3: Block Facebook Reels with Reelquit</h2>
 <p>Reelquit blocks <strong>Reels on Facebook</strong> on Android. When a Reels screen opens, it recognises it on your phone and steps you back out or covers that part of the screen. Your feed, groups, Marketplace and profile keep working. Reelquit doesn't log into your account and never saves or sends what you see.</p>
-{figs(("rq-home-nt", "Pick the apps to protect. Facebook sits next to Instagram, YouTube and TikTok."), ("rq-stats", "Stats show how often the feed was blocked."))}
+{figs(("rq-apps", "Pick the apps to protect. Facebook sits next to Instagram, YouTube and TikTok."), ("rq-stats", "Stats show how often the feed was blocked."))}
 <h3>Step by step</h3>
 <ol>
 <li><strong>Install Reelquit</strong> from Google Play. It's coming soon; <a href="{NOTIFY}">get notified</a> on launch day.</li>
@@ -422,7 +424,7 @@ FB_EN = {
     "mins": 5,
     "answer": "Facebook has no setting that turns Reels off. For free you can tap Hide reel to see fewer, set autoplay to Never in Settings › Media, and unfollow pages that post them, or pause all of Facebook with an Android Digital Wellbeing timer. To block Facebook Reels on Android while your feed, groups and Marketplace keep working, use a feed blocker such as Reelquit.",
     "body": FB_EN_BODY,
-    "shots": ["rq-home-nt", "rq-stats"],
+    "shots": ["rq-apps", "rq-stats"],
     "faq": [
         ("Can I remove the Video tab from Facebook?", "Not with Facebook's own settings. On Android, a blocker like Reelquit stops Reels screens from opening, so the tab takes you back instead of into the feed."),
         ("Will blocking Reels affect Messenger?", "No. Messenger is a separate app and isn't touched."),
@@ -469,7 +471,7 @@ DM_EN_BODY = f"""
 <li><strong>TikTok</strong>: start on Following and set a daily limit (<a href="/guides/stop-tiktok-for-you-feed/">how to</a>).</li>
 </ul>
 <p>If the built-in settings don't hold, Reelquit blocks Instagram Reels, Explore and suggested posts, YouTube Shorts, Facebook Reels and TikTok's For You on Android while messages and posts from people you follow keep working.</p>
-{figs(("rq-home-nt", "One switch per app: the feeds go, the apps stay."), ("rq-focus", "Focus closes chosen apps for a set time."))}
+{figs(("rq-apps", "One switch per app: the feeds go, the apps stay."), ("rq-focus", "Focus closes chosen apps for a set time."))}
 
 <h2 id="night">Step 5: A phone that goes to sleep</h2>
 <p>In Digital Wellbeing, turn on <strong>Bedtime mode</strong> on a schedule. It can switch the screen to greyscale and silence notifications. Greyscale sounds trivial, but colour is a lot of what makes feeds appealing. If you use Reelquit, Sleep Mode closes the short-video feeds on the same schedule.</p>
@@ -499,7 +501,7 @@ DM_EN = {
     "mins": 6,
     "answer": "Digital minimalism means using a few tools on purpose and dropping the rest, an idea Cal Newport popularised in his 2019 book. On Android you can do it without a dumb phone: check Digital Wellbeing to see where your time goes, keep only tools and people on the home screen, allow notifications only from people, remove the endless feeds inside Instagram, YouTube, Facebook and TikTok while keeping messages, and put the phone to sleep with Bedtime mode.",
     "body": DM_EN_BODY,
-    "shots": ["rq-home-nt", "rq-focus"],
+    "shots": ["rq-apps", "rq-focus"],
     "faq": [
         ("Do I need a dumb phone for digital minimalism?", "No. A dumb phone is one way to do it, but most people need maps, banking and messaging. A smartphone with a quiet setup and no endless feeds gets you most of the benefit."),
         ("What is a digital declutter?", "Cal Newport's suggestion in Digital Minimalism: take a 30-day break from optional technology, then bring back only the tools that clearly support something you value."),

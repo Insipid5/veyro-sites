@@ -107,7 +107,7 @@ def body(plans_html, faq):
 <section class="fan" data-sticky="fan" aria-label="Reelquit on three screens">
 <div class="stick"><div class="row">
 {_dev("l shot", shot("ig-reels-off-2", "Instagram with the Reels tab blocked by Reelquit"))}
-{_dev("c shot", shot("rq-home-nt-2", "Reelquit home screen on Android: Protection is on"))}
+{_dev("c shot", shot("tt-following-2", "TikTok on Android with Reelquit on: it opens on Following instead of For You"))}
 {_dev("r shot", shot("yt-shorts-off-2", "YouTube with Shorts turned off by Reelquit"))}
 </div>
 <svg class="arc" viewBox="0 0 1200 260" aria-hidden="true"><path id="arcp" d="M60 220 Q600 40 1140 220" fill="none"/><text text-anchor="middle"><textPath href="#arcp" startOffset="50%">Stop the scroll</textPath></text></svg>

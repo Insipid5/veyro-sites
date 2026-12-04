@@ -355,7 +355,7 @@ LEGAL_DESC = {
            "terms": "Conditions d’utilisation de l’app Android Reelquit : abonnement via Google Play, résiliation, remboursement, droit de rétractation et tes droits.",
            "support": "Aide et FAQ de Reelquit : activer le blocage, Accessibilité, réglages de batterie, résiliation, remboursement et suppression de tes données."},
 }
-LEGAL_MOD = {"privacy": "2026-12-02"}  # privacy policy revised 2026-12-02 (PostHog line)
+LEGAL_MOD = {"privacy": "2026-12-02", "terms": "2026-12-04", "support": "2026-12-04"}  # terms/help: introductory offers  # privacy policy revised 2026-12-02 (PostHog line)
 OG_LOCALE = {"en": "en_US", "de": "de_DE", "sv": "sv_SE", "fr": "fr_FR"}
 
 def legal_pages():
@@ -420,7 +420,7 @@ def meta_files():
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{l}/{kind}/"/>' for l in ("en", "de", "sv", "fr"))
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/en/{kind}/"/>'
         for l in ("en", "de", "sv", "fr"):
-            urls.append(f"  <url><loc>{SITE}/{l}/{kind}/</loc><lastmod>{DATE}</lastmod>{alts}</url>")
+            urls.append(f"  <url><loc>{SITE}/{l}/{kind}/</loc><lastmod>{LEGAL_MOD.get(kind, DATE)}</lastmod>{alts}</url>")
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + "\n".join(urls) + "\n</urlset>\n")

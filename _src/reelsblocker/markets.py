@@ -409,7 +409,7 @@ def body(lang, c):
 <section class="fan" data-sticky="fan" aria-label="{c["fan_label"]}">
 <div class="stick"><div class="row">
 {_dev("l shot", shot("ig-reels-off-2", esc(c["alt_ig"])))}
-{_dev("c shot", shot("rq-home-nt-2", esc(c["alt_home"])))}
+{_dev("c shot", shot("tt-following-2", esc(c["alt_tt"])))}
 {_dev("r shot", shot("yt-shorts-off-2", esc(c["alt_yt"])))}
 </div>
 <svg class="arc" viewBox="0 0 1200 260" aria-hidden="true"><path id="arcp" d="M60 220 Q600 40 1140 220" fill="none"/><text text-anchor="middle"><textPath href="#arcp" startOffset="50%">{c["arc"]}</textPath></text></svg>
@@ -485,7 +485,7 @@ def strip_tags(s):
 
 def ld(lang, c):
     u = url(lang)
-    shots = [SITE + f"/assets/shots/{n}-2.webp" for n in ("rq-home-nt", "ig-reels-off", "yt-shorts-off", "tt-following", "rq-limits", "rq-focus", "rq-stats")]
+    shots = [SITE + f"/assets/shots/{n}-2.webp" for n in ("rq-apps", "ig-reels-off", "yt-shorts-off", "tt-following", "rq-limits", "rq-focus", "rq-stats")]
     offer = lambda name, price, dur, unit: {"@type": "Offer", "name": name, "price": price, "priceCurrency": "EUR", "category": "subscription", "url": play_url(lang),
                                             "priceSpecification": {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "EUR", "billingDuration": dur, "unitCode": unit}}
     return [

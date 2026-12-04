@@ -124,7 +124,7 @@ YT_BODY = f"""
 
 <h2 id="reelquit">Option 3: Block Shorts and keep YouTube with Reelquit</h2>
 <p>Reelquit blocks <strong>YouTube Shorts</strong> on Android while regular videos, subscriptions and search keep working. When the Shorts player or tab opens, Reelquit recognises it on your phone and steps you back out or covers it, and mutes any Short playing underneath. Nothing you watch is saved or sent anywhere.</p>
-{figs(("yt-shorts-off", "YouTube with Reelquit on: the Shorts tab is crossed out, everything else works."), ("rq-home-nt", "Reelquit home: protection is on for the apps you picked."))}
+{figs(("yt-shorts-off", "YouTube with Reelquit on: the Shorts tab is crossed out, everything else works."), ("rq-apps", "Reelquit home: your protected apps, checked and working."))}
 <h3>Step by step</h3>
 <ol>
 <li><strong>Install Reelquit</strong> from Google Play (coming soon; <a href="mailto:support@reelsblocker.app?subject=Notify%20me">get notified</a>).</li>
