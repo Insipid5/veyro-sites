@@ -11,6 +11,10 @@ NOTIFY = "mailto:support@reelsblocker.app?subject=Notify%20me"
 DATE = "2026-11-30"
 DATE_H = "30 November 2026"
 OG = SITE + "/og.png"
+# Launch switch: False = Google Play buttons render as "Coming soon on Google Play" (no link to the unpublished
+# listing, no Play URLs in schema). On launch day set True and rebuild.
+PLAY_LIVE = False
+PLAY_ID = "app.reelquit.android"
 
 def esc(s):
     return html.escape(s, quote=True)
@@ -69,7 +73,7 @@ def ph_home():
     return phone(
         '<div class="ttl sm">Reelquit</div>'
         f'<div class="ac flat"><div class="shield"><span>{ic("shieldok")}</span>Protection is on</div></div>'
-        '<div class="mute">Free trial: day 3 of 7</div>'
+        '<div class="mute">Yearly plan · renews in Google Play</div>'
         '<div class="stat2"><div><b>41</b><span>Reels blocked today</span></div><div><b>12 min</b><span>Scroll time left</span></div></div>'
         f'<div class="ac"><div class="ach">{ic("clock")}Scroll time</div><p class="mute" style="margin:.6em 0 0">Up to 20 minutes today, after you press Start.</p></div>'
         '<div class="pill">Open Instagram</div><div class="lnks"><span>Stats</span><span>Settings</span></div>',
@@ -123,11 +127,11 @@ def ph_paywall():
     return phone(
         '<div class="ttl" style="font-size:2.6em;text-align:center;margin-top:1em;line-height:1.1">Get your 192 hours back.</div>'
         '<ul class="chk">' + "".join(f'<li><span>{ic("check")}</span>{x}</li>' for x in ("Block Reels, Shorts and For You", "Daily limits for every app", "Sleep Mode and Focus timer")) + '</ul>'
-        '<div class="planrow on"><span class="r"></span><div><b>Yearly, 7 days free</b><br>billed €29.99/year</div><strong>€2.49<small>per month</small></strong></div>'
-        '<div class="planrow"><span class="r"></span><div><b>Monthly</b><br>billed monthly, no trial</div><strong>€9.99<small>per month</small></strong></div>'
+        '<div class="planrow on"><span class="r"></span><div><b>Yearly</b><br>billed €29.99/year</div><strong>€2.49<small>per month</small></strong></div>'
+        '<div class="planrow"><span class="r"></span><div><b>Monthly</b><br>billed monthly</div><strong>€9.99<small>per month</small></strong></div>'
         '<p class="mute" style="text-align:center;margin:0">Cancel anytime in Google Play.</p>'
         '<div class="pill">Start my 7 free days</div>',
-        None, "Reelquit subscription screen: yearly plan with 7 days free, €2.49 per month billed €29.99 per year, or monthly €9.99.")
+        None, "Reelquit subscription screen: yearly plan at €2.49 per month billed €29.99 per year, or monthly €9.99.")
 
 # ---------- layout ----------
 NAV = [("/#features", "Features"), ("/pricing/", "Pricing"), ("/guides/", "Guides"), ("/calculator/", "Calculator"), ("/for/parents/", "Parents")]
@@ -139,6 +143,8 @@ GUIDES = [
     ("/guides/turn-off-youtube-shorts-android/", "How to turn off YouTube Shorts on Android"),
     ("/guides/stop-tiktok-for-you-feed/", "How to stop TikTok's For You feed from taking over"),
     ("/guides/screen-time-limits-vs-blocking/", "Screen-time limits vs. blocking the feed: what actually works"),
+    ("/guides/reels-addiction/", "Reels addiction: why you can't stop scrolling, and what helps"),
+    ("/guides/sociallite-alternative-android/", "SocialLite alternative for Android: Reelquit vs SocialLite"),
 ]
 
 def header(path):
@@ -155,7 +161,7 @@ def header(path):
 
 def footer():
     g = "".join(f'<li><a href="{h}">{short}</a></li>'
-                for (h, _t), short in zip(GUIDES, ["Block Instagram Reels", "Turn off YouTube Shorts", "Stop TikTok For You", "Limits vs. blocking"]))
+                for (h, _t), short in zip(GUIDES, ["Block Instagram Reels", "Turn off YouTube Shorts", "Stop TikTok For You", "Limits vs. blocking", "Reels addiction", "SocialLite alternative"]))
     return f'''<footer class="foot"><div class="wrap">
 <div class="fgrid">
 <div class="fbrand"><a class="brand" href="/" aria-label="Reelquit home">{LOGO}</a><p>Blocks Reels, Shorts and For You on Android. Keeps your messages. Made by Veyro.</p><span class="bigmark" aria-hidden="true">{MARK}</span></div>
@@ -180,9 +186,9 @@ def app_ld():
             "operatingSystem": "Android 8.0 or later", "softwareRequirements": "Android 8.0 or later", "applicationCategory": "LifestyleApplication",
             "description": "Blocks Instagram Reels, YouTube Shorts, Facebook Reels and TikTok's For You feed on Android while messages, stories, search and posts from people you follow keep working.",
             "url": SITE + "/", "image": OG, "publisher": {"@id": SITE + "/#org"},
-            "screenshot": [SITE + f"/assets/shots/{n}-2.webp" for n in ("rq-home", "ig-reels-off", "yt-shorts-off", "rq-limits", "rq-focus", "rq-stats")],
+            "screenshot": [SITE + f"/assets/shots/{n}-2.webp" for n in ("rq-apps", "ig-reels-off", "yt-shorts-off", "rq-limits", "rq-focus", "rq-stats")],
             "offers": [
-                {"@type": "Offer", "name": "Yearly (7-day free trial)", "price": "29.99", "priceCurrency": "EUR", "category": "subscription",
+                {"@type": "Offer", "name": "Yearly", "price": "29.99", "priceCurrency": "EUR", "category": "subscription",
                  "priceSpecification": {"@type": "UnitPriceSpecification", "price": "29.99", "priceCurrency": "EUR", "billingDuration": "P1Y", "unitCode": "ANN"}},
                 {"@type": "Offer", "name": "Monthly", "price": "9.99", "priceCurrency": "EUR", "category": "subscription",
                  "priceSpecification": {"@type": "UnitPriceSpecification", "price": "9.99", "priceCurrency": "EUR", "billingDuration": "P1M", "unitCode": "MON"}}]}
@@ -228,7 +234,7 @@ def page(path, title, desc, body, ld=None, og_type="website", home=False, lang="
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{url}">{head_extra}
+<link rel="canonical" href="{url}">{head_extra}{'' if 'og:locale' in head_extra else f'{chr(10)}<meta property="og:locale" content="{ {"en": "en_US", "de": "de_DE", "fr": "fr_FR", "sv": "sv_SE"}[lang] }">'}
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Reelquit">
@@ -267,11 +273,13 @@ def page(path, title, desc, body, ld=None, og_type="website", home=False, lang="
 </html>
 '''
 
-def cta_box(title="Get Reelquit when it lands on Google Play", text="7-day free trial. No account needed. One email when it is live, nothing else."):
+def cta_box(title="Get Reelquit when it lands on Google Play", text="€29.99 a year or €9.99 a month. No account needed. One email when it is live, nothing else."):
     return f'<aside class="cta-box"><p class="d3">{esc(title)}</p><p>{esc(text)}</p><a class="btn" href="{NOTIFY}">{ic("mail")}Get notified</a></aside>'
 
 def store_badge():
-    return '<span class="store-badge" aria-label="Coming soon to Google Play"><span>Coming soon</span><b>to Google Play</b></span>'
+    if PLAY_LIVE:
+        return f'<a class="store-badge" href="https://play.google.com/store/apps/details?id={PLAY_ID}" rel="noopener"><span>Get it on</span><b>Google Play</b></a>'
+    return '<span class="store-badge" aria-label="Coming soon on Google Play"><span>Coming soon</span><b>on Google Play</b></span>'
 
 def calc_widget(full=False, start=45):
     extra = ""
@@ -294,3 +302,42 @@ def calc_widget(full=False, start=45):
 <div><dt>Full days over 10 years</dt><dd data-o="days">{round(start*3650/1440)} days</dd></div>
 {extra}</dl>{share}</div>
 </div>'''
+
+
+# ---------------- iPhone waitlist (POST /api/waitlist, Cloudflare Pages Function in /functions) ----------------
+WL = {
+    "en": dict(h="Get Reelquit for iPhone: join the waitlist",
+               p="Reelquit is Android-only for now. Leave your email and we'll write to you once, when the iPhone version is ready. No newsletter.",
+               label="Email address", btn="Join the waitlist",
+               consent='I agree that Veyro stores my email address to tell me when Reelquit is on iPhone. I can ask for it to be deleted anytime at support@reelsblocker.app. More in the <a href="/en/privacy/#s8">Privacy Policy</a>.',
+               ok="You're on the list. We'll email you once, when Reelquit is on iPhone.", err="Something went wrong. Please try again or email support@reelsblocker.app."),
+    "de": dict(h="Reelquit fürs iPhone: trag dich in die Warteliste ein",
+               p="Reelquit gibt es vorerst nur für Android. Hinterlass deine E-Mail-Adresse, dann schreiben wir dir einmal, wenn die iPhone-Version fertig ist. Kein Newsletter.",
+               label="E-Mail-Adresse", btn="Auf die Warteliste",
+               consent='Ich bin einverstanden, dass Veyro meine E-Mail-Adresse speichert, um mir zu sagen, wenn Reelquit fürs iPhone da ist. Ich kann die Löschung jederzeit unter support@reelsblocker.app verlangen. Mehr in der <a href="/de/privacy/#s8">Datenschutzerklärung</a>.',
+               ok="Du stehst auf der Liste. Wir schreiben dir einmal, wenn Reelquit fürs iPhone da ist.", err="Das hat nicht geklappt. Bitte versuch es noch mal oder schreib an support@reelsblocker.app."),
+    "fr": dict(h="Reelquit pour iPhone : rejoins la liste d’attente",
+               p="Reelquit est pour l’instant réservé à Android. Laisse ton e-mail et on t’écrira une seule fois, quand la version iPhone sera prête. Pas de newsletter.",
+               label="Adresse e-mail", btn="Rejoindre la liste",
+               consent='J’accepte que Veyro conserve mon adresse e-mail pour me prévenir quand Reelquit sera disponible sur iPhone. Je peux demander sa suppression à tout moment à support@reelsblocker.app. Plus d’infos dans la <a href="/fr/privacy/#s8">politique de confidentialité</a>.',
+               ok="C’est noté. On t’écrit une seule fois, quand Reelquit arrive sur iPhone.", err="Ça n’a pas marché. Réessaie ou écris à support@reelsblocker.app."),
+    "sv": dict(h="Reelquit för iPhone: ställ dig på väntelistan",
+               p="Reelquit finns bara för Android än så länge. Lämna din e-post så mejlar vi dig en gång, när iPhone-versionen är klar. Inget nyhetsbrev.",
+               label="E-postadress", btn="Ställ mig på listan",
+               consent='Jag godkänner att Veyro sparar min e-postadress för att meddela mig när Reelquit finns för iPhone. Jag kan när som helst be om radering via support@reelsblocker.app. Mer i <a href="/sv/privacy/#s8">integritetspolicyn</a>.',
+               ok="Du står på listan. Vi mejlar dig en gång, när Reelquit finns för iPhone.", err="Något gick fel. Försök igen eller mejla support@reelsblocker.app."),
+}
+
+def waitlist(lang="en", source="/"):
+    t = WL[lang]
+    return f'''<section class="wl" id="iphone" aria-labelledby="wl-h"><div class="wl-in">
+<h2 class="d2" id="wl-h">{t["h"]}</h2><p class="wl-p">{t["p"]}</p>
+<form class="wl-form" method="post" action="/api/waitlist" data-waitlist data-ok="{esc(t["ok"])}" data-err="{esc(t["err"])}">
+<input type="hidden" name="locale" value="{lang}"><input type="hidden" name="source" value="{esc(source)}">
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="wl-row"><label class="sr" for="wl-email-{lang}">{t["label"]}</label>
+<input id="wl-email-{lang}" type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="{t["label"]}">
+<button class="btn" type="submit">{t["btn"]}</button></div>
+<label class="wl-consent"><input type="checkbox" name="consent" value="yes" required> <span>{t["consent"]}</span></label>
+<p class="wl-msg" role="status" aria-live="polite"></p>
+</form></div></section>'''

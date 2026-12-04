@@ -1,4 +1,5 @@
 """Guide articles. Plain HTML bodies; headings carry ids used for the table of contents."""
+from posts import figs
 
 DR = "https://datareportal.com/reports/digital-2025-global-overview-report"
 DW = "https://support.google.com/android/answer/9346420"
@@ -34,6 +35,7 @@ IG_BODY = f"""
 
 <h2 id="reelquit">Option 3: Block Reels and keep your DMs with Reelquit</h2>
 <p>Reelquit is an Android app that blocks only the feed parts of Instagram: <strong>Reels, Explore and suggested posts</strong>. Messages, stories, search, posting and posts from people you follow keep working. A Reel a friend sends you in a chat still plays.</p>
+{figs(("ig-reels-off", "Instagram with Reelquit on: the Reels tab is crossed out, chats still open."), ("rq-limits", "Limits: no Reels, or up to 20 minutes a day that you start yourself."))}
 <p>It works through Android's Accessibility service. When a Reels screen opens, Reelquit recognises it on your phone and steps you back out, switches tab or covers that part of the screen. It doesn't log into your account, doesn't change Instagram and never saves or sends your messages.</p>
 <h3>Step by step</h3>
 <ol>
@@ -52,7 +54,7 @@ IG_BODY = f"""
 <tr><td>Following feed + snooze suggestions</td><td>No, reduces them</td><td>Yes</td><td>Free</td></tr>
 <tr><td>Instagram's time limit</td><td>No, reminder only</td><td>Yes</td><td>Free</td></tr>
 <tr><td>Digital Wellbeing app timer</td><td>Pauses the whole app</td><td>No, once time is up</td><td>Free</td></tr>
-<tr><td>Reelquit</td><td>Yes, plus Explore and suggestions</td><td>Yes</td><td>7 days free, then €29.99/year</td></tr>
+<tr><td>Reelquit</td><td>Yes, plus Explore and suggestions</td><td>Yes</td><td>€29.99/year or €9.99/month</td></tr>
 </tbody></table></div>
 <p>If you rarely open Reels and just want fewer suggestions, the free settings may be enough. If you open Instagram to reply to someone and lose half an hour, the problem is the feed itself, and blocking it is the fix that doesn't rely on willpower in the moment.</p>
 
@@ -78,7 +80,7 @@ IG = {
         ("Will I still see Reels my friends send me?", "With Reelquit, yes. A Reel sent to you in a chat still plays. Only the feeds are blocked."),
         ("Does blocking Reels affect my account?", "No. Blocking happens on your phone. Nothing is posted, nobody is notified, and your account and followers are unchanged."),
         ("Does deleting and reinstalling Instagram remove Reels?", "No. Reels are part of every current version of the app and come back after reinstalling or updating."),
-        ("Is there a free way to block only Reels?", "Not reliably. The free options either reduce Reels (Following feed, snoozing suggestions) or pause the whole app (Digital Wellbeing). Reelquit has a 7-day free trial if you want to test feed blocking."),
+        ("Is there a free way to block only Reels?", "Not reliably. The free options either reduce Reels (Following feed, snoozing suggestions) or pause the whole app (Digital Wellbeing). Reelquit costs €29.99 a year or €9.99 a month and you can cancel anytime in Google Play."),
     ],
     "howto": ("Block Instagram Reels on Android with Reelquit", [
         ("Install Reelquit", "Install Reelquit from Google Play."),
@@ -95,7 +97,15 @@ YT_BODY = f"""
 <p>Here's what you can do on Android, starting with the free options.</p>
 
 <h2 id="why">Can you turn off Shorts in YouTube's settings?</h2>
-<p>No. YouTube has no permanent on/off switch for Shorts. The Shorts tab sits in the bottom bar, Shorts shelves appear on the home page and in search, and a tapped Short opens the full vertical feed. YouTube offers a few ways to see fewer of them, but none removes them.</p>
+<p>Partly. Since April 2026 YouTube lets you set the <strong>Shorts feed limit to 0 minutes</strong> in the Android and iPhone apps. Before that, the lowest limit was 15 minutes. With the limit at zero, Shorts leave the home page and scrolling the Shorts feed stops at a "you've reached your Shorts limit" screen (<a href="https://9to5google.com/2026/04/15/youtube-shorts-turn-off-zero-minute-timer-setting/" rel="noopener">9to5Google</a>, <a href="https://heise.de/-11259997" rel="noopener">heise online</a>).</p>
+<p>It isn't a full off switch. Shorts still appear in your Subscriptions feed, a single Short still opens when you tap one, and the limit is a setting you can raise again in a few taps. YouTube said the option was live for supervised accounts and rolling out to everyone, so it may not be on every phone yet. The website and TV apps don't have it.</p>
+<h3>How to set the Shorts limit to zero</h3>
+<ol>
+<li>Tap your <strong>profile picture</strong>, then the <strong>settings</strong> gear.</li>
+<li>Open <strong>Time management</strong> and find the <strong>Shorts feed limit</strong>.</li>
+<li>Choose <strong>0 minutes</strong>, then close and reopen YouTube.</li>
+</ol>
+<p>If your app has this setting, start here. It's free and it covers most of the problem. The rest of this guide is for when it isn't enough: Shorts in Subscriptions, a limit you keep raising, or a phone that doesn't have the option yet.</p>
 
 <h2 id="free-youtube">Option 1: Free settings inside YouTube</h2>
 <h3>Tell YouTube you want fewer Shorts</h3>
@@ -114,6 +124,7 @@ YT_BODY = f"""
 
 <h2 id="reelquit">Option 3: Block Shorts and keep YouTube with Reelquit</h2>
 <p>Reelquit blocks <strong>YouTube Shorts</strong> on Android while regular videos, subscriptions and search keep working. When the Shorts player or tab opens, Reelquit recognises it on your phone and steps you back out or covers it, and mutes any Short playing underneath. Nothing you watch is saved or sent anywhere.</p>
+{figs(("yt-shorts-off", "YouTube with Reelquit on: the Shorts tab is crossed out, everything else works."), ("rq-apps", "Reelquit home: your protected apps, checked and working."))}
 <h3>Step by step</h3>
 <ol>
 <li><strong>Install Reelquit</strong> from Google Play (coming soon; <a href="mailto:support@reelsblocker.app?subject=Notify%20me">get notified</a>).</li>
@@ -128,11 +139,12 @@ YT_BODY = f"""
 <div class="tablewrap"><table>
 <thead><tr><th scope="col">Option</th><th scope="col">Effect on Shorts</th><th scope="col">Long videos</th><th scope="col">Cost</th></tr></thead>
 <tbody>
+<tr><td>Shorts feed limit at 0 minutes</td><td>Off the home page; still in Subscriptions</td><td>Unaffected</td><td>Free</td></tr>
 <tr><td>"Fewer Shorts" on a shelf</td><td>Hides a shelf for a while</td><td>Unaffected</td><td>Free</td></tr>
 <tr><td>Watch history off</td><td>Fewer recommendations, tab stays</td><td>Fewer recommendations</td><td>Free</td></tr>
 <tr><td>Break and bedtime reminders</td><td>Reminder only</td><td>Reminder only</td><td>Free</td></tr>
 <tr><td>Digital Wellbeing timer</td><td>Pauses all of YouTube</td><td>Paused too</td><td>Free</td></tr>
-<tr><td>Reelquit</td><td>Blocked</td><td>Work as usual</td><td>7 days free, then €29.99/year</td></tr>
+<tr><td>Reelquit</td><td>Blocked</td><td>Work as usual</td><td>€29.99/year or €9.99/month</td></tr>
 </tbody></table></div>
 
 
@@ -158,12 +170,12 @@ YT = {
     "path": "/guides/turn-off-youtube-shorts-android/",
     "title": "How to turn off YouTube Shorts on Android",
     "short": "Turn off YouTube Shorts",
-    "desc": "YouTube has no permanent switch for Shorts. Here are the free settings that reduce them, Android's own tools, and how to block Shorts while keeping regular YouTube.",
+    "desc": "YouTube now lets you set the Shorts feed limit to 0 minutes. Here is how, what it still lets through, and how to block Shorts fully while keeping regular YouTube.",
     "mins": 6,
-    "answer": "YouTube has no permanent setting to turn off Shorts. On Android you can hide the Shorts shelf for a while with \"fewer Shorts\", turn off watch history, use YouTube's break reminders, or pause all of YouTube with a Digital Wellbeing timer. To block only Shorts while regular videos, subscriptions and search keep working, use a blocker such as Reelquit.",
+    "answer": "Partly. Since April 2026 the YouTube app lets you set the Shorts feed limit to 0 minutes (profile picture › Settings › Time management). That takes Shorts off the home page, but they still show in Subscriptions, a tapped Short still plays and the limit can be raised again. To block the Shorts tab and player completely while regular videos, subscriptions and search keep working, use a blocker such as Reelquit.",
     "body": YT_BODY,
     "faq": [
-        ("Is there a setting to disable YouTube Shorts permanently?", "No. YouTube lets you see fewer Shorts for a while, but there's no permanent switch. A blocker like Reelquit can stop the Shorts tab and player from opening on Android."),
+        ("Is there a setting to disable YouTube Shorts permanently?", "Not completely. Setting the Shorts feed limit to 0 minutes under Time management takes Shorts off the home page, but they still appear in Subscriptions and the limit can be changed back. A blocker like Reelquit stops the Shorts tab and player from opening on Android."),
         ("Does turning off watch history remove Shorts?", "It reduces personalised recommendations on the home page, but the Shorts tab and Shorts in search still work."),
         ("Will blocking Shorts affect long YouTube videos?", "Not with Reelquit. Regular videos, subscriptions and search work as usual; only Shorts are blocked."),
         ("Can I still watch a Short someone sends me?", "Yes. A video a friend sends you still plays."),
@@ -204,6 +216,7 @@ TT_BODY = f"""
 
 <h2 id="reelquit">Option 3: Block For You with Reelquit</h2>
 <p>Reelquit blocks TikTok's <strong>For You</strong> feed on Android. Messages, search and posting keep working, so you can still reply to friends and share your own videos. When For You opens, Reelquit recognises it on your phone and moves you away from it or covers it, and mutes the video playing underneath.</p>
+{figs(("tt-following", "TikTok with Reelquit on: it opens on Following instead of For You."), ("rq-stats", "Stats: blocked attempts and time saved."))}
 <h3>Step by step</h3>
 <ol>
 <li><strong>Install Reelquit</strong> from Google Play (coming soon; <a href="mailto:support@reelsblocker.app?subject=Notify%20me">get notified</a>).</li>
@@ -222,7 +235,7 @@ TT_BODY = f"""
 <tr><td>TikTok screen time limit</td><td>Passcode prompt after the limit</td><td>Prompt applies to the whole app</td><td>Free</td></tr>
 <tr><td>Refresh feed, keywords, Not interested</td><td>Changes content, not time</td><td>Work</td><td>Free</td></tr>
 <tr><td>Digital Wellbeing timer</td><td>Pauses all of TikTok</td><td>Paused too</td><td>Free</td></tr>
-<tr><td>Reelquit</td><td>Blocked</td><td>Work</td><td>7 days free, then €29.99/year</td></tr>
+<tr><td>Reelquit</td><td>Blocked</td><td>Work</td><td>€29.99/year or €9.99/month</td></tr>
 </tbody></table></div>
 
 

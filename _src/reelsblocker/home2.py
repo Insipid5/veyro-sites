@@ -99,7 +99,7 @@ def body(plans_html, faq):
 <div>
 <h1 class="h-dis">Keep the chats.<br><span class="grad2">Lose the scroll.</span></h1>
 <div class="ctas"><a class="btn-w" href="{NOTIFY}">{ic("mail")}Get notified</a><span class="pill-o"><small>Coming soon</small><b>to Google Play</b></span></div>
-<div class="facts"><span><b>7 days</b>free trial</span><span><b>0</b>accounts needed</span><span><b>4</b>apps covered</span></div>
+<div class="facts"><span><b>€29.99</b>a year</span><span><b>0</b>accounts needed</span><span><b>4</b>apps covered</span></div>
 <p class="explore">Scroll to explore <span>↓</span></p>
 </div>
 </section>
@@ -107,7 +107,7 @@ def body(plans_html, faq):
 <section class="fan" data-sticky="fan" aria-label="Reelquit on three screens">
 <div class="stick"><div class="row">
 {_dev("l shot", shot("ig-reels-off-2", "Instagram with the Reels tab blocked by Reelquit"))}
-{_dev("c shot", shot("rq-home-2", "Reelquit home screen on Android: Protection is on"))}
+{_dev("c shot", shot("tt-following-2", "TikTok on Android with Reelquit on: it opens on Following instead of For You"))}
 {_dev("r shot", shot("yt-shorts-off-2", "YouTube with Shorts turned off by Reelquit"))}
 </div>
 <svg class="arc" viewBox="0 0 1200 260" aria-hidden="true"><path id="arcp" d="M60 220 Q600 40 1140 220" fill="none"/><text text-anchor="middle"><textPath href="#arcp" startOffset="50%">Stop the scroll</textPath></text></svg>
@@ -187,7 +187,7 @@ def body(plans_html, faq):
 </div></section>
 
 <section class="blk" aria-labelledby="price-h"><div class="wrap">
-<div class="section-head"><h2 class="d2" id="price-h">One plan. Every feature.</h2><p class="lead">Start with 7 days free. Cancel in Google Play before the trial ends and you pay nothing.</p></div>
+<div class="section-head"><h2 class="d2" id="price-h">One plan. Every feature.</h2><p class="lead">€29.99 a year or €9.99 a month. Cancel anytime in Google Play.</p></div>
 {plans_html}
 </div></section>
 

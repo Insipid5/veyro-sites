@@ -7,7 +7,58 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import *
 from guides import ARTICLES
+from posts import POSTS_EN, POSTS_DE
+from posts2 import POSTS_MK
 import markets
+
+for _a in ARTICLES:
+    if _a["path"] == "/guides/turn-off-youtube-shorts-android/":
+        _a["modified"] = "2026-12-04"  # YouTube's 0-minute Shorts feed limit added
+    if _a["path"] == "/guides/block-instagram-reels-android/":
+        _a["alts"] = {"de": "/de/ratgeber/instagram-reels-deaktivieren/", "fr": "/fr/guides/desactiver-reels-instagram/", "sv": "/sv/guider/stang-av-reels-instagram/"}
+    if _a["path"] == "/guides/turn-off-youtube-shorts-android/":
+        _a["alts"] = {"de": "/de/ratgeber/youtube-shorts-deaktivieren/"}
+    if _a["path"] == "/guides/stop-tiktok-for-you-feed/":
+        _a["alts"] = {"de": "/de/ratgeber/tiktok-fuer-dich-ausschalten/"}
+ARTICLES = ARTICLES + POSTS_EN
+POSTS_DE = POSTS_DE + [a for a in POSTS_MK if a["lang"] == "de"]
+POSTS_LOCAL = POSTS_DE + [a for a in POSTS_MK if a["lang"] != "de"]
+ALL_POSTS = ARTICLES + POSTS_LOCAL
+
+MONTHS = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+          "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+          "sv": ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"],
+          "de": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]}
+def human_date(d, lang="en"):
+    y, m, day = d.split("-")
+    return f"{int(day)}. {MONTHS[lang][int(m) - 1]} {y}" if lang == "de" else f"{int(day)} {MONTHS[lang][int(m) - 1]} {y}"
+
+AL = {
+    "en": dict(home=("Home", "/"), section=("Guides", "/guides/"), by="By Veyro team", pub="Published", upd="Updated", read="min read",
+               short="Short answer", toc="On this page", faq="FAQ",
+               note='App menus change often. If a step here no longer matches your phone, <a href="/contact/">tell us</a> and we\'ll update the guide.',
+               cta=None),
+    "de": dict(home=("Start", "/de/"), section=None, by="Von Veyro", pub="Veröffentlicht", upd="Aktualisiert", read="Min. Lesezeit",
+               short="Kurz gesagt", toc="Auf dieser Seite", faq="Häufige Fragen",
+               note=f'App-Menüs ändern sich oft. Passt ein Schritt nicht mehr zu deinem Handy? <a href="mailto:{MAIL}">Schreib uns</a>, dann passen wir den Ratgeber an.',
+               cta=("Reelquit, sobald es bei Google Play ist", "29,99 € im Jahr oder 9,99 € im Monat. Kein Konto nötig. Eine E-Mail, wenn es live ist, sonst nichts.")),
+    "fr": dict(home=("Accueil", "/fr/"), section=None, by="Par Veyro", pub="Publié le", upd="Mis à jour le", read="min de lecture",
+               short="En bref", toc="Sur cette page", faq="Questions fréquentes",
+               note=f'Les menus des applis changent souvent. Une étape ne correspond plus à ton téléphone ? <a href="mailto:{MAIL}">Écris-nous</a> et on mettra le guide à jour.',
+               cta=("Reelquit, dès sa sortie sur Google Play", "29,99 € par an ou 9,99 € par mois. Pas de compte. Un seul e-mail à la sortie, rien d’autre.")),
+    "sv": dict(home=("Start", "/sv/"), section=None, by="Av Veyro", pub="Publicerad", upd="Uppdaterad", read="min läsning",
+               short="Kort svar", toc="På den här sidan", faq="Vanliga frågor",
+               note=f'Appmenyer ändras ofta. Stämmer ett steg inte med din telefon? <a href="mailto:{MAIL}">Mejla oss</a> så uppdaterar vi guiden.',
+               cta=("Reelquit, när den finns på Google Play", "29,99 € per år eller 9,99 € i månaden. Inget konto. Ett mejl när den är ute, inget annat.")),
+}
+NOTIFY_BTN = {"de": "Benachrichtigen", "fr": "Me prévenir", "sv": "Meddela mig"}
+
+def market_chrome(lang):
+    """Header and footer of the market pages, with in-page anchors pointed back at /<lang>/."""
+    c = dict(markets.C[lang])
+    fix = lambda items: [(("/" + lang + "/" + h) if h.startswith("#") else h, t) for h, t in items]
+    c["nav"] = fix(c["nav"]); c["foot_app"] = fix(c["foot_app"])
+    return markets.header(lang, c), markets.footer(lang, c)
 
 OUT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "reelsblocker"))
 DATAREPORTAL = "https://datareportal.com/reports/digital-2025-global-overview-report"
@@ -23,16 +74,16 @@ def write(path, content):
 
 def plans(cta=True):
     return f'''<div><div class="plans">
-<div class="plan best"><span class="tag">7 days free</span><h3>Yearly</h3><p class="muted" style="margin:0">Try everything free for 7 days.</p>
+<div class="plan best"><span class="tag">Best value</span><h3>Yearly</h3><p class="muted" style="margin:0">One payment a year.</p>
 <div class="price">€29.99<small> a year</small></div><p class="muted" style="margin:0">That is about €2.49 a month.</p>
-<ul class="ticks"><li>Every feature, every supported app</li><li>Reminder before the trial ends, if you allow notifications</li><li>Cancel anytime in Google Play</li></ul>
+<ul class="ticks"><li>Every feature, every supported app</li><li>Billed once a year until you cancel</li><li>Cancel anytime in Google Play</li></ul>
 {f'<a class="btn" href="{NOTIFY}">Get notified at launch</a>' if cta else ''}</div>
-<div class="plan"><h3>Monthly</h3><p class="muted" style="margin:0">No trial. Pay month by month.</p>
+<div class="plan"><h3>Monthly</h3><p class="muted" style="margin:0">Pay month by month.</p>
 <div class="price">€9.99<small> a month</small></div><p class="muted" style="margin:0">Billed every month until you cancel.</p>
 <ul class="ticks"><li>Every feature, every supported app</li><li>Good for a short reset before exams or a deadline</li><li>Cancel anytime in Google Play</li></ul>
 {f'<a class="btn ghost" href="{NOTIFY}">Get notified at launch</a>' if cta else ''}</div>
 </div>
-<p class="plan-note">Prices include VAT where it applies. Payment runs through Google Play, which shows the final price in your currency before you confirm. A free trial turns into a yearly subscription unless you cancel before day 7 ends.</p></div>'''
+<p class="plan-note">Prices include VAT where it applies. Payment runs through Google Play, which shows the final price in your currency before you confirm. Google Play shows any offer that applies to you before you confirm. Cancel anytime in Google Play.</p></div>'''
 
 # ---------------- HOME ----------------
 HOME_FAQ = [
@@ -44,17 +95,17 @@ HOME_FAQ = [
     ("Do I need an account?", "No. There is no sign-up, no name and no email. Your settings and stats stay on your phone."),
     ("Which phones does it run on?", "Android phones with Android 8.0 or later. An iPhone version is planned for later."),
     ("What if my phone stops Reelquit in the background?", "Some phones close background apps to save battery. Reelquit tells you with a protection alert if blocking stops, and shows you how to take it off battery optimisation so it keeps running."),
-    ("How much does it cost?", "A 7-day free trial, then €29.99 a year (about €2.49 a month). Or €9.99 a month without a trial. Cancel anytime in Google Play. See <a href=\"/pricing/\">pricing</a>."),
+    ("How much does it cost?", "€29.99 a year (about €2.49 a month) or €9.99 a month. Cancel anytime in Google Play. See <a href=\"/pricing/\">pricing</a>."),
     ("Can I still watch a few Reels?", "Yes, if you want to. Scroll time gives each app a small daily allowance, for example 20 minutes. It only starts when you press Start and stops when time is up."),
 ]
 
 def home():
     from home2 import body as home_body
-    body = home_body(plans(), HOME_FAQ)
+    body = home_body(plans(), HOME_FAQ) + waitlist("en", "/")
     ld = [{"@type": "WebSite", "@id": SITE + "/#site", "name": "Reelquit", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}},
           app_ld(), faq_ld(HOME_FAQ)]
     write("/", page("/", "Reelquit: Block Reels, Shorts & TikTok For You on Android",
-                    "Reelquit blocks Reels, Shorts and For You feeds on Android. Your messages, stories, search and the people you follow keep working. 7-day free trial.",
+                    "Reelquit blocks Reels, Shorts and For You feeds on Android. Your messages, stories, search and the people you follow keep working. €29.99 a year or €9.99 a month.",
                     body, ld, home=True))
 
 # ---------------- CALCULATOR ----------------
@@ -75,7 +126,7 @@ def calculator():
 <p>On most Android phones, open <strong>Settings › Digital Wellbeing &amp; parental controls</strong> to see time per app today and over the past week. Short-video time is part of that total, so the real feed share is usually lower than the app total, but rarely by much.</p>
 <p>For context: GWI data reported in <a href="{DATAREPORTAL}" rel="noopener">DataReportal's Digital 2025 report</a> puts the typical internet user at 2 hours and 21 minutes of social media a day.</p></div>
 </div>
-{cta_box("Turn the number down", "Reelquit closes the feed and keeps the chats. Free for 7 days at launch.")}
+{cta_box("Turn the number down", "Reelquit closes the feed and keeps the chats. €29.99 a year or €9.99 a month.")}
 </div>'''
     ld = [crumbs_ld(crumbs), {"@type": "WebApplication", "name": "Screen-time calculator", "url": SITE + "/calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]
     write("/calculator/", page("/calculator/", "Screen-time calculator: what your scroll adds up to | Reelquit",
@@ -83,11 +134,11 @@ def calculator():
 
 # ---------------- PRICING ----------------
 PRICE_FAQ = [
-    ("When am I charged?", "With the yearly plan, nothing is charged during the 7-day free trial. If you don't cancel, Google Play charges €29.99 when the trial ends and then once a year. The monthly plan has no trial and is charged when you subscribe, then every month."),
+    ("When am I charged?", "Google Play charges you when you subscribe, then once a year (€29.99) or once a month (€9.99) until you cancel. Before you confirm, Google Play shows the exact price, the date of the first charge and any offer that applies to you."),
     ("How do I cancel?", f"In the Play Store: Profile › Payments &amp; subscriptions › Subscriptions › Reelquit › Cancel. Or in the app: Settings › Manage subscription. Uninstalling the app does not cancel the subscription. Google explains it step by step on its <a href=\"{GP_CANCEL}\" rel=\"noopener\">subscription help page</a>."),
     ("What happens after I cancel?", "You keep every feature until the end of the period you already paid for. After that, blocking stops and nothing else is charged."),
     ("Can I get a refund?", f"Payments run through Google Play, so refunds follow <a href=\"{GP_REFUND}\" rel=\"noopener\">Google Play's refund policy</a>. If Reelquit does not block what it promises on your phone and we can't fix it, write to {MAIL} with your order number and we'll help you get a refund. More on the <a href=\"/refunds/\">refunds page</a>."),
-    ("Is there a free version?", "Reelquit is a paid app with a 7-day free trial on the yearly plan. That is enough time to see whether blocking the feed works for you."),
+    ("Is there a free version?", "No. Reelquit is a paid app: €29.99 a year or €9.99 a month. If it doesn't block what it promises on your phone and we can't fix it, we'll help you get a refund."),
     ("Do prices include VAT?", "Yes, where VAT applies. Google Play shows the final price in your currency before you confirm."),
     ("Can I switch between monthly and yearly?", "Yes. Change plans in Google Play under Payments &amp; subscriptions. Google handles the timing and any credit for the time you already paid."),
     ("Do I need an account to subscribe?", "No. Your purchase is tied to your Google Play account. Reelquit itself has no sign-up."),
@@ -96,7 +147,7 @@ PRICE_FAQ = [
 def pricing():
     crumbs = [("Home", "/"), ("Pricing", "/pricing/")]
     body = f'''<div class="wrap">
-<header class="phead">{crumbs_html(crumbs)}<h1 class="d1">Free for 7 days. Then simple.</h1>
+<header class="phead">{crumbs_html(crumbs)}<h1 class="d1">One plan. Every feature.</h1>
 <p class="lead">One subscription unlocks everything: feed blocking in every supported app, Scroll time, Focus, Sleep Mode, Hard Mode and stats.</p></header>
 <div class="two pricing-top" style="align-items:center">{plans()}<div class="art" style="display:grid;place-items:center">{ph_paywall()}</div></div>
 <section class="section" aria-labelledby="inc-h"><h2 class="d2" id="inc-h" style="margin-bottom:28px">What you get</h2>
@@ -110,8 +161,8 @@ def pricing():
 {cta_box()}
 </div>'''
     ld = [crumbs_ld(crumbs), app_ld(), faq_ld(PRICE_FAQ)]
-    write("/pricing/", page("/pricing/", "Reelquit pricing: 7-day free trial, then €29.99 a year",
-                            "Reelquit costs €29.99 a year after a 7-day free trial (about €2.49 a month), or €9.99 a month without a trial. Cancel anytime in Google Play.", body, ld))
+    write("/pricing/", page("/pricing/", "Reelquit pricing: €29.99 a year or €9.99 a month",
+                            "Reelquit costs €29.99 a year (about €2.49 a month) or €9.99 a month. Every feature in every supported app. Cancel anytime in Google Play.", body, ld))
 
 # ---------------- GUIDES ----------------
 def guides_index():
@@ -126,32 +177,50 @@ def guides_index():
                            "Step-by-step guides to blocking Instagram Reels, turning off YouTube Shorts, taming TikTok's For You feed and choosing between limits and blocking.", body, ld))
 
 def article(a):
-    crumbs = [("Home", "/"), ("Guides", "/guides/"), (a["short"], a["path"])]
+    lang = a.get("lang", "en"); L = AL[lang]
+    crumbs = [L["home"]] + ([L["section"]] if L["section"] else []) + [(a["short"], a["path"])]
     toc = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in a["toc"])
     faqs = a["faq"]
+    pub = a.get("date", DATE); mod = a.get("modified", pub)
+    dates = f'<span>{L["pub"]} <time datetime="{pub}">{human_date(pub, lang)}</time></span>'
+    if mod != pub:
+        dates += f'<span>{L["upd"]} <time datetime="{mod}">{human_date(mod, lang)}</time></span>'
+    cta = cta_box(*L["cta"]).replace(">Get notified</a>", f">{NOTIFY_BTN[lang]}</a>") if L["cta"] else cta_box()
     body = f'''<div class="wrap">
 <header class="phead">{crumbs_html(crumbs)}<h1 class="d1" style="max-width:22ch;font-size:clamp(2.1rem,4.8vw,3.6rem);line-height:1.02">{esc(a["title"])}</h1>
-<p class="byline"><span>By Veyro team</span><span>Published <time datetime="{DATE}">{DATE_H}</time></span><span>{a["mins"]} min read</span></p></header>
-<div class="answer"><h2>Short answer</h2><p>{a["answer"]}</p></div>
+<p class="byline"><span>{L["by"]}</span>{dates}<span>{a["mins"]} {L["read"]}</span></p></header>
+<div class="answer"><h2>{L["short"]}</h2><p>{a["answer"]}</p></div>
 <div class="article">
-<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol>{toc}<li><a href="#faq">FAQ</a></li></ol></nav>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">{L["toc"]}</h2><ol>{toc}<li><a href="#faq">{L["faq"]}</a></li></ol></nav>
 <article class="prose">
 {a["body"]}
-{cta_box()}
-<h2 id="faq">FAQ</h2>
+{cta}
+<h2 id="faq">{L["faq"]}</h2>
 {faq_html(faqs)}
-<p class="small" style="margin-top:32px">App menus change often. If a step here no longer matches your phone, <a href="/contact/">tell us</a> and we'll update the guide.</p>
+<p class="small" style="margin-top:32px">{L["note"]}</p>
 </article></div></div>'''
+    shots = [SITE + f"/assets/shots/{n}-2.webp" for n in a.get("shots", [])]
     ld = [crumbs_ld(crumbs),
-          {"@type": "Article", "headline": a["title"], "description": a["desc"], "datePublished": DATE, "dateModified": DATE,
-           "author": {"@type": "Organization", "name": "Veyro team", "url": SITE + "/about/"}, "publisher": {"@id": SITE + "/#org"},
-           "mainEntityOfPage": SITE + a["path"], "image": OG, "inLanguage": "en"},
+          {"@type": "Article", "@id": SITE + a["path"] + "#article", "headline": a["title"], "description": a["desc"],
+           "datePublished": pub, "dateModified": mod, "inLanguage": lang,
+           "author": {"@type": "Organization", "name": "Veyro", "url": SITE + "/about/"}, "publisher": {"@id": SITE + "/#org"},
+           "mainEntityOfPage": SITE + a["path"], "image": [OG] + shots,
+           "about": {"@type": "MobileApplication", "@id": SITE + "/#app", "name": "Reelquit: Block Reels & Shorts"}},
           faq_ld(faqs)]
     if a.get("howto"):
         name, steps = a["howto"]
         ld.append({"@type": "HowTo", "name": name, "step": [{"@type": "HowToStep", "position": i + 1, "name": s[0], "text": s[1]} for i, s in enumerate(steps)]})
+    head = f'\n<meta property="article:published_time" content="{pub}">\n<meta property="article:modified_time" content="{mod}">'
+    if a.get("alts"):
+        group = {lang: a["path"], **a["alts"]}
+        head += "".join(f'\n<link rel="alternate" hreflang="{l}" href="{SITE}{p}">' for l, p in sorted(group.items()))
+        head += f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{group.get("en", a["path"])}">'
     t = a["title"] + " | Reelquit" if len(a["title"]) <= 55 else a["title"]
-    write(a["path"], page(a["path"], t, a["desc"], body, ld, "article"))
+    kw = {}
+    if lang != "en":
+        hdr, ftr = market_chrome(lang)
+        kw = dict(lang=lang, hdr=hdr, ftr=ftr, extra_css="market.css", quotes=False)
+    write(a["path"], page(a["path"], t, a["desc"], body, ld, "article", head_extra=head, **kw))
 
 # ---------------- AUDIENCES ----------------
 def students():
@@ -174,7 +243,7 @@ def students():
 <p>Reelquit doesn't block whole websites or study distractions outside the supported apps, and it doesn't make you study. It removes the easiest place to lose an hour. The rest is up to you.</p>
 </div>
 <div class="art" style="display:grid;place-items:center">{ph_focus()}</div></div>
-{cta_box("Ready before exam season", "Free for 7 days when it launches on Google Play. No account needed.")}
+{cta_box("Ready before exam season", "€29.99 a year or €9.99 a month on Google Play. No account needed.")}
 </div>'''
     write("/for/students/", page("/for/students/", "Reelquit for students: block Reels, keep the group chat",
                                  "How students use Reelquit to block Reels, Shorts and TikTok's For You during study time while keeping messages and group chats.", body, [crumbs_ld(crumbs)]))
@@ -231,7 +300,7 @@ def about():
 <h2>How we work</h2>
 <ul>
 <li><strong>Privacy first.</strong> Reelquit runs on your phone, with no account. Messages, passwords and photos are never saved or sent.</li>
-<li><strong>Plain pricing.</strong> One subscription, a real free trial, and you cancel in Google Play like any other subscription.</li>
+<li><strong>Plain pricing.</strong> One subscription at one price, and you cancel in Google Play like any other subscription.</li>
 <li><strong>Honest limits.</strong> The apps we block change often. When something slips through, we update the blocking rules, often without you needing an app update.</li>
 </ul>
 <h2>Get in touch</h2>
@@ -294,18 +363,19 @@ def notfound():
 # and wraps the body in <!--email_off--> so Cloudflare leaves the support address readable.
 LEGAL_DESC = {
     "en": {"privacy": "Reelquit Privacy Policy: what the Android app processes, where and why. No account; messages, passwords and photos are never saved or sent.",
-           "terms": "Terms of Use for the Reelquit Android app: subscriptions and free trial through Google Play, cancelling, refunds, the right of withdrawal and your consumer rights.",
+           "terms": "Terms of Use for the Reelquit Android app: subscriptions through Google Play, cancelling, refunds, the right of withdrawal and your consumer rights.",
            "support": "Reelquit help and FAQ: turning blocking on, Accessibility access, battery settings, cancelling, refunds and deleting your data. A real person answers."},
     "de": {"privacy": "Datenschutzerklärung von Reelquit: welche Daten die Android-App wo und warum verarbeitet. Kein Konto, die App arbeitet auf deinem Handy.",
-           "terms": "Nutzungsbedingungen der Android-App Reelquit: Abo und Testzeitraum über Google Play, Kündigung, Erstattung, Widerrufsrecht und deine Verbraucherrechte.",
+           "terms": "Nutzungsbedingungen der Android-App Reelquit: Abo über Google Play, Kündigung, Erstattung, Widerrufsrecht und deine Verbraucherrechte.",
            "support": "Hilfe & FAQ zu Reelquit: Blockieren einschalten, Bedienungshilfen, Akku-Einstellungen, Kündigung, Erstattung und Löschen deiner Daten."},
     "sv": {"privacy": "Integritetspolicy för Reelquit: vilka uppgifter Android-appen behandlar, var och varför. Inget konto, appen gör sitt jobb på din telefon.",
-           "terms": "Användarvillkor för Android-appen Reelquit: prenumeration och provperiod via Google Play, uppsägning, återbetalning, ångerrätt och dina konsumenträttigheter.",
+           "terms": "Användarvillkor för Android-appen Reelquit: prenumeration via Google Play, uppsägning, återbetalning, ångerrätt och dina konsumenträttigheter.",
            "support": "Hjälp och vanliga frågor om Reelquit: slå på blockering, tillgänglighet, batteriinställningar, uppsägning, återbetalning och radering av data."},
     "fr": {"privacy": "Politique de confidentialité de Reelquit : quelles données l’app Android traite, où et pourquoi. Pas de compte, l’app fonctionne sur ton téléphone.",
-           "terms": "Conditions d’utilisation de l’app Android Reelquit : abonnement et essai via Google Play, résiliation, remboursement, droit de rétractation et tes droits.",
+           "terms": "Conditions d’utilisation de l’app Android Reelquit : abonnement via Google Play, résiliation, remboursement, droit de rétractation et tes droits.",
            "support": "Aide et FAQ de Reelquit : activer le blocage, Accessibilité, réglages de batterie, résiliation, remboursement et suppression de tes données."},
 }
+LEGAL_MOD = {"privacy": "2026-12-04", "terms": "2026-12-04", "support": "2026-12-04"}  # terms/help: introductory offers  # privacy policy revised 2026-12-02 (PostHog line)
 OG_LOCALE = {"en": "en_US", "de": "de_DE", "sv": "sv_SE", "fr": "fr_FR"}
 
 def legal_pages():
@@ -324,7 +394,7 @@ def legal_pages():
             alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}/en/{kind}/">\n'
             graph = [org(), {"@type": "WebPage", "@id": url, "name": title, "url": url, "inLanguage": l,
                              "isPartOf": {"@type": "WebSite", "@id": SITE + "/#site", "name": "Reelquit", "url": SITE + "/"},
-                             "publisher": {"@id": SITE + "/#org"}, "dateModified": DATE}]
+                             "publisher": {"@id": SITE + "/#org"}, "dateModified": LEGAL_MOD.get(kind, DATE)}]
             if kind == "support":
                 qa = _re.findall(r"<details><summary>(.*?)</summary>(.*?)</details>", h, _re.S)
                 clean = lambda s: _re.sub(r"\s+", " ", html.unescape(_re.sub(r"<[^>]+>", "", s))).strip()
@@ -351,8 +421,17 @@ LEGAL = ["privacy", "terms", "support"]
 
 def meta_files():
     urls = []
-    for p in PAGES:
-        urls.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{DATE}</lastmod></url>")
+    posts = {a["path"]: a for a in ALL_POSTS}
+    for p in PAGES + [a["path"] for a in POSTS_LOCAL]:
+        a = posts.get(p)
+        if not a:
+            urls.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{DATE}</lastmod></url>"); continue
+        alts = ""
+        if a.get("alts"):
+            group = {a.get("lang", "en"): p, **a["alts"]}
+            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{q}"/>' for l, q in sorted(group.items()))
+            alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{group.get("en", p)}"/>'
+        urls.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{a.get('modified', a.get('date', DATE))}</lastmod>{alts}</url>")
     m_alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{l}/"/>' for l in markets.LANGS)
     m_alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/en/"/>'
     for l in markets.LANGS:
@@ -361,7 +440,7 @@ def meta_files():
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{l}/{kind}/"/>' for l in ("en", "de", "sv", "fr"))
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/en/{kind}/"/>'
         for l in ("en", "de", "sv", "fr"):
-            urls.append(f"  <url><loc>{SITE}/{l}/{kind}/</loc><lastmod>{DATE}</lastmod>{alts}</url>")
+            urls.append(f"  <url><loc>{SITE}/{l}/{kind}/</loc><lastmod>{LEGAL_MOD.get(kind, DATE)}</lastmod>{alts}</url>")
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + "\n".join(urls) + "\n</urlset>\n")
@@ -369,12 +448,15 @@ def meta_files():
     rb = "# Content-Signal: https://contentsignals.org/\nUser-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {SITE}/sitemap.xml\n"
     open(os.path.join(OUT, "robots.txt"), "w").write(rb)
     g = "\n".join(f"- [{a['title']}]({SITE}{a['path']}): {a['desc']}" for a in ARTICLES)
+    gde = "\n".join(f"- [{a['title']}]({SITE}{a['path']}): {a['desc']}" for a in POSTS_DE)
+    gfr = "\n".join(f"- [{a['title']}]({SITE}{a['path']}): {a['desc']}" for a in POSTS_LOCAL if a["lang"] == "fr")
+    gsv = "\n".join(f"- [{a['title']}]({SITE}{a['path']}): {a['desc']}" for a in POSTS_LOCAL if a["lang"] == "sv")
     llms = f"""# Reelquit
 
 > Reelquit ("Reelquit: Block Reels & Shorts") is an Android app by Veyro that blocks short-video feeds (Instagram Reels, Explore and suggested posts; YouTube Shorts; Facebook Reels; TikTok's For You) while messages, stories, search, posting and posts from people you follow keep working.
 
 Key facts:
-- Platform: Android 8.0 or later. iPhone version planned for later.
+- Platform: Android 8.0 or later. iPhone version planned for later. iPhone waitlist: the form on the home and market pages ({SITE}/#iphone).
 - Status: coming soon to Google Play (not yet published). Launch updates: {MAIL}
 - A video a friend sends you in a chat still plays.
 - Scroll time: optional daily allowance per app (up to 20 minutes) that starts only when the user presses Start and stops when time is up.
@@ -382,7 +464,7 @@ Key facts:
 - Hard Mode: a wait (30 seconds, 5 minutes, 1 hour or until tomorrow) before settings can be loosened. "Lower slowly" tapers the allowance over 7 or 14 days.
 - Stats (days within limit, milestones) and protection alerts if Android stops the service.
 - Privacy: uses Android's Accessibility service only to recognise those screens, on the phone, in memory. Messages, passwords and photos are never saved or sent. No account needed.
-- Pricing: 7-day free trial, then EUR 29.99 per year (about EUR 2.49 per month), or EUR 9.99 per month without a trial. Billed and refunded through Google Play; cancel anytime in Google Play.
+- Pricing: EUR 29.99 per year (about EUR 2.49 per month) or EUR 9.99 per month. Billed and refunded through Google Play; cancel anytime in Google Play. Introductory offers, if any, vary and are shown by Google Play before purchase; no free trial is promised.
 - Not a parental-control app: no remote management or parent dashboard. Not meant for children under 13.
 - Developer: Veyro, an independent app studio in Belgrade, Serbia. Support: {MAIL} (reply within 2 business days).
 - Not affiliated with Meta, Google, TikTok or ByteDance.
@@ -390,7 +472,7 @@ Key facts:
 ## Pages
 - [Home]({SITE}/): overview, features, FAQ
 - Landing pages per market: [English]({SITE}/en/), [Deutsch: Reels blockieren]({SITE}/de/) (Germany, Austria, Switzerland), [Français : bloquer les Reels]({SITE}/fr/) (France, Belgium, Switzerland), [Svenska: blockera Reels]({SITE}/sv/) (Sweden)
-- [Pricing]({SITE}/pricing/): plans, trial terms, billing and refund FAQ
+- [Pricing]({SITE}/pricing/): plans, billing and refund FAQ
 - [Screen-time calculator]({SITE}/calculator/): minutes a day to hours a year
 - [For students]({SITE}/for/students/)
 - [For parents]({SITE}/for/parents/): what it can and can't do
@@ -399,6 +481,15 @@ Key facts:
 
 ## Guides
 {g}
+
+## Deutsch
+{gde}
+
+## Français
+{gfr}
+
+## Svenska
+{gsv}
 """
     open(os.path.join(OUT, "llms.txt"), "w").write(llms)
     os.makedirs(os.path.join(OUT, ".well-known"), exist_ok=True)
@@ -412,7 +503,7 @@ Key facts:
 
 if __name__ == "__main__":
     home(); calculator(); pricing(); guides_index()
-    for a in ARTICLES: article(a)
+    for a in ALL_POSTS: article(a)
     markets.build(write)
     students(); parents(); about(); contact(); refunds(); notfound(); legal_pages(); meta_files()
     print("built", len(PAGES) + 1, "pages into", OUT)
