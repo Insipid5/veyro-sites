@@ -27,15 +27,21 @@ SHOT_ALT = {
     "rq-stats": ("Reelquit Stats screen: Reels attempts blocked today, suggested posts hidden and time saved",
                  "Reelquit-Statistik: heute blockierte Reels-Versuche, ausgeblendete vorgeschlagene Beiträge und gesparte Zeit"),
     "tt-following": ("TikTok on Android with Reelquit on: it opens on Following instead of For You",
-                     "TikTok auf Android mit Reelquit: Die App öffnet auf „Gefolgt“ statt „Für dich“"),
+                     "TikTok auf Android mit Reelquit: Die App öffnet auf „Folge ich“ statt „Für dich“"),
     "rq-focus": ("Reelquit Focus screen: a focus session ready to start",
                  "Reelquit-Fokus: eine Fokus-Sitzung, bereit zum Start"),
 }
 
 SHOT_H = {"rq-apps": 1160}  # cropped below the plan line
 
+SHOT_ALT_FS = {
+    "ig-reels-off": ("Instagram sur Android avec Reelquit : l’onglet Reels est barré, les messages restent", "Instagram på Android med Reelquit: Reels-fliken är överstruken, meddelandena finns kvar"),
+    "rq-limits": ("Écran Limites de Reelquit : zéro Reel par jour, avec baisse progressive sur 7 ou 14 jours", "Reelquits Gränser: inga Reels per dag, med gradvis sänkning över 7 eller 14 dagar"),
+    "rq-stats": ("Écran Stats de Reelquit : Reels bloqués aujourd’hui, publications masquées, temps gagné", "Reelquits Statistik: blockerade Reels i dag, dolda inlägg och sparad tid"),
+}
+
 def fig(name, cap, lang="en"):
-    alt = SHOT_ALT[name][0 if lang == "en" else 1]
+    alt = SHOT_ALT[name][0] if lang == "en" else SHOT_ALT[name][1] if lang == "de" else SHOT_ALT_FS[name][0 if lang == "fr" else 1]
     return (f'<figure class="shot"><img src="/assets/shots/{name}-2-405.webp" srcset="/assets/shots/{name}-2-405.webp 405w, '
             f'/assets/shots/{name}-2.webp 810w" sizes="(max-width:720px) 70vw, 260px" alt="{alt}" width="810" height="{SHOT_H.get(name, 1800)}" '
             f'loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>')

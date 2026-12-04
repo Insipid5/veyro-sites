@@ -8,19 +8,30 @@ sys.path.insert(0, os.path.dirname(__file__))
 from lib import *
 from guides import ARTICLES
 from posts import POSTS_EN, POSTS_DE
+from posts2 import POSTS_MK
 import markets
 
 for _a in ARTICLES:
     if _a["path"] == "/guides/turn-off-youtube-shorts-android/":
         _a["modified"] = "2026-12-04"  # YouTube's 0-minute Shorts feed limit added
+    if _a["path"] == "/guides/block-instagram-reels-android/":
+        _a["alts"] = {"de": "/de/ratgeber/instagram-reels-deaktivieren/", "fr": "/fr/guides/desactiver-reels-instagram/", "sv": "/sv/guider/stang-av-reels-instagram/"}
+    if _a["path"] == "/guides/turn-off-youtube-shorts-android/":
+        _a["alts"] = {"de": "/de/ratgeber/youtube-shorts-deaktivieren/"}
+    if _a["path"] == "/guides/stop-tiktok-for-you-feed/":
+        _a["alts"] = {"de": "/de/ratgeber/tiktok-fuer-dich-ausschalten/"}
 ARTICLES = ARTICLES + POSTS_EN
-ALL_POSTS = ARTICLES + POSTS_DE
+POSTS_DE = POSTS_DE + [a for a in POSTS_MK if a["lang"] == "de"]
+POSTS_LOCAL = POSTS_DE + [a for a in POSTS_MK if a["lang"] != "de"]
+ALL_POSTS = ARTICLES + POSTS_LOCAL
 
 MONTHS = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+          "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+          "sv": ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"],
           "de": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]}
 def human_date(d, lang="en"):
     y, m, day = d.split("-")
-    return f"{int(day)} {MONTHS[lang][int(m) - 1]} {y}" if lang == "en" else f"{int(day)}. {MONTHS[lang][int(m) - 1]} {y}"
+    return f"{int(day)}. {MONTHS[lang][int(m) - 1]} {y}" if lang == "de" else f"{int(day)} {MONTHS[lang][int(m) - 1]} {y}"
 
 AL = {
     "en": dict(home=("Home", "/"), section=("Guides", "/guides/"), by="By Veyro team", pub="Published", upd="Updated", read="min read",
@@ -31,7 +42,16 @@ AL = {
                short="Kurz gesagt", toc="Auf dieser Seite", faq="Häufige Fragen",
                note=f'App-Menüs ändern sich oft. Passt ein Schritt nicht mehr zu deinem Handy? <a href="mailto:{MAIL}">Schreib uns</a>, dann passen wir den Ratgeber an.',
                cta=("Reelquit, sobald es bei Google Play ist", "29,99 € im Jahr oder 9,99 € im Monat. Kein Konto nötig. Eine E-Mail, wenn es live ist, sonst nichts.")),
+    "fr": dict(home=("Accueil", "/fr/"), section=None, by="Par Veyro", pub="Publié le", upd="Mis à jour le", read="min de lecture",
+               short="En bref", toc="Sur cette page", faq="Questions fréquentes",
+               note=f'Les menus des applis changent souvent. Une étape ne correspond plus à ton téléphone ? <a href="mailto:{MAIL}">Écris-nous</a> et on mettra le guide à jour.',
+               cta=("Reelquit, dès sa sortie sur Google Play", "29,99 € par an ou 9,99 € par mois. Pas de compte. Un seul e-mail à la sortie, rien d’autre.")),
+    "sv": dict(home=("Start", "/sv/"), section=None, by="Av Veyro", pub="Publicerad", upd="Uppdaterad", read="min läsning",
+               short="Kort svar", toc="På den här sidan", faq="Vanliga frågor",
+               note=f'Appmenyer ändras ofta. Stämmer ett steg inte med din telefon? <a href="mailto:{MAIL}">Mejla oss</a> så uppdaterar vi guiden.',
+               cta=("Reelquit, när den finns på Google Play", "29,99 € per år eller 9,99 € i månaden. Inget konto. Ett mejl när den är ute, inget annat.")),
 }
+NOTIFY_BTN = {"de": "Benachrichtigen", "fr": "Me prévenir", "sv": "Meddela mig"}
 
 def market_chrome(lang):
     """Header and footer of the market pages, with in-page anchors pointed back at /<lang>/."""
@@ -165,7 +185,7 @@ def article(a):
     dates = f'<span>{L["pub"]} <time datetime="{pub}">{human_date(pub, lang)}</time></span>'
     if mod != pub:
         dates += f'<span>{L["upd"]} <time datetime="{mod}">{human_date(mod, lang)}</time></span>'
-    cta = cta_box(*L["cta"]).replace(">Get notified</a>", ">Benachrichtigen</a>") if L["cta"] else cta_box()
+    cta = cta_box(*L["cta"]).replace(">Get notified</a>", f">{NOTIFY_BTN[lang]}</a>") if L["cta"] else cta_box()
     body = f'''<div class="wrap">
 <header class="phead">{crumbs_html(crumbs)}<h1 class="d1" style="max-width:22ch;font-size:clamp(2.1rem,4.8vw,3.6rem);line-height:1.02">{esc(a["title"])}</h1>
 <p class="byline"><span>{L["by"]}</span>{dates}<span>{a["mins"]} {L["read"]}</span></p></header>
@@ -402,7 +422,7 @@ LEGAL = ["privacy", "terms", "support"]
 def meta_files():
     urls = []
     posts = {a["path"]: a for a in ALL_POSTS}
-    for p in PAGES + [a["path"] for a in POSTS_DE]:
+    for p in PAGES + [a["path"] for a in POSTS_LOCAL]:
         a = posts.get(p)
         if not a:
             urls.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{DATE}</lastmod></url>"); continue
@@ -429,6 +449,8 @@ def meta_files():
     open(os.path.join(OUT, "robots.txt"), "w").write(rb)
     g = "\n".join(f"- [{a['title']}]({SITE}{a['path']}): {a['desc']}" for a in ARTICLES)
     gde = "\n".join(f"- [{a['title']}]({SITE}{a['path']}): {a['desc']}" for a in POSTS_DE)
+    gfr = "\n".join(f"- [{a['title']}]({SITE}{a['path']}): {a['desc']}" for a in POSTS_LOCAL if a["lang"] == "fr")
+    gsv = "\n".join(f"- [{a['title']}]({SITE}{a['path']}): {a['desc']}" for a in POSTS_LOCAL if a["lang"] == "sv")
     llms = f"""# Reelquit
 
 > Reelquit ("Reelquit: Block Reels & Shorts") is an Android app by Veyro that blocks short-video feeds (Instagram Reels, Explore and suggested posts; YouTube Shorts; Facebook Reels; TikTok's For You) while messages, stories, search, posting and posts from people you follow keep working.
@@ -462,6 +484,12 @@ Key facts:
 
 ## Deutsch
 {gde}
+
+## Français
+{gfr}
+
+## Svenska
+{gsv}
 """
     open(os.path.join(OUT, "llms.txt"), "w").write(llms)
     os.makedirs(os.path.join(OUT, ".well-known"), exist_ok=True)

@@ -39,3 +39,13 @@ Key facts:
 ## Deutsch
 - [SocialLite-Alternative für Android: Reelquit im Vergleich](https://reelsblocker.app/de/ratgeber/sociallite-alternative/): Reelquit und SocialLite entfernen beide Reels und Shorts und lassen deine DMs in Ruhe. Ein fairer Vergleich: Apps, Handys, Preis und Abos.
 - [Reels-Sucht: Warum du nicht aufhören kannst und was hilft](https://reelsblocker.app/de/ratgeber/reels-sucht/): Warum Kurzvideo-Feeds so schwer wegzulegen sind, was eine Übersicht über 71 Studien zeigt und fünf Schritte, mit denen du weniger Reels und Shorts schaust.
+- [Instagram Reels deaktivieren: Was auf Android wirklich geht](https://reelsblocker.app/de/ratgeber/instagram-reels-deaktivieren/): Instagram hat keinen Schalter gegen Reels. Was die Einstellungen wirklich bringen, was Digital Wellbeing kann und wie du nur Reels sperrst und DMs behältst.
+- [YouTube Shorts deaktivieren: 0-Minuten-Limit und was bleibt](https://reelsblocker.app/de/ratgeber/youtube-shorts-deaktivieren/): So stellst du das Shorts-Limit in YouTube auf 0 Minuten, was es nicht abdeckt (Abos, einzelne Shorts) und wie du Shorts auf Android ganz sperrst.
+- [TikTok „Für dich“ ausschalten: Was geht und was nicht](https://reelsblocker.app/de/ratgeber/tiktok-fuer-dich-ausschalten/): TikTok hat keinen Schalter gegen den „Für dich“-Feed. Was die Einstellungen bringen, was Android kann und wie du „Für dich“ sperrst, ohne TikTok zu löschen.
+- [Reels-Blocker-App für Android: 6 Fragen vor dem Download](https://reelsblocker.app/de/ratgeber/reels-blocker-app-android/): Woran du eine gute Reels-Blocker-App für Android erkennst: nur Feed statt ganze App, welche Apps, echte App statt Webansicht, kein Konto, fairer Preis.
+
+## Français
+- [Désactiver les Reels Instagram sur Android : ce qui marche](https://reelsblocker.app/fr/guides/desactiver-reels-instagram/): Instagram ne permet pas de désactiver les Reels. Ce que font vraiment les réglages et Bien-être numérique, et comment bloquer les Reels en gardant tes messages.
+
+## Svenska
+- [Stänga av Reels på Instagram (Android): så fungerar det](https://reelsblocker.app/sv/guider/stang-av-reels-instagram/): Det går inte att stänga av Reels i Instagram. Vad inställningarna faktiskt gör, vad Digitalt välmående kan och hur du blockerar Reels men behåller meddelandena.
