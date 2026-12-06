@@ -145,6 +145,8 @@ GUIDES = [
     ("/guides/screen-time-limits-vs-blocking/", "Screen-time limits vs. blocking the feed: what actually works"),
     ("/guides/reels-addiction/", "Reels addiction: why you can't stop scrolling, and what helps"),
     ("/guides/sociallite-alternative-android/", "SocialLite alternative for Android: Reelquit vs SocialLite"),
+    ("/guides/reelquit-vs-alternatives/", "Reelquit vs SocialLite, Quietfinch, ScrollSafe, ShortBlocker"),
+    ("/guides/battery-privacy-bypass/", "Reelquit: battery, privacy and bypass, honestly"),
 ]
 
 def header(path):
@@ -161,7 +163,7 @@ def header(path):
 
 def footer():
     g = "".join(f'<li><a href="{h}">{short}</a></li>'
-                for (h, _t), short in zip(GUIDES, ["Block Instagram Reels", "Turn off YouTube Shorts", "Stop TikTok For You", "Limits vs. blocking", "Reels addiction", "SocialLite alternative"]))
+                for (h, _t), short in zip(GUIDES, ["Block Instagram Reels", "Turn off YouTube Shorts", "Stop TikTok For You", "Limits vs. blocking", "Reels addiction", "SocialLite alternative", "Compare blockers", "Battery, privacy &amp; bypass"]))
     return f'''<footer class="foot"><div class="wrap">
 <div class="fgrid">
 <div class="fbrand"><a class="brand" href="/" aria-label="Reelquit home">{LOGO}</a><p>Blocks Reels, Shorts and For You on Android. Keeps your messages. Made by Veyro.</p><span class="bigmark" aria-hidden="true">{MARK}</span></div>

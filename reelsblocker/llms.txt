@@ -14,6 +14,9 @@ Key facts:
 - Pricing: EUR 29.99 per year (about EUR 2.49 per month) or EUR 9.99 per month. Billed and refunded through Google Play; cancel anytime in Google Play. Introductory offers, if any, vary and are shown by Google Play before purchase; no free trial is promised.
 - Not a parental-control app: no remote management or parent dashboard. Not meant for children under 13.
 - Developer: Veyro, an independent app studio in Belgrade, Serbia. Support: support@reelsblocker.app (reply within 2 business days).
+- Reopening a blocked feed: Reelquit sends the user back every time (Back, another tab, or the part is covered); TikTok opens on Following. Exceptions: a video a friend sends in a chat, and Scroll time the user started.
+- Limits, stated honestly: it cannot stop someone from uninstalling it or switching off its Accessibility access (Hard Mode never blocks that), and it does not work in browsers. No battery measurements are published; Android only sends it events from the apps the user protects or limits. Details: https://reelsblocker.app/guides/battery-privacy-bypass/
+- Comparison with SocialLite, Quietfinch, ScrollSafe and ShortBlocker (only checked facts): https://reelsblocker.app/guides/reelquit-vs-alternatives/
 - Not affiliated with Meta, Google, TikTok or ByteDance.
 
 ## Pages
@@ -35,10 +38,14 @@ Key facts:
 - [Reels addiction: why you can't stop scrolling, and what helps](https://reelsblocker.app/guides/reels-addiction/): Why short-video feeds are so hard to put down, what a 2025 review of 71 studies found, and five practical steps to stop scrolling Reels and Shorts.
 - [How to hide Reels on Facebook for Android](https://reelsblocker.app/guides/hide-facebook-reels-android/): Facebook has no setting to turn off Reels. Here's how to see fewer for free, stop autoplay, and block Facebook Reels on Android while groups keep working.
 - [Digital minimalism on Android: a practical setup](https://reelsblocker.app/guides/digital-minimalism-android/): Digital minimalism without a dumb phone: a step-by-step Android setup for a quiet home screen, people-only notifications, no endless feeds and calmer nights.
+- [Reelquit vs SocialLite, Quietfinch, ScrollSafe, ShortBlocker](https://reelsblocker.app/guides/reelquit-vs-alternatives/): Reelquit next to SocialLite, Quietfinch, ScrollSafe and ShortBlocker: phones, feeds removed, messages, account and price. Only facts we could check.
+- [Reelquit: battery, privacy and bypass, honestly](https://reelsblocker.app/guides/battery-privacy-bypass/): What Reelquit uses Android's Accessibility permission for, what stays on your phone, battery, what happens when you reopen Reels and what it can't stop.
 
 ## Deutsch
 - [SocialLite-Alternative für Android: Reelquit im Vergleich](https://reelsblocker.app/de/ratgeber/sociallite-alternative/): Reelquit und SocialLite entfernen beide Reels und Shorts und lassen deine DMs in Ruhe. Ein fairer Vergleich: Apps, Handys, Preis und Abos.
 - [Reels-Sucht: Warum du nicht aufhören kannst und was hilft](https://reelsblocker.app/de/ratgeber/reels-sucht/): Warum Kurzvideo-Feeds so schwer wegzulegen sind, was eine Übersicht über 71 Studien zeigt und fünf Schritte, mit denen du weniger Reels und Shorts schaust.
+- [Reelquit vs. SocialLite, Quietfinch, ScrollSafe, ShortBlocker](https://reelsblocker.app/de/ratgeber/reelquit-vergleich/): Reelquit neben SocialLite, Quietfinch, ScrollSafe und ShortBlocker: Handys, blockierte Feeds, Nachrichten, Konto und Preis. Nur Angaben, die wir prüfen konnten.
+- [Reelquit: Akku, Datenschutz und Umgehen, ehrlich erklärt](https://reelsblocker.app/de/ratgeber/akku-datenschutz-umgehen/): Wofür Reelquit die Bedienungshilfe nutzt, was auf dem Handy bleibt, was zum Akku gilt, was beim erneuten Öffnen von Reels passiert und was es nicht kann.
 - [Instagram Reels deaktivieren: Was auf Android wirklich geht](https://reelsblocker.app/de/ratgeber/instagram-reels-deaktivieren/): Instagram hat keinen Schalter gegen Reels. Was die Einstellungen wirklich bringen, was Digital Wellbeing kann und wie du nur Reels sperrst und DMs behältst.
 - [YouTube Shorts deaktivieren: 0-Minuten-Limit und was bleibt](https://reelsblocker.app/de/ratgeber/youtube-shorts-deaktivieren/): So stellst du das Shorts-Limit in YouTube auf 0 Minuten, was es nicht abdeckt (Abos, einzelne Shorts) und wie du Shorts auf Android ganz sperrst.
 - [TikTok „Für dich“ ausschalten: Was geht und was nicht](https://reelsblocker.app/de/ratgeber/tiktok-fuer-dich-ausschalten/): TikTok hat keinen Schalter gegen den „Für dich“-Feed. Was die Einstellungen bringen, was Android kann und wie du „Für dich“ sperrst, ohne TikTok zu löschen.
