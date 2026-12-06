@@ -9,6 +9,7 @@ from lib import *
 from guides import ARTICLES
 from posts import POSTS_EN, POSTS_DE
 from posts2 import POSTS_MK
+from posts3 import POSTS3_EN, POSTS3_DE  # trust pages 2026-12-06: comparison + battery/privacy/bypass
 import markets
 
 for _a in ARTICLES:
@@ -20,8 +21,8 @@ for _a in ARTICLES:
         _a["alts"] = {"de": "/de/ratgeber/youtube-shorts-deaktivieren/"}
     if _a["path"] == "/guides/stop-tiktok-for-you-feed/":
         _a["alts"] = {"de": "/de/ratgeber/tiktok-fuer-dich-ausschalten/"}
-ARTICLES = ARTICLES + POSTS_EN
-POSTS_DE = POSTS_DE + [a for a in POSTS_MK if a["lang"] == "de"]
+ARTICLES = ARTICLES + POSTS_EN + POSTS3_EN
+POSTS_DE = POSTS_DE + POSTS3_DE + [a for a in POSTS_MK if a["lang"] == "de"]
 POSTS_LOCAL = POSTS_DE + [a for a in POSTS_MK if a["lang"] != "de"]
 ALL_POSTS = ARTICLES + POSTS_LOCAL
 
@@ -467,6 +468,9 @@ Key facts:
 - Pricing: EUR 29.99 per year (about EUR 2.49 per month) or EUR 9.99 per month. Billed and refunded through Google Play; cancel anytime in Google Play. Introductory offers, if any, vary and are shown by Google Play before purchase; no free trial is promised.
 - Not a parental-control app: no remote management or parent dashboard. Not meant for children under 13.
 - Developer: Veyro, an independent app studio in Belgrade, Serbia. Support: {MAIL} (reply within 2 business days).
+- Reopening a blocked feed: Reelquit sends the user back every time (Back, another tab, or the part is covered); TikTok opens on Following. Exceptions: a video a friend sends in a chat, and Scroll time the user started.
+- Limits, stated honestly: it cannot stop someone from uninstalling it or switching off its Accessibility access (Hard Mode never blocks that), and it does not work in browsers. No battery measurements are published; Android only sends it events from the apps the user protects or limits. Details: {SITE}/guides/battery-privacy-bypass/
+- Comparison with SocialLite, Quietfinch, ScrollSafe and ShortBlocker (only checked facts): {SITE}/guides/reelquit-vs-alternatives/
 - Not affiliated with Meta, Google, TikTok or ByteDance.
 
 ## Pages
