@@ -59,13 +59,13 @@ def scr_feed(kind):
     return top + p + pb
 
 def ring(pos):
-    left, top = pos
-    return (f'<svg class="ring" style="left:{left}%;top:{top}%;bottom:auto;width:30%;height:7%;transform:translate(-50%,-50%) rotate(-4deg)" viewBox="0 0 100 30" preserveAspectRatio="none">'
+    left, top, width = (*pos, 30)[:3]
+    return (f'<svg class="ring" style="left:{left}%;top:{top}%;bottom:auto;width:{width}%;height:7%;transform:translate(-50%,-50%) rotate(-4deg)" viewBox="0 0 100 30" preserveAspectRatio="none">'
             '<path d="M8 18C10 5 80 2 92 12 99 20 70 29 40 28 15 27 2 20 12 8"/></svg>')
 
 REMOVES = [  # word, colour (g = gradient), screenshot, alt, ring (left %, top %)
-    ("Reels", "g", "ig-reels-off-2", "Instagram on Android with Reelquit on: the Reels tab is crossed out and a pill says Reels are off", (30, 95)),
-    ("Shorts", "#ff3b3b", "yt-shorts-off-2", "YouTube on Android with Reelquit on: the Shorts tab is crossed out and a pill says Shorts are off", (37.5, 95.5)),
+    ("Reels", "g", "ig-reels-off-3", "Instagram on Android with Reelquit on: a “Reels blocked” note at the top of the feed", (50, 8.9, 46)),
+    ("Shorts", "#ff3b3b", "yt-shorts-off-3", "YouTube on Android with Reelquit on: a “Shorts blocked” note at the top of the search results", (50, 8.9, 46)),
     ("For You", "#14e0d8", "tt-following-2", "TikTok on Android with Reelquit on: it opens on Following instead of For You", (75, 6.4)),
 ]
 
@@ -112,9 +112,9 @@ def body(plans_html, faq):
 
 <section class="fan" data-sticky="fan" aria-label="Reelquit on three screens">
 <div class="stick"><div class="row">
-{_dev("l shot", shot("ig-reels-off-2", "Instagram with the Reels tab blocked by Reelquit"))}
+{_dev("l shot", shot("ig-reels-off-3", "Instagram with the Reels tab blocked by Reelquit"))}
 {_dev("c shot", shot("tt-following-2", "TikTok on Android with Reelquit on: it opens on Following instead of For You"))}
-{_dev("r shot", shot("yt-shorts-off-2", "YouTube with Shorts turned off by Reelquit"))}
+{_dev("r shot", shot("yt-shorts-off-3", "YouTube with Shorts turned off by Reelquit"))}
 </div>
 <svg class="arc" viewBox="0 0 1200 260" aria-hidden="true"><path id="arcp" d="M60 220 Q600 40 1140 220" fill="none"/><text text-anchor="middle"><textPath href="#arcp" startOffset="50%">Stop the scroll</textPath></text></svg>
 <h2 class="vh">Stop the scroll</h2>
@@ -137,10 +137,10 @@ def body(plans_html, faq):
 <h2 class="h-dis" id="in-h">Inside Reelquit</h2>
 <p class="sub">Real screens from the app on Android.</p>
 <div class="irow">
-<figure>{_dev("shot", shot("rq-limits-2", "Reelquit Limits: daily Reels allowance set to No Reels, Lower slowly, app limits"))}<figcaption><b>Limits</b>No Reels, or a few minutes a day you start yourself.</figcaption></figure>
-<figure>{_dev("shot", shot("rq-focus-2", "Reelquit Focus: a 30 minute focus session ready to start"))}<figcaption><b>Focus</b>Block the apps you pick for 15 to 60 minutes.</figcaption></figure>
-<figure>{_dev("shot", shot("rq-stats-2", "Reelquit Stats: Reels attempts blocked today, time saved, streak"))}<figcaption><b>Stats</b>Reels blocked and time saved.</figcaption></figure>
-<figure>{_dev("shot", shot("rq-profile-2", "Reelquit Profile: days within limit this week and milestones"))}<figcaption><b>Profile</b>Days within your limit and milestones.</figcaption></figure>
+<figure>{_dev("shot", shot("rq-limits-3", "Reelquit Limits: daily Reels allowance set to No Reels, Lower slowly, app limits"))}<figcaption><b>Limits</b>No Reels, or a few minutes a day you start yourself.</figcaption></figure>
+<figure>{_dev("shot", shot("rq-focus-3", "Reelquit Focus: a 30 minute focus session ready to start"))}<figcaption><b>Focus</b>Block the apps you pick for 15 to 60 minutes.</figcaption></figure>
+<figure>{_dev("shot", shot("rq-stats-3", "Reelquit Stats: Reels attempts blocked today, time saved, streak"))}<figcaption><b>Stats</b>Reels blocked and time saved.</figcaption></figure>
+<figure>{_dev("shot", shot("rq-profile-3", "Reelquit Profile: days within limit this week and milestones"))}<figcaption><b>Profile</b>Days within your limit and milestones.</figcaption></figure>
 </div></div></section>
 
 <section class="mq" aria-labelledby="mq-h">

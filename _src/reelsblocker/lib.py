@@ -193,7 +193,7 @@ def app_ld():
             "description": "Blocks Instagram Reels, YouTube Shorts, Facebook Reels and TikTok's For You feed on Android while messages, stories, search and posts from people you follow keep working.",
             **({"downloadUrl": PLAY_URL, "installUrl": PLAY_URL, "sameAs": [PLAY_URL]} if PLAY_LIVE else {}),
             "url": SITE + "/", "image": OG, "publisher": {"@id": SITE + "/#org"},
-            "screenshot": [SITE + f"/assets/shots/{n}-2.webp" for n in ("rq-apps", "ig-reels-off", "yt-shorts-off", "rq-limits", "rq-focus", "rq-stats")],
+            "screenshot": [SITE + f"/assets/shots/{n}-3.webp" for n in ("rq-apps", "ig-reels-off", "yt-shorts-off", "rq-limits", "rq-focus", "rq-stats")],
             "offers": [
                 {"@type": "Offer", "name": "Yearly", "price": "29.99", "priceCurrency": "EUR", "category": "subscription",
                  "priceSpecification": {"@type": "UnitPriceSpecification", "price": "29.99", "priceCurrency": "EUR", "billingDuration": "P1Y", "unitCode": "ANN"}},
