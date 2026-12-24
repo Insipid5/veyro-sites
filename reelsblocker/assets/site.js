@@ -44,7 +44,7 @@
 /* iPhone waitlist: progressive enhancement of the plain POST form */
 (function(){
   document.querySelectorAll('form[data-waitlist]').forEach(function(f){
-    var msg=f.querySelector('.wl-msg');
+    var msg=f.querySelector('.wl-msg'),d2=function(){f.dispatchEvent(new CustomEvent('waitlist-ok',{bubbles:true}))};
     if(/[?&]waitlist=ok\b/.test(location.search)){msg.textContent=f.getAttribute('data-ok')}
     f.addEventListener('submit',function(e){
       if(!window.fetch||!window.FormData)return;
@@ -52,9 +52,20 @@
       var b=f.querySelector('button[type=submit]');b.disabled=true;msg.className='wl-msg';msg.textContent='…';
       fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
         .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-        .then(function(x){msg.textContent=x.j.message||f.getAttribute(x.ok?'data-ok':'data-err');if(x.ok){f.reset()}else{msg.className='wl-msg err'}})
+        .then(function(x){msg.textContent=x.j.message||f.getAttribute(x.ok?'data-ok':'data-err');if(x.ok){f.reset();d2()}else{msg.className='wl-msg err'}})
         .catch(function(){msg.className='wl-msg err';msg.textContent=f.getAttribute('data-err')})
         .then(function(){b.disabled=false});
     });
   });
+})();
+
+/* Button counts: which button, on which page. No cookies, no visitor ID (see the privacy policy). */
+(function(){
+  var send=function(ev){try{navigator.sendBeacon('/api/click',JSON.stringify({event:ev,page:location.pathname}))}catch(e){}};
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    if(a.href.indexOf('https://play.google.com/store/apps/details')===0&&a.href.indexOf('app.reelquit.android')>0)send('play');
+    else if(/^mailto:.*subject=/i.test(a.href)&&/notify/i.test(a.href))send('notify');
+  });
+  document.addEventListener('waitlist-ok',function(){send('waitlist')});
 })();

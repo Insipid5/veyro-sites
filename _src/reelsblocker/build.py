@@ -412,7 +412,7 @@ LEGAL_DESC = {
            "terms": "Conditions d’utilisation de l’app Android Reelquit : abonnement via Google Play, résiliation, remboursement, droit de rétractation et tes droits.",
            "support": "Aide et FAQ de Reelquit : activer le blocage, Accessibilité, réglages de batterie, résiliation, remboursement et suppression de tes données."},
 }
-LEGAL_MOD = {"privacy": "2026-12-04", "terms": "2026-12-04", "support": "2026-12-04"}  # terms/help: introductory offers  # privacy policy revised 2026-12-02 (PostHog line)
+LEGAL_MOD = {"privacy": "2026-12-24", "terms": "2026-12-04", "support": "2026-12-04"}  # terms/help: introductory offers  # privacy policy revised 2026-12-02 (PostHog line)
 OG_LOCALE = {"en": "en_US", "de": "de_DE", "sv": "sv_SE", "fr": "fr_FR"}
 
 def legal_pages():
