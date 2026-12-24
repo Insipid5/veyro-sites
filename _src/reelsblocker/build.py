@@ -52,6 +52,9 @@ AL = {
                note=f'Appmenyer ändras ofta. Stämmer ett steg inte med din telefon? <a href="mailto:{MAIL}">Mejla oss</a> så uppdaterar vi guiden.',
                cta=("Reelquit, när den finns på Google Play", "29,99 € per år eller 9,99 € i månaden. Inget konto. Ett mejl när den är ute, inget annat.")),
 }
+LIVE_CTA = {"de": ("Reelquit bei Google Play", "29,99 € im Jahr oder 9,99 € im Monat. Kein Konto nötig. Jederzeit in Google Play kündbar.", "Bei Google Play laden"),
+            "fr": ("Reelquit sur Google Play", "29,99 € par an ou 9,99 € par mois. Pas de compte. Résiliable à tout moment dans Google Play.", "Télécharger sur Google Play"),
+            "sv": ("Reelquit på Google Play", "29,99 € per år eller 9,99 € i månaden. Inget konto. Säg upp när du vill i Google Play.", "Hämta på Google Play")}
 NOTIFY_BTN = {"de": "Benachrichtigen", "fr": "Me prévenir", "sv": "Meddela mig"}
 
 def market_chrome(lang):
@@ -68,7 +71,39 @@ GP_CANCEL = "https://support.google.com/googleplay/answer/7018481"
 MARKETS_DATE = "2026-12-04"
 INDEXNOW_KEY = "8311d57d48eeab876250f926646f665f"  # IndexNow (Bing, Yandex, Seznam...): key file is served at /<key>.txt
 
+# Lines in the texts that are only true before launch. With PLAY_LIVE they are swapped here, so launch is one switch.
+LIVE_TEXT = [
+    ("<li>You want something you can install today. Reelquit isn't on Google Play yet.</li>\n", ""),
+    ("<li>Du willst heute etwas installieren. Reelquit ist noch nicht bei Google Play.</li>\n", ""),
+    ("<td>Not yet. Coming to Google Play.</td>", "<td>Yes, on Google Play</td>"),
+    ("<td>Noch nicht. Kommt bald zu Google Play.</td>", "<td>Ja, bei Google Play</td>"),
+    (" It isn't on Google Play yet.", ""),
+    (" Es ist noch nicht bei Google Play.", ""),
+    ("Reelquit is Android-only, isn't on Google Play yet, and covers", "Reelquit is Android-only and covers"),
+    ("Android-only, not on Google Play yet, covers", "Android-only, covers"),
+    ("nur auf Android, ist noch nicht bei Google Play, deckt", "nur auf Android, deckt"),
+    ("(Android, bald bei Google Play)", "(Android)"),
+    ("nur für Android und noch nicht bei Google Play.", "nur für Android."),
+    ("kein Snapchat, noch nicht bei Google Play", "kein Snapchat"),
+    ("You have an iPhone, or need something today:", "You have an iPhone:"),
+    ("Reelquit isn't available on iPhone or Google Play yet.", "Reelquit isn't available on iPhone yet."),
+    ("Du hast ein iPhone oder brauchst heute etwas:", "Du hast ein iPhone:"),
+    ("Reelquit gibt es noch nicht fürs iPhone und noch nicht bei Google Play.", "Reelquit gibt es noch nicht fürs iPhone."),
+    (f'</strong>, sobald es bei Google Play ist (<a href="{NOTIFY}">Bescheid bekommen</a>).', f'</strong>: <a href="{PLAY_URL}" rel="noopener">bei Google Play</a>.'),
+]
+LEFTOVER = ["on Google Play yet", "or Google Play yet", "nicht bei Google Play", "sobald es bei Google", "bald bei Google", "Coming to Google Play", "Get notified", "Kommt bald zu"]
+
+def live(content):
+    if PLAY_LIVE:
+        for a, b in LIVE_TEXT:
+            content = content.replace(a, b).replace(a.replace("'", "&#x27;"), b).replace(a.replace("'", "’"), b)
+    return content
+
 def write(path, content):
+    content = live(content)
+    if PLAY_LIVE:
+        left = [x for x in LEFTOVER if x in content.replace("&#x27;", "'").replace("’", "'")]
+        assert not left, f"{path}: pre-launch text still on the page: {left}"
     f = os.path.join(OUT, path.strip("/"), "index.html") if not path.endswith(".html") else os.path.join(OUT, path.strip("/"))
     os.makedirs(os.path.dirname(f), exist_ok=True)
     open(f, "w", encoding="utf-8").write(content)
@@ -78,17 +113,17 @@ def plans(cta=True):
 <div class="plan best"><span class="tag">Best value</span><h3>Yearly</h3><p class="muted" style="margin:0">One payment a year.</p>
 <div class="price">€29.99<small> a year</small></div><p class="muted" style="margin:0">That is about €2.49 a month.</p>
 <ul class="ticks"><li>Every feature, every supported app</li><li>Billed once a year until you cancel</li><li>Cancel anytime in Google Play</li></ul>
-{f'<a class="btn" href="{NOTIFY}">Get notified at launch</a>' if cta else ''}</div>
+{f'<a class="btn" href="{PLAY_URL if PLAY_LIVE else NOTIFY}">{"Get it on Google Play" if PLAY_LIVE else "Get notified at launch"}</a>' if cta else ''}</div>
 <div class="plan"><h3>Monthly</h3><p class="muted" style="margin:0">Pay month by month.</p>
 <div class="price">€9.99<small> a month</small></div><p class="muted" style="margin:0">Billed every month until you cancel.</p>
 <ul class="ticks"><li>Every feature, every supported app</li><li>Good for a short reset before exams or a deadline</li><li>Cancel anytime in Google Play</li></ul>
-{f'<a class="btn ghost" href="{NOTIFY}">Get notified at launch</a>' if cta else ''}</div>
+{f'<a class="btn ghost" href="{PLAY_URL if PLAY_LIVE else NOTIFY}">{"Get it on Google Play" if PLAY_LIVE else "Get notified at launch"}</a>' if cta else ''}</div>
 </div>
 <p class="plan-note">Prices include VAT where it applies. Payment runs through Google Play, which shows the final price in your currency before you confirm. Google Play shows any offer that applies to you before you confirm. Cancel anytime in Google Play.</p></div>'''
 
 # ---------------- HOME ----------------
 HOME_FAQ = [
-    ("Does Reelquit block the whole app?", "No. It blocks only the endless short-video parts: Reels, Explore and suggested posts on Instagram, Shorts on YouTube, Reels on Facebook and For You on TikTok. Messages, stories, search, posting and posts from people you follow keep working."),
+    ("Does Reelquit block the whole app?", "No. It blocks only the endless short-video parts: Reels and Explore on Instagram, Shorts on YouTube, Reels on Facebook and For You on TikTok. Messages, stories, search, posting and posts from people you follow keep working."),
     ("Will I still see videos my friends send me?", "Yes. A Reel or Short that a friend sends you in a chat still plays. Reelquit stops the feed, not your conversations."),
     ("Which apps does it work with?", "Instagram, YouTube, Facebook and TikTok on Android. You choose which of them to protect."),
     ("Why does Reelquit need Accessibility access?", "Android's Accessibility service is the only way for an app to recognise which screen is open inside another app. Reelquit uses it to spot the feed screens and step you back out of them. It does this on your phone, in memory."),
@@ -153,7 +188,7 @@ def pricing():
 <div class="two pricing-top" style="align-items:center">{plans()}<div class="art" style="display:grid;place-items:center">{ph_paywall()}</div></div>
 <section class="section" aria-labelledby="inc-h"><h2 class="d2" id="inc-h" style="margin-bottom:28px">What you get</h2>
 <div class="cards">
-<div class="card"><h3>Feed blocking</h3><p>Instagram Reels, Explore and suggested posts, YouTube Shorts, Facebook Reels and TikTok's For You.</p></div>
+<div class="card"><h3>Feed blocking</h3><p>Instagram Reels and Explore, YouTube Shorts, Facebook Reels and TikTok's For You.</p></div>
 <div class="card"><h3>Scroll time</h3><p>A small daily allowance per app that only runs after you press Start.</p></div>
 <div class="card"><h3>Focus and Sleep Mode</h3><p>Focus sessions on demand, and Sleep Mode every night on a schedule you set.</p></div>
 <div class="card"><h3>Hard Mode and Lower slowly</h3><p>A wait before loosening settings, and a 7 or 14 day taper of your allowance.</p></div>
@@ -186,7 +221,8 @@ def article(a):
     dates = f'<span>{L["pub"]} <time datetime="{pub}">{human_date(pub, lang)}</time></span>'
     if mod != pub:
         dates += f'<span>{L["upd"]} <time datetime="{mod}">{human_date(mod, lang)}</time></span>'
-    cta = cta_box(*L["cta"]).replace(">Get notified</a>", f">{NOTIFY_BTN[lang]}</a>") if L["cta"] else cta_box()
+    live = PLAY_LIVE and LIVE_CTA.get(lang)
+    cta = cta_box(*live[:2]).replace("Get it on Google Play</a>", live[2] + "</a>") if live else cta_box(*L["cta"]).replace(">Get notified</a>", f">{NOTIFY_BTN[lang]}</a>") if L["cta"] else cta_box()
     body = f'''<div class="wrap">
 <header class="phead">{crumbs_html(crumbs)}<h1 class="d1" style="max-width:22ch;font-size:clamp(2.1rem,4.8vw,3.6rem);line-height:1.02">{esc(a["title"])}</h1>
 <p class="byline"><span>{L["by"]}</span>{dates}<span>{a["mins"]} {L["read"]}</span></p></header>
@@ -229,7 +265,7 @@ def students():
     body = f'''<div class="wrap">
 <header class="phead">{crumbs_html(crumbs)}<h1 class="d1">Study more. Scroll less.</h1>
 <p class="lead">Your class group chat lives in Instagram. So does the feed that turns a five-minute break into an hour. Reelquit keeps the first and closes the second.</p>
-<div class="ctas"><a class="btn" href="{NOTIFY}">{ic("mail")}Get notified</a>{store_badge()}</div></header>
+<div class="ctas">{"" if PLAY_LIVE else f'<a class="btn" href="{NOTIFY}">{ic("mail")}Get notified</a>'}{store_badge()}</div></header>
 <div class="two section tight" style="padding-top:24px">
 <div class="prose">
 <h2 style="margin-top:0">How students tend to set it up</h2>
@@ -265,7 +301,7 @@ def parents():
 <div class="prose">
 <h2 style="margin-top:0">What it does</h2>
 <ul>
-<li>Blocks Instagram Reels, Explore and suggested posts, YouTube Shorts, Facebook Reels and TikTok's For You on the phone it's installed on.</li>
+<li>Blocks Instagram Reels and Explore, YouTube Shorts, Facebook Reels and TikTok's For You on the phone it's installed on.</li>
 <li>Keeps messages, stories and posts from people they follow working, so your teen doesn't lose touch with friends.</li>
 <li>Sleep Mode closes short videos every night on a schedule, for example 10 PM to 7 AM.</li>
 <li>Hard Mode puts a wait, from 30 seconds to until tomorrow, before anyone can loosen the settings.</li>
@@ -323,7 +359,7 @@ def contact():
 <ul><li>Your phone model and Android version</li><li>The Reelquit version, if you know it</li><li>Which app and which screen still shows the feed</li><li>The version of that app, if you can find it</li></ul></div>
 <div class="prose"><h2 style="margin-top:0">Billing questions</h2>
 <p>Subscriptions are handled by Google Play. For refunds, see our <a href="/refunds/">refunds page</a>. Include your order number (it starts with GPA.) so we can find your purchase.</p>
-<h2>Want launch news?</h2><p><a href="{NOTIFY}">Send us a "Notify me" email</a> and we'll write once, when Reelquit is live on Google Play.</p></div>
+{"" if PLAY_LIVE else f'''<h2>Want launch news?</h2><p><a href="{NOTIFY}">Send us a "Notify me" email</a> and we'll write once, when Reelquit is live on Google Play.</p>'''}</div>
 </div></div>'''
     ld = [crumbs_ld(crumbs), {"@type": "ContactPage", "name": "Contact Reelquit", "url": SITE + "/contact/"}]
     write("/contact/", page("/contact/", "Contact Reelquit support",
@@ -454,11 +490,11 @@ def meta_files():
     gsv = "\n".join(f"- [{a['title']}]({SITE}{a['path']}): {a['desc']}" for a in POSTS_LOCAL if a["lang"] == "sv")
     llms = f"""# Reelquit
 
-> Reelquit ("Reelquit: Block Reels & Shorts") is an Android app by Veyro that blocks short-video feeds (Instagram Reels, Explore and suggested posts; YouTube Shorts; Facebook Reels; TikTok's For You) while messages, stories, search, posting and posts from people you follow keep working.
+> Reelquit ("Reelquit: Block Reels & Shorts") is an Android app by Veyro that blocks short-video feeds (Instagram Reels and Explore; YouTube Shorts; Facebook Reels; TikTok's For You) while messages, stories, search, posting and posts from people you follow keep working.
 
 Key facts:
 - Platform: Android 8.0 or later. iPhone version planned for later. iPhone waitlist: the form on the home and market pages ({SITE}/#iphone).
-- Status: coming soon to Google Play (not yet published). Launch updates: {MAIL}
+- Status: {("available on Google Play: " + PLAY_URL) if PLAY_LIVE else "coming soon to Google Play (not yet published). Launch updates: " + MAIL}
 - A video a friend sends you in a chat still plays.
 - Scroll time: optional daily allowance per app (up to 20 minutes) that starts only when the user presses Start and stops when time is up.
 - Focus sessions; Sleep Mode on a nightly schedule (for example 10 PM to 7 AM).
@@ -468,7 +504,7 @@ Key facts:
 - Pricing: EUR 29.99 per year (about EUR 2.49 per month) or EUR 9.99 per month. Billed and refunded through Google Play; cancel anytime in Google Play. Introductory offers, if any, vary and are shown by Google Play before purchase; no free trial is promised.
 - Not a parental-control app: no remote management or parent dashboard. Not meant for children under 13.
 - Developer: Veyro, an independent app studio in Belgrade, Serbia. Support: {MAIL} (reply within 2 business days).
-- Reopening a blocked feed: Reelquit sends the user back every time (Back, another tab, or the part is covered); TikTok opens on Following. Exceptions: a video a friend sends in a chat, and Scroll time the user started.
+- Reopening a blocked feed: Reelquit sends the user back every time (Back or another tab); TikTok opens on Following. Exceptions: a video a friend sends in a chat, and Scroll time the user started.
 - Limits, stated honestly: it cannot stop someone from uninstalling it or switching off its Accessibility access (Hard Mode never blocks that), and it does not work in browsers. No battery measurements are published; Android only sends it events from the apps the user protects or limits. Details: {SITE}/guides/battery-privacy-bypass/
 - Comparison with SocialLite, Quietfinch, ScrollSafe and ShortBlocker (only checked facts): {SITE}/guides/reelquit-vs-alternatives/
 - Not affiliated with Meta, Google, TikTok or ByteDance.

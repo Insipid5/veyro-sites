@@ -24,9 +24,9 @@ CMP_EN_BODY = f"""
 <thead><tr><th scope="col"></th><th scope="col">Reelquit</th><th scope="col">SocialLite</th><th scope="col">Quietfinch</th><th scope="col">ScrollSafe</th><th scope="col">ShortBlocker</th></tr></thead>
 <tbody>
 <tr><th scope="row">Phones</th><td>Android 8.0 or later. iPhone planned.</td><td>iPhone and Android</td><td>Not verified</td><td>Not verified</td><td>Not verified</td></tr>
-<tr><th scope="row">What it removes</th><td>Instagram Reels, Explore and suggested posts; YouTube Shorts; Facebook Reels; TikTok's For You</td><td>Instagram Reels, YouTube Shorts, Snapchat Spotlight</td><td>Not verified</td><td>Not verified</td><td>Not verified</td></tr>
+<tr><th scope="row">What it removes</th><td>Instagram Reels and Explore; YouTube Shorts; Facebook Reels; TikTok's For You</td><td>Instagram Reels, YouTube Shorts, Snapchat Spotlight</td><td>Not verified</td><td>Not verified</td><td>Not verified</td></tr>
 <tr><th scope="row">Messages keep working</th><td>Yes. A Reel or Short a friend sends you still plays.</td><td>Yes: its site says DMs, Stories and search stay</td><td>Not verified</td><td>Not verified</td><td>Not verified</td></tr>
-<tr><th scope="row">What happens when you open the feed</th><td>You're sent back out, every time (Back, another tab, or the part is covered)</td><td>Not compared (we haven't tested it)</td><td>Not verified</td><td>Not verified</td><td>Not verified</td></tr>
+<tr><th scope="row">What happens when you open the feed</th><td>You're sent back out, every time (Back or another tab)</td><td>Not compared (we haven't tested it)</td><td>Not verified</td><td>Not verified</td><td>Not verified</td></tr>
 <tr><th scope="row">Daily allowance, Sleep Mode</th><td>Scroll time per app, daily app limits, Sleep Mode, Focus</td><td>Its home page mentions time per app; not tested</td><td>Not verified</td><td>Not verified</td><td>Not verified</td></tr>
 <tr><th scope="row">Account</th><td>None</td><td>Not stated on the pages we checked</td><td>Not verified</td><td>Not verified</td><td>Not verified</td></tr>
 <tr><th scope="row">Price</th><td>€29.99 a year (about €2.49 a month) or €9.99 a month</td><td>US reference price $9.99 a month or $29.99 a year</td><td>Not verified</td><td>Not verified</td><td>Not verified</td></tr>
@@ -39,7 +39,7 @@ CMP_EN_BODY = f"""
 <p>Before you install any of them, check three things on the Play listing: which apps and feeds it names, whether your messages keep working, and what the Data safety section says it collects.</p>
 
 <h2 id="sociallite">Reelquit vs SocialLite in short</h2>
-<p>Both remove the short-video feed and keep your chats. SocialLite runs on iPhone and Android today and covers Snapchat Spotlight. Reelquit is Android-only, isn't on Google Play yet, and covers Facebook Reels and TikTok's For You as well as Instagram and YouTube, including Instagram's Explore and suggested posts. The full comparison is in <a href="/guides/sociallite-alternative-android/">SocialLite alternative for Android</a>.</p>
+<p>Both remove the short-video feed and keep your chats. SocialLite runs on iPhone and Android today and covers Snapchat Spotlight. Reelquit is Android-only, isn't on Google Play yet, and covers Facebook Reels and TikTok's For You as well as Instagram and YouTube, including Instagram's Explore page. The full comparison is in <a href="/guides/sociallite-alternative-android/">SocialLite alternative for Android</a>.</p>
 {figs(("ig-reels-off", "Instagram with Reelquit on: chats work, the Reels tab doesn't."), ("rq-limits", "Limits: no Reels, or a small daily allowance that tapers."))}
 
 <h2 id="who">Which one is best for whom</h2>
@@ -63,7 +63,7 @@ CMP_EN = {
     "short": "Reelquit vs alternatives",
     "desc": "Reelquit next to SocialLite, Quietfinch, ScrollSafe and ShortBlocker: phones, feeds removed, messages, account and price. Only facts we could check.",
     "mins": 4,
-    "answer": "SocialLite and Reelquit both remove Reels and Shorts and keep your messages. SocialLite works on iPhone and Android today and covers Snapchat Spotlight; Reelquit is Android-only, not on Google Play yet, covers Instagram (Reels, Explore, suggested posts), YouTube Shorts, Facebook Reels and TikTok's For You, needs no account and costs €29.99 a year or €9.99 a month. We could not verify a Google Play listing for Quietfinch, ScrollSafe or ShortBlocker on 6 December 2026, so we make no claims about them.",
+    "answer": "SocialLite and Reelquit both remove Reels and Shorts and keep your messages. SocialLite works on iPhone and Android today and covers Snapchat Spotlight; Reelquit is Android-only, not on Google Play yet, covers Instagram (Reels, Explore), YouTube Shorts, Facebook Reels and TikTok's For You, needs no account and costs €29.99 a year or €9.99 a month. We could not verify a Google Play listing for Quietfinch, ScrollSafe or ShortBlocker on 6 December 2026, so we make no claims about them.",
     "body": CMP_EN_BODY,
     "shots": ["ig-reels-off", "rq-limits"],
     "alts": {"de": "/de/ratgeber/reelquit-vergleich/"},
@@ -82,7 +82,7 @@ TRUST_EN_BODY = f"""
 <h2 id="accessibility">What the Accessibility permission is used for</h2>
 <p>Android's Accessibility service is the only way for an app to recognise which screen is open inside another app. Reelquit uses it for two jobs:</p>
 <ul>
-<li><strong>Inside Instagram, YouTube, Facebook and TikTok</strong> it recognises which screen is open, the tab bar and a few fixed labels. When Reels, Explore or suggested posts, Shorts or For You appear, it presses Back, taps another tab, hides that tab button or covers that part of the screen.</li>
+<li><strong>Inside Instagram, YouTube, Facebook and TikTok</strong> it recognises which screen is open, the tab bar and a few fixed labels. When Reels, Explore, Shorts or For You appear, it presses Back or taps another tab, so you're out of the feed again.</li>
 <li><strong>For daily app limits, Sleep Mode and Focus</strong> it only checks which app is in front, then covers it with a notice whose button takes you to your home screen.</li>
 </ul>
 <p>It does not read or store your messages, passwords, anything you type, usernames or the content of posts and videos. Reelquit doesn't use the permission to perform gestures, so Android's permission screen doesn't list that.</p>
@@ -150,7 +150,7 @@ CMP_DE_BODY = f"""
 <thead><tr><th scope="col"></th><th scope="col">Reelquit</th><th scope="col">SocialLite</th><th scope="col">Quietfinch</th><th scope="col">ScrollSafe</th><th scope="col">ShortBlocker</th></tr></thead>
 <tbody>
 <tr><th scope="row">Handys</th><td>Android 8.0 oder neuer. iPhone geplant.</td><td>iPhone und Android</td><td>Nicht geprüft</td><td>Nicht geprüft</td><td>Nicht geprüft</td></tr>
-<tr><th scope="row">Was wegfällt</th><td>Instagram Reels, Entdecken und vorgeschlagene Beiträge; YouTube Shorts; Facebook Reels; „Für dich“ bei TikTok</td><td>Instagram Reels, YouTube Shorts, Snapchat Spotlight</td><td>Nicht geprüft</td><td>Nicht geprüft</td><td>Nicht geprüft</td></tr>
+<tr><th scope="row">Was wegfällt</th><td>Instagram Reels und Entdecken; YouTube Shorts; Facebook Reels; „Für dich“ bei TikTok</td><td>Instagram Reels, YouTube Shorts, Snapchat Spotlight</td><td>Nicht geprüft</td><td>Nicht geprüft</td><td>Nicht geprüft</td></tr>
 <tr><th scope="row">Nachrichten bleiben</th><td>Ja. Ein Reel oder Short, das dir jemand schickt, läuft trotzdem.</td><td>Ja, laut Website bleiben DMs, Storys und Suche</td><td>Nicht geprüft</td><td>Nicht geprüft</td><td>Nicht geprüft</td></tr>
 <tr><th scope="row">Wenn du den Feed öffnest</th><td>Du wirst jedes Mal zurückgeschickt</td><td>Nicht verglichen (nicht getestet)</td><td>Nicht geprüft</td><td>Nicht geprüft</td><td>Nicht geprüft</td></tr>
 <tr><th scope="row">Konto</th><td>Keins</td><td>Auf den geprüften Seiten nicht angegeben</td><td>Nicht geprüft</td><td>Nicht geprüft</td><td>Nicht geprüft</td></tr>
@@ -181,7 +181,7 @@ CMP_DE = {
     "short": "Reelquit im Vergleich",
     "desc": "Reelquit neben SocialLite, Quietfinch, ScrollSafe und ShortBlocker: Handys, blockierte Feeds, Nachrichten, Konto und Preis. Nur Angaben, die wir prüfen konnten.",
     "mins": 4,
-    "answer": "SocialLite und Reelquit entfernen beide Reels und Shorts und behalten deine Nachrichten. SocialLite läuft heute auf iPhone und Android und deckt Snapchat Spotlight ab; Reelquit läuft nur auf Android, ist noch nicht bei Google Play, deckt Instagram (Reels, Entdecken, vorgeschlagene Beiträge), YouTube Shorts, Facebook Reels und „Für dich“ bei TikTok ab, braucht kein Konto und kostet 29,99 € im Jahr oder 9,99 € im Monat. Zu Quietfinch, ScrollSafe und ShortBlocker konnten wir am 6. Dezember 2026 keinen Google-Play-Eintrag prüfen.",
+    "answer": "SocialLite und Reelquit entfernen beide Reels und Shorts und behalten deine Nachrichten. SocialLite läuft heute auf iPhone und Android und deckt Snapchat Spotlight ab; Reelquit läuft nur auf Android, ist noch nicht bei Google Play, deckt Instagram (Reels, Entdecken), YouTube Shorts, Facebook Reels und „Für dich“ bei TikTok ab, braucht kein Konto und kostet 29,99 € im Jahr oder 9,99 € im Monat. Zu Quietfinch, ScrollSafe und ShortBlocker konnten wir am 6. Dezember 2026 keinen Google-Play-Eintrag prüfen.",
     "body": CMP_DE_BODY,
     "shots": [],
     "alts": {"en": "/guides/reelquit-vs-alternatives/"},
@@ -199,7 +199,7 @@ TRUST_DE_BODY = f"""
 <h2 id="bedienungshilfe">Wofür Reelquit die Bedienungshilfe nutzt</h2>
 <p>Die Bedienungshilfe (Accessibility-Dienst) von Android ist der einzige Weg, wie eine App erkennen kann, welcher Bildschirm in einer anderen App offen ist. Reelquit nutzt sie für zwei Aufgaben:</p>
 <ul>
-<li><strong>In Instagram, YouTube, Facebook und TikTok</strong> erkennt sie, welcher Bildschirm offen ist, die Tab-Leiste und ein paar feste Beschriftungen. Erscheinen Reels, Entdecken oder vorgeschlagene Beiträge, Shorts oder „Für dich“, drückt sie Zurück, tippt auf einen anderen Tab, blendet den Tab aus oder deckt den Bereich ab.</li>
+<li><strong>In Instagram, YouTube, Facebook und TikTok</strong> erkennt sie, welcher Bildschirm offen ist, die Tab-Leiste und ein paar feste Beschriftungen. Erscheinen Reels, Entdecken, Shorts oder „Für dich“, drückt sie Zurück oder tippt auf einen anderen Tab, und du bist wieder raus aus dem Feed.</li>
 <li><strong>Für Tageslimits, Schlafmodus und Fokus</strong> prüft sie nur, welche App im Vordergrund ist, und legt einen Hinweis darüber, dessen Knopf dich zum Startbildschirm bringt.</li>
 </ul>
 <p>Sie liest oder speichert keine Nachrichten, Passwörter, Eingaben, Nutzernamen und keine Inhalte von Beiträgen oder Videos.</p>

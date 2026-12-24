@@ -1,5 +1,6 @@
 """Guide articles. Plain HTML bodies; headings carry ids used for the table of contents."""
 from posts import figs
+from lib import INSTALL_EN as INSTALL
 
 DR = "https://datareportal.com/reports/digital-2025-global-overview-report"
 DW = "https://support.google.com/android/answer/9346420"
@@ -8,84 +9,104 @@ def _toc(body):
     import re
     return re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
 
+YA = "https://about.instagram.com/blog/announcements/reels-algorithm-control"
+
 IG_BODY = f"""
-<p>Instagram is two apps in one. One part is your friends: messages, stories, close friends, the posts of people you chose to follow. The other part is a feed of short videos from strangers that never runs out. Most people who want to "quit Instagram" really want to quit the second part and keep the first.</p>
-<p>This guide covers every realistic option on Android, from free settings to a dedicated blocker, and is honest about what each one does and doesn't do.</p>
+<p>Instagram is two apps in one. One part is your friends: messages, stories, the posts of people you chose to follow. The other part is a feed of short videos from strangers that never runs out. Most people who want to "quit Instagram" want to quit the second part and keep the first.</p>
+<p>We make Reelquit, one of the blockers on this page. The free options come first, and we say where they are enough.</p>
 
-<h2 id="why">Why there is no "turn off Reels" switch</h2>
-<p>Instagram does not offer a setting that removes the Reels tab, the Reels you see in the home feed, or Explore. Short video is central to how the app keeps people watching, so it is unlikely to become optional. Reinstalling the app, clearing its cache or switching to an older version doesn't help for long: Reels come back with the next update.</p>
-<p>So the options fall into three groups: make the feed less tempting with Instagram's own settings, limit the whole app with Android's tools, or block the feed itself.</p>
+<h2 id="turn-off">Can you turn off Reels on Instagram?</h2>
+<p>No. As of December 2026 Instagram has no setting that disables Reels, removes the Reels tab or takes Reels out of Explore. You have three real options on Android:</p>
+<ul>
+<li><strong>See fewer Reels</strong> with Instagram's own settings. Free, and your messages keep working.</li>
+<li><strong>Pause all of Instagram</strong> with Android's app timer. Free, but your messages stop too.</li>
+<li><strong>Block only the Reels screen</strong> with a blocker app. Your messages keep working.</li>
+</ul>
 
-<h2 id="free-instagram">Option 1: Free settings inside Instagram</h2>
-<p>These don't remove Reels, but they cut down how often you run into them.</p>
+<h2 id="compare">The options side by side</h2>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Option</th><th scope="col">Stops Reels?</th><th scope="col">Keeps DMs?</th><th scope="col">Cost</th></tr></thead>
+<tbody>
+<tr><td>Following feed</td><td>No, the Reels tab stays</td><td>Yes</td><td>Free</td></tr>
+<tr><td>Your Algorithm</td><td>No, changes which Reels you get</td><td>Yes</td><td>Free</td></tr>
+<tr><td>Instagram's daily limit</td><td>No, a reminder you can close</td><td>Yes</td><td>Free</td></tr>
+<tr><td>Digital Wellbeing app timer</td><td>Yes, by pausing the whole app</td><td>No, once time is up</td><td>Free</td></tr>
+<tr><td>A Reels blocker app</td><td>Yes</td><td>Yes, in most of them</td><td>Free or paid. Reelquit: €29.99/year or €9.99/month</td></tr>
+</tbody></table></div>
+
+<h2 id="free-instagram">Option 1: See fewer Reels with Instagram's settings</h2>
 <h3>Switch your home feed to Following</h3>
-<p>Tap the <strong>Instagram logo</strong> at the top of the home screen and choose <strong>Following</strong>. You'll see posts only from accounts you follow, newest first. It's a calmer feed, but Instagram returns you to the default "For you" view each time you reopen the app, and the Reels tab is still one tap away.</p>
+<p>Tap the <strong>Instagram logo</strong> at the top of the home screen and choose <strong>Following</strong>. You'll see posts only from accounts you follow, newest first. Instagram goes back to the default feed the next time you open the app, and the Reels tab is still one tap away.</p>
+<h3>Tell Your Algorithm what you don't want</h3>
+<p>Open Reels or Explore and tap the icon in the <strong>upper right corner</strong> (two lines with hearts). Instagram shows the topics it thinks you like, and you can ask for less of each one. Since June 2026 the choice applies to your feed, Reels and Explore together, in English (<a href="{YA}" rel="noopener">Instagram's announcement</a>). It changes which Reels you get. It doesn't reduce how many there are.</p>
 <h3>Snooze suggested posts</h3>
-<p>On a suggested post in your feed, tap the <strong>three dots</strong> or the <strong>X</strong>. Instagram offers to hide that post or to snooze suggested posts in your feed for 30 days. It is worth doing, but it has to be repeated, and it doesn't touch Reels or Explore.</p>
-<h3>Set Instagram's own daily limit</h3>
-<p>Open your profile, tap the <strong>menu</strong> (three lines) and look for <strong>Time management</strong> or <strong>Time spent</strong> under "Your activity". You can set a daily limit and a reminder to take breaks. When you reach the limit, Instagram shows a reminder screen that you can dismiss. It's a nudge, not a lock.</p>
-<div class="note-box"><p><strong>Menus move.</strong> Instagram renames and moves these settings often. If you can't find one, search the settings for "time" or "suggested".</p></div>
+<p>On a suggested post in your feed, tap the <strong>three dots</strong> or the <strong>X</strong>. Instagram offers to hide that post or to snooze suggested posts for 30 days. You have to repeat it, and it doesn't touch the Reels tab or Explore.</p>
+<h3>Set Instagram's daily limit</h3>
+<p>Open your profile, tap the <strong>menu</strong> (three lines) and look for <strong>Time management</strong> or <strong>Time spent</strong>. When you reach the limit, Instagram shows a reminder that you can dismiss.</p>
+<div class="note-box"><p><strong>Menus move.</strong> Instagram renames these settings often. If you can't find one, search the settings for "time" or "suggested".</p></div>
 
-<h2 id="free-android">Option 2: Free tools built into Android</h2>
-<h3>Digital Wellbeing app timer</h3>
-<p>Most Android phones include Digital Wellbeing. Open <strong>Settings › Digital Wellbeing &amp; parental controls</strong>, tap the dashboard, choose <strong>Instagram</strong> and set an <strong>app timer</strong>. When time is up, the app is paused and its icon greys out until midnight. Google documents it on its <a href="{DW}" rel="noopener">Digital Wellbeing help page</a>.</p>
-<p>The catch: the timer counts the whole app. Ten minutes answering messages uses up the same budget as ten minutes of Reels, and when the timer ends you lose your DMs too. Many people end up raising or removing the timer, which only takes a few taps.</p>
-<h3>Focus mode and Bedtime mode</h3>
-<p>In the same Digital Wellbeing screen, <strong>Focus mode</strong> pauses chosen apps while it's on, and <strong>Bedtime mode</strong> turns the screen grey and silences the phone at night. Both are good for scheduled quiet time. Like the app timer, they pause Instagram completely rather than just the feed.</p>
+<h2 id="free-android">Option 2: Pause Instagram with Digital Wellbeing</h2>
+<p>Open <strong>Settings › Digital Wellbeing &amp; parental controls</strong>, tap the dashboard, choose <strong>Instagram</strong> and set an <strong>app timer</strong>. When time is up, the app is paused until midnight (<a href="{DW}" rel="noopener">Google's help page</a>).</p>
+<p>The timer counts the whole app. Ten minutes answering messages uses up the same budget as ten minutes of Reels, and when it ends your DMs are paused too. That's why many people raise the timer after a few days. <strong>Focus mode</strong>, in the same menu, also pauses the whole app, which suits study or work hours.</p>
 
-<h2 id="reelquit">Option 3: Block Reels and keep your DMs with Reelquit</h2>
-<p>Reelquit is an Android app that blocks only the feed parts of Instagram: <strong>Reels, Explore and suggested posts</strong>. Messages, stories, search, posting and posts from people you follow keep working. A Reel a friend sends you in a chat still plays.</p>
-{figs(("ig-reels-off", "Instagram with Reelquit on: the Reels tab is crossed out, chats still open."), ("rq-limits", "Limits: no Reels, or up to 20 minutes a day that you start yourself."))}
-<p>It works through Android's Accessibility service. When a Reels screen opens, Reelquit recognises it on your phone and steps you back out, switches tab or covers that part of the screen. It doesn't log into your account, doesn't change Instagram and never saves or sends your messages.</p>
-<h3>Step by step</h3>
+<h2 id="blockers">Option 3: Block only Reels and keep your DMs</h2>
+<p>A Reels blocker for Android uses the Accessibility service to notice when the Reels screen opens, then takes you back out. The rest of Instagram stays as it is. There are several, and some are free, for example <a href="https://dam-it.io/guides/block-instagram-reels-android" rel="noopener">Dam It!</a> and <a href="https://fluidfriction.app/blog/how-to-block-instagram-reels-android" rel="noopener">Fluid Friction</a> (free for Instagram Reels according to their own sites in December 2026; we haven't tested them).</p>
+<h3>What to check before you install one</h3>
+<ul>
+<li><strong>Does it need your Instagram login?</strong> A blocker that works inside the real app doesn't.</li>
+<li><strong>What does it say about Accessibility?</strong> It's a powerful permission. The privacy policy should say what the app reads and whether anything leaves your phone.</li>
+<li><strong>Can you still open a Reel a friend sends?</strong> If not, you'll switch the blocker off sooner.</li>
+<li><strong>Does it tell you when Android stops it?</strong> Battery savers close background apps, and then nothing is blocked.</li>
+</ul>
+
+<h2 id="reelquit">How to block Reels with Reelquit</h2>
+<p>Reelquit blocks <strong>Reels and Explore</strong> in the Instagram app. Messages, stories, search, posting and your home feed keep working. A Reel a friend sends you plays once; swipe to the next one and you're taken back. It also covers YouTube Shorts, Facebook Reels and TikTok's For You.</p>
+<p>It doesn't log into your account and never saves or sends your messages. You can read <a href="/guides/battery-privacy-bypass/">what it reads and how it can be bypassed</a>.</p>
+{figs(("rq-apps", "Reelquit home: the apps you protect, checked and working."), ("rq-limits", "Limits: no Reels, or up to 20 minutes a day that you start yourself."))}
 <ol>
-<li><strong>Install Reelquit</strong> from Google Play. It's coming soon; <a href="mailto:support@reelsblocker.app?subject=Notify%20me">get notified</a> on launch day.</li>
-<li><strong>Allow the Accessibility service</strong> when the app asks. Android shows a standard permission screen; Reelquit explains each step.</li>
-<li><strong>Choose Instagram</strong> and keep Reels, Explore and suggested posts switched on.</li>
+<li><strong>Install Reelquit</strong> {INSTALL}</li>
+<li><strong>Allow the Accessibility service</strong> when the app asks. Reelquit explains each step.</li>
+<li><strong>Choose Instagram</strong> and keep Reels and Explore switched on.</li>
 <li><strong>Decide on Scroll time.</strong> Leave it at zero for a full block, or allow up to 20 minutes a day that only starts when you press Start.</li>
 <li><strong>Take Reelquit off battery optimisation</strong> if the app suggests it, so Android doesn't stop it in the background.</li>
 <li><strong>Open Instagram and test it.</strong> Your chats open as usual. Tapping the Reels tab takes you back.</li>
 </ol>
 
-<h2 id="compare">Which option should you use?</h2>
-<div class="tablewrap"><table>
-<thead><tr><th scope="col">Option</th><th scope="col">Removes Reels?</th><th scope="col">Keeps DMs?</th><th scope="col">Cost</th></tr></thead>
-<tbody>
-<tr><td>Following feed + snooze suggestions</td><td>No, reduces them</td><td>Yes</td><td>Free</td></tr>
-<tr><td>Instagram's time limit</td><td>No, reminder only</td><td>Yes</td><td>Free</td></tr>
-<tr><td>Digital Wellbeing app timer</td><td>Pauses the whole app</td><td>No, once time is up</td><td>Free</td></tr>
-<tr><td>Reelquit</td><td>Yes, plus Explore and suggestions</td><td>Yes</td><td>€29.99/year or €9.99/month</td></tr>
-</tbody></table></div>
-<p>If you rarely open Reels and just want fewer suggestions, the free settings may be enough. If you open Instagram to reply to someone and lose half an hour, the problem is the feed itself, and blocking it is the fix that doesn't rely on willpower in the moment.</p>
-
-<h2 id="tips">Tips that make any method work better</h2>
+<h2 id="doesnt-work">What doesn't work, or isn't worth the risk</h2>
 <ul>
-<li><strong>Move Instagram off your home screen.</strong> Opening it from the app drawer adds a second of thought.</li>
-<li><strong>Turn off notifications you don't need.</strong> In Instagram's notification settings, keep messages and switch off suggestions and "you might like" alerts.</li>
-<li><strong>Pick a replacement.</strong> The urge to scroll often comes at the same times: after waking up, on the commute, before sleep. Decide what you'll do instead.</li>
-<li><strong>Give it two weeks.</strong> The pull is strongest in the first few days. Reelquit's Lower slowly option can taper your allowance over 7 or 14 days if quitting at once feels too abrupt.</li>
+<li><strong>Reinstalling Instagram or clearing its cache.</strong> Reels are part of every current version.</li>
+<li><strong>Installing an old version.</strong> You lose security fixes, and Instagram eventually asks you to update.</li>
+<li><strong>Modified Instagram apps.</strong> They can remove Reels, but they aren't made by Instagram, you log into your account through them, and they may break its terms.</li>
+<li><strong>Guides that promise "disable Reels in 2 minutes".</strong> Many only show how to delete Reels you posted yourself.</li>
 </ul>
+
+<h2 id="which">Which one should you pick?</h2>
+<p>If you only want fewer suggestions, use the Following feed and Your Algorithm. If Instagram as a whole takes too much time, use the app timer. If you open Instagram to answer someone and look up half an hour later, block the Reels screen, because that's the part that keeps you there. Our page on <a href="/guides/reels-addiction/">why it's hard to stop scrolling Reels</a> explains why.</p>
 """
 
 IG = {
     "path": "/guides/block-instagram-reels-android/",
-    "title": "How to block Instagram Reels on Android (and keep your DMs)",
+    "title": "How to block or turn off Instagram Reels on Android",
     "short": "Block Instagram Reels",
-    "desc": "Instagram has no setting to turn off Reels. Here are the free Android options, what each really does, and how to block Reels and Explore while keeping your messages.",
+    "desc": "Can you turn off Reels on Instagram? Not in the settings. See what the free options really do and how to block Reels on Android while your DMs keep working.",
     "mins": 6,
-    "answer": "Instagram has no setting that removes Reels. On Android you can reduce them for free (Following feed, snoozing suggested posts, Instagram's time limit) or pause the whole app with Digital Wellbeing, which also cuts off your DMs. To remove only Reels, Explore and suggested posts while messages keep working, use a feed blocker such as Reelquit.",
+    "modified": "2026-12-24",
+    "shots": ["rq-apps", "rq-limits"],
+    "answer": "You can't turn off Reels in Instagram's settings. For free, you can see fewer of them (Following feed, Your Algorithm, daily limit) or pause all of Instagram with Android's Digital Wellbeing timer, which also pauses your DMs. To block only Reels and keep your messages, use a Reels blocker app for Android. Some are free; ours, Reelquit, costs €29.99 a year or €9.99 a month and also blocks Explore.",
     "body": IG_BODY,
     "faq": [
-        ("Can I remove the Reels tab from Instagram for good?", "Not with Instagram's own settings. A blocker like Reelquit can stop the Reels tab from opening on Android, but the tab is part of Instagram and comes back if you remove the blocker."),
-        ("Will I still see Reels my friends send me?", "With Reelquit, yes. A Reel sent to you in a chat still plays. Only the feeds are blocked."),
-        ("Does blocking Reels affect my account?", "No. Blocking happens on your phone. Nothing is posted, nobody is notified, and your account and followers are unchanged."),
-        ("Does deleting and reinstalling Instagram remove Reels?", "No. Reels are part of every current version of the app and come back after reinstalling or updating."),
-        ("Is there a free way to block only Reels?", "Not reliably. The free options either reduce Reels (Following feed, snoozing suggestions) or pause the whole app (Digital Wellbeing). Reelquit costs €29.99 a year or €9.99 a month and you can cancel anytime in Google Play."),
+        ("Can you disable Reels on Instagram?", "No. Instagram has no setting that disables Reels or removes the Reels tab. On Android, a blocker app can take you back out whenever the Reels screen opens."),
+        ("Is there a way to block Reels on Instagram but keep messages?", "Yes, on Android. A blocker that works inside the Instagram app closes only the Reels screen, so your DMs, stories and search keep working. An app timer pauses your DMs as well."),
+        ("Is there a free way to block Reels?", "Yes. Digital Wellbeing's app timer is free but pauses all of Instagram. Some Reels blocker apps for Android are also free. Check what each one says about the Accessibility permission before you install it."),
+        ("Will I still see Reels my friends send me?", "With Reelquit, yes. A Reel sent to you in a chat plays once. Swiping on to the next one takes you back."),
+        ("Can blocking Reels get my account banned?", "Reelquit doesn't log into Instagram or change the app. It only presses Back or switches tab on your phone, and nothing is posted or sent to Instagram. Modified Instagram apps are different, because you log in through them."),
+        ("How do I remove suggested Reels from my home feed?", "Switch the home feed to Following, or snooze suggested posts for 30 days from the three dots on a suggested post. Reelquit doesn't change your home feed."),
+        ("Does this work on iPhone?", "The Digital Wellbeing steps and Reelquit are for Android. The Instagram settings are the same on iPhone, and Apple's Screen Time can limit the whole app."),
     ],
     "howto": ("Block Instagram Reels on Android with Reelquit", [
         ("Install Reelquit", "Install Reelquit from Google Play."),
         ("Allow the Accessibility service", "Allow Reelquit's Accessibility service so it can recognise the Reels screen."),
-        ("Choose Instagram", "Choose Instagram and keep Reels, Explore and suggested posts switched on."),
+        ("Choose Instagram", "Choose Instagram and keep Reels and Explore switched on."),
         ("Set Scroll time", "Leave Scroll time at zero for a full block, or allow up to 20 minutes a day that starts when you press Start."),
         ("Turn off battery optimisation", "Take Reelquit off battery optimisation so Android doesn't stop it."),
         ("Test it", "Open Instagram: messages open as usual and the Reels tab takes you back."),
@@ -123,11 +144,11 @@ YT_BODY = f"""
 <p>The mobile website also shows Shorts, and it's easy to switch back to the app. It's not a real fix on Android.</p>
 
 <h2 id="reelquit">Option 3: Block Shorts and keep YouTube with Reelquit</h2>
-<p>Reelquit blocks <strong>YouTube Shorts</strong> on Android while regular videos, subscriptions and search keep working. When the Shorts player or tab opens, Reelquit recognises it on your phone and steps you back out or covers it, and mutes any Short playing underneath. Nothing you watch is saved or sent anywhere.</p>
-{figs(("yt-shorts-off", "YouTube with Reelquit on: the Shorts tab is crossed out, everything else works."), ("rq-apps", "Reelquit home: your protected apps, checked and working."))}
+<p>Reelquit blocks <strong>YouTube Shorts</strong> on Android while regular videos, subscriptions and search keep working. When the Shorts player or tab opens, Reelquit recognises it on your phone and steps you back out. Nothing you watch is saved or sent anywhere.</p>
+{figs(("yt-shorts-off", "YouTube with Reelquit on: Shorts are off, everything else works."), ("rq-apps", "Reelquit home: your protected apps, checked and working."))}
 <h3>Step by step</h3>
 <ol>
-<li><strong>Install Reelquit</strong> from Google Play (coming soon; <a href="mailto:support@reelsblocker.app?subject=Notify%20me">get notified</a>).</li>
+<li><strong>Install Reelquit</strong> {INSTALL}</li>
 <li><strong>Allow the Accessibility service</strong> when the app asks.</li>
 <li><strong>Choose YouTube</strong> and switch on Shorts blocking.</li>
 <li><strong>Optional: set Scroll time.</strong> Allow a few minutes of Shorts a day that only start when you press Start.</li>
@@ -219,7 +240,7 @@ TT_BODY = f"""
 {figs(("tt-following", "TikTok with Reelquit on: it opens on Following instead of For You."), ("rq-stats", "Stats: blocked attempts and time saved."))}
 <h3>Step by step</h3>
 <ol>
-<li><strong>Install Reelquit</strong> from Google Play (coming soon; <a href="mailto:support@reelsblocker.app?subject=Notify%20me">get notified</a>).</li>
+<li><strong>Install Reelquit</strong> {INSTALL}</li>
 <li><strong>Allow the Accessibility service</strong> when asked.</li>
 <li><strong>Choose TikTok</strong> and switch on For You blocking.</li>
 <li><strong>Set Scroll time</strong> if you want some For You each day. It only starts when you press Start, and stops when time is up.</li>
@@ -287,7 +308,7 @@ CMP_BODY = f"""
 
 <h2 id="definitions">What each approach does</h2>
 <p><strong>A screen-time limit</strong> counts minutes in an app and does something when you reach a number: shows a reminder, asks for a passcode or pauses the app. Examples are Android's Digital Wellbeing app timers, Instagram's time management reminder and TikTok's daily screen time limit.</p>
-<p><strong>Blocking the feed</strong> leaves the app open but removes one part of it: the endless short-video feed. You can still message, post and look up a profile. Reelquit does this for Instagram Reels, Explore and suggested posts, YouTube Shorts, Facebook Reels and TikTok's For You.</p>
+<p><strong>Blocking the feed</strong> leaves the app open but removes one part of it: the endless short-video feed. You can still message, post and look up a profile. Reelquit does this for Instagram Reels and Explore, YouTube Shorts, Facebook Reels and TikTok's For You.</p>
 
 <h2 id="why-limits-leak">Why limits often leak</h2>
 <h3>They count the useful minutes too</h3>
