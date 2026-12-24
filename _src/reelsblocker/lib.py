@@ -15,6 +15,10 @@ OG = SITE + "/og.png"
 # listing, no Play URLs in schema). On launch day set True and rebuild.
 PLAY_LIVE = False
 PLAY_ID = "app.reelquit.android"
+PLAY_URL = f"https://play.google.com/store/apps/details?id={PLAY_ID}"
+# Every "install" line and main button on the English pages follows PLAY_LIVE too.
+INSTALL_EN = (f'from <a href="{PLAY_URL}" rel="noopener">Google Play</a>.' if PLAY_LIVE else
+              'from Google Play. It\'s coming soon; <a href="mailto:support@reelsblocker.app?subject=Notify%20me">get notified</a> on launch day.')
 
 def esc(s):
     return html.escape(s, quote=True)
@@ -187,6 +191,7 @@ def app_ld():
     return {"@type": "MobileApplication", "@id": SITE + "/#app", "name": "Reelquit: Block Reels & Shorts", "alternateName": "Reelquit",
             "operatingSystem": "Android 8.0 or later", "softwareRequirements": "Android 8.0 or later", "applicationCategory": "LifestyleApplication",
             "description": "Blocks Instagram Reels, YouTube Shorts, Facebook Reels and TikTok's For You feed on Android while messages, stories, search and posts from people you follow keep working.",
+            **({"downloadUrl": PLAY_URL, "installUrl": PLAY_URL, "sameAs": [PLAY_URL]} if PLAY_LIVE else {}),
             "url": SITE + "/", "image": OG, "publisher": {"@id": SITE + "/#org"},
             "screenshot": [SITE + f"/assets/shots/{n}-2.webp" for n in ("rq-apps", "ig-reels-off", "yt-shorts-off", "rq-limits", "rq-focus", "rq-stats")],
             "offers": [
@@ -276,6 +281,10 @@ def page(path, title, desc, body, ld=None, og_type="website", home=False, lang="
 '''
 
 def cta_box(title="Get Reelquit when it lands on Google Play", text="€29.99 a year or €9.99 a month. No account needed. One email when it is live, nothing else."):
+    if PLAY_LIVE:
+        if title.startswith("Get Reelquit when"):
+            title, text = "Get Reelquit on Google Play", "€29.99 a year or €9.99 a month. No account needed. Cancel anytime in Google Play."
+        return f'<aside class="cta-box"><p class="d3">{esc(title)}</p><p>{esc(text)}</p><a class="btn" href="{PLAY_URL}" rel="noopener">Get it on Google Play</a></aside>'
     return f'<aside class="cta-box"><p class="d3">{esc(title)}</p><p>{esc(text)}</p><a class="btn" href="{NOTIFY}">{ic("mail")}Get notified</a></aside>'
 
 def store_badge():

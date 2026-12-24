@@ -3,6 +3,8 @@ Same dict shape as guides.py ARTICLES, plus: lang, date, alts (lang -> path of t
 shots (screenshots used on the page, also listed in the Article schema). Facts about SocialLite come only from its
 own site and App Store listing, checked on SL_CHECKED; prices there are US reference prices and can change."""
 
+from lib import INSTALL_EN as INSTALL
+
 SL_HOME = "https://sociallite.app/"
 SL_PRICING = "https://sociallite.app/pricing"
 SL_IOS = "https://apps.apple.com/us/app/socialliteapp/id6757661674"
@@ -24,8 +26,8 @@ SHOT_ALT = {
                       "YouTube auf Android mit Reelquit: Der Shorts-Tab ist durchgestrichen"),
     "rq-limits": ("Reelquit Limits screen: daily Reels allowance set to No Reels, with Lower slowly over 7 or 14 days",
                   "Reelquit-Limits: tägliches Reels-Kontingent auf „Keine Reels“, mit langsamem Senken über 7 oder 14 Tage"),
-    "rq-stats": ("Reelquit Stats screen: Reels attempts blocked today, suggested posts hidden and time saved",
-                 "Reelquit-Statistik: heute blockierte Reels-Versuche, ausgeblendete vorgeschlagene Beiträge und gesparte Zeit"),
+    "rq-stats": ("Reelquit Stats screen: Reels attempts blocked today and time saved",
+                 "Reelquit-Statistik: heute blockierte Reels-Versuche und gesparte Zeit"),
     "tt-following": ("TikTok on Android with Reelquit on: it opens on Following instead of For You",
                      "TikTok auf Android mit Reelquit: Die App öffnet auf „Folge ich“ statt „Für dich“"),
     "rq-focus": ("Reelquit Focus screen: a focus session ready to start",
@@ -35,9 +37,10 @@ SHOT_ALT = {
 SHOT_H = {"rq-apps": 1160}  # cropped below the plan line
 
 SHOT_ALT_FS = {
+    "rq-apps": ("Écran d’accueil de Reelquit sur Android : protection active, avec Instagram, YouTube, TikTok et Facebook dans la liste", "Reelquits startsida på Android: skyddet är aktivt, med Instagram, YouTube, TikTok och Facebook i listan"),
     "ig-reels-off": ("Instagram sur Android avec Reelquit : l’onglet Reels est barré, les messages restent", "Instagram på Android med Reelquit: Reels-fliken är överstruken, meddelandena finns kvar"),
     "rq-limits": ("Écran Limites de Reelquit : zéro Reel par jour, avec baisse progressive sur 7 ou 14 jours", "Reelquits Gränser: inga Reels per dag, med gradvis sänkning över 7 eller 14 dagar"),
-    "rq-stats": ("Écran Stats de Reelquit : Reels bloqués aujourd’hui, publications masquées, temps gagné", "Reelquits Statistik: blockerade Reels i dag, dolda inlägg och sparad tid"),
+    "rq-stats": ("Écran Stats de Reelquit : Reels bloqués aujourd’hui et temps gagné", "Reelquits Statistik: blockerade Reels i dag och sparad tid"),
 }
 
 def fig(name, cap, lang="en"):
@@ -64,7 +67,7 @@ SL_EN_BODY = f"""
 <tbody>
 <tr><th scope="row">Phones</th><td>Android 8.0 or later. iPhone planned.</td><td>iPhone and Android. A Chrome extension is listed as coming soon.</td></tr>
 <tr><th scope="row">Apps it names</th><td>Instagram, YouTube, Facebook, TikTok</td><td>Instagram, YouTube, Snapchat</td></tr>
-<tr><th scope="row">What it removes</th><td>Instagram Reels, Explore and suggested posts; YouTube Shorts; Facebook Reels; TikTok's For You</td><td>Instagram Reels, YouTube Shorts, Snapchat Spotlight. The App Store listing also names explore pages, live streams, shopping tabs and ads.</td></tr>
+<tr><th scope="row">What it removes</th><td>Instagram Reels and Explore; YouTube Shorts; Facebook Reels; TikTok's For You</td><td>Instagram Reels, YouTube Shorts, Snapchat Spotlight. The App Store listing also names explore pages, live streams, shopping tabs and ads.</td></tr>
 <tr><th scope="row">Messages and stories</th><td>Keep working</td><td>Keep working</td></tr>
 <tr><th scope="row">Price</th><td>€9.99 a month or €29.99 a year</td><td>US reference price $9.99 a month or $29.99 a year</td></tr>
 <tr><th scope="row">Free trial</th><td>Not promised; Google Play shows any offer before you pay</td><td>Depends on eligibility, plan, platform and region</td></tr>
@@ -78,7 +81,7 @@ SL_EN_BODY = f"""
 <h3>Phones</h3>
 <p>This is the biggest difference. SocialLite runs on iPhone and Android. Reelquit is Android-only for now. If you have an iPhone, Reelquit can't help you yet.</p>
 <h3>Apps covered</h3>
-<p>SocialLite names Snapchat Spotlight. Reelquit doesn't cover Snapchat. Reelquit names Facebook Reels and TikTok's For You feed, which SocialLite's home page doesn't list by name. On Instagram, Reelquit also blocks Explore and the suggested posts mixed into your home feed, so the feed you see is the people you chose to follow.</p>
+<p>SocialLite names Snapchat Spotlight. Reelquit doesn't cover Snapchat. Reelquit names Facebook Reels and TikTok's For You feed, which SocialLite's home page doesn't list by name. On Instagram, Reelquit also blocks Explore. Your home feed stays as Instagram shows it, suggested posts included; switch it to Following if you only want people you follow.</p>
 <h3>Ways to loosen or tighten it</h3>
 <p>Reelquit has a few controls for people who don't want an all-or-nothing block:</p>
 <ul>
@@ -103,7 +106,7 @@ SL_EN_BODY = f"""
 <h2 id="pick-reelquit">When Reelquit is the better choice</h2>
 <ul>
 <li>You're on Android and lose time to Facebook Reels or TikTok's For You as well as Instagram and YouTube.</li>
-<li>You want Explore and suggested posts gone too, not only the Reels tab.</li>
+<li>You want Explore gone too, not only the Reels tab.</li>
 <li>You'd rather taper down than quit at once, or you want a wait before you can undo your own settings.</li>
 <li>You don't want an account. Reelquit has no sign-up, and messages, passwords and photos are never saved or sent.</li>
 </ul>
@@ -127,7 +130,7 @@ SL_EN = {
     "short": "SocialLite alternative",
     "desc": "Reelquit and SocialLite both remove Reels and Shorts and keep your DMs. A fair comparison of apps covered, phones, price and plans, using each app's own facts.",
     "mins": 5,
-    "answer": "SocialLite and Reelquit both remove short-video feeds and keep your messages. SocialLite is available now on iPhone and Android, covers Snapchat Spotlight, and lists a US reference price of $9.99 a month or $29.99 a year. Reelquit is Android-only, covers Instagram (Reels, Explore, suggested posts), YouTube Shorts, Facebook Reels and TikTok's For You, needs no account, and costs €29.99 a year or €9.99 a month, cancel anytime in Google Play. It isn't on Google Play yet.",
+    "answer": "SocialLite and Reelquit both remove short-video feeds and keep your messages. SocialLite is available now on iPhone and Android, covers Snapchat Spotlight, and lists a US reference price of $9.99 a month or $29.99 a year. Reelquit is Android-only, covers Instagram (Reels, Explore), YouTube Shorts, Facebook Reels and TikTok's For You, needs no account, and costs €29.99 a year or €9.99 a month, cancel anytime in Google Play. It isn't on Google Play yet.",
     "body": SL_EN_BODY,
     "shots": ["ig-reels-off", "rq-limits"],
     "alts": {"de": "/de/ratgeber/sociallite-alternative/"},
@@ -154,7 +157,7 @@ SL_DE_BODY = f"""
 <tbody>
 <tr><th scope="row">Handys</th><td>Android 8.0 oder neuer. iPhone geplant.</td><td>iPhone und Android. Eine Chrome-Erweiterung ist als „coming soon“ angekündigt.</td></tr>
 <tr><th scope="row">Genannte Apps</th><td>Instagram, YouTube, Facebook, TikTok</td><td>Instagram, YouTube, Snapchat</td></tr>
-<tr><th scope="row">Was wegfällt</th><td>Instagram Reels, Entdecken und vorgeschlagene Beiträge; YouTube Shorts; Facebook Reels; „Für dich“ bei TikTok</td><td>Instagram Reels, YouTube Shorts, Snapchat Spotlight. Der App-Store-Eintrag nennt außerdem Explore-Seiten, Livestreams, Shopping-Tabs und Werbung.</td></tr>
+<tr><th scope="row">Was wegfällt</th><td>Instagram Reels und Entdecken; YouTube Shorts; Facebook Reels; „Für dich“ bei TikTok</td><td>Instagram Reels, YouTube Shorts, Snapchat Spotlight. Der App-Store-Eintrag nennt außerdem Explore-Seiten, Livestreams, Shopping-Tabs und Werbung.</td></tr>
 <tr><th scope="row">Nachrichten und Storys</th><td>Funktionieren weiter</td><td>Funktionieren weiter</td></tr>
 <tr><th scope="row">Preis</th><td>9,99 € im Monat oder 29,99 € im Jahr</td><td>US-Referenzpreis 9,99 $ im Monat oder 29,99 $ im Jahr</td></tr>
 <tr><th scope="row">Kostenlos testen</th><td>Nicht zugesagt; Google Play zeigt vor dem Kauf, ob es ein Angebot gibt</td><td>Je nach Berechtigung, Abo, Plattform und Region</td></tr>
@@ -168,7 +171,7 @@ SL_DE_BODY = f"""
 <h3>Handys</h3>
 <p>Das ist der größte Unterschied. SocialLite läuft auf iPhone und Android, Reelquit vorerst nur auf Android. Mit einem iPhone hilft dir Reelquit noch nicht.</p>
 <h3>Abgedeckte Apps</h3>
-<p>SocialLite nennt Snapchat Spotlight, Reelquit deckt Snapchat nicht ab. Reelquit nennt dafür Facebook Reels und „Für dich“ bei TikTok, die auf SocialLites Startseite nicht namentlich auftauchen. Bei Instagram blockiert Reelquit zusätzlich Entdecken und die vorgeschlagenen Beiträge im Home-Feed. Übrig bleiben die Leute, denen du selbst folgst.</p>
+<p>SocialLite nennt Snapchat Spotlight, Reelquit deckt Snapchat nicht ab. Reelquit nennt dafür Facebook Reels und „Für dich“ bei TikTok, die auf SocialLites Startseite nicht namentlich auftauchen. Bei Instagram blockiert Reelquit zusätzlich Entdecken. Dein Home-Feed bleibt, wie Instagram ihn zeigt, auch mit vorgeschlagenen Beiträgen. Stell ihn auf „Gefolgt“, wenn du nur Leute sehen willst, denen du folgst.</p>
 <h3>Lockern oder verschärfen</h3>
 <p>Reelquit hat ein paar Regler für alle, die nicht alles oder nichts wollen:</p>
 <ul>
@@ -217,7 +220,7 @@ SL_DE = {
     "short": "SocialLite-Alternative",
     "desc": "Reelquit und SocialLite entfernen beide Reels und Shorts und lassen deine DMs in Ruhe. Ein fairer Vergleich: Apps, Handys, Preis und Abos.",
     "mins": 5,
-    "answer": "SocialLite und Reelquit entfernen beide Kurzvideo-Feeds und lassen deine Nachrichten in Ruhe. SocialLite gibt es schon für iPhone und Android, es deckt Snapchat Spotlight ab und nennt als US-Referenzpreis 9,99 $ im Monat oder 29,99 $ im Jahr. Reelquit läuft nur auf Android, deckt Instagram (Reels, Entdecken, vorgeschlagene Beiträge), YouTube Shorts, Facebook Reels und „Für dich“ bei TikTok ab, braucht kein Konto und kostet 29,99 € im Jahr oder 9,99 € im Monat, jederzeit in Google Play kündbar. Es ist noch nicht bei Google Play.",
+    "answer": "SocialLite und Reelquit entfernen beide Kurzvideo-Feeds und lassen deine Nachrichten in Ruhe. SocialLite gibt es schon für iPhone und Android, es deckt Snapchat Spotlight ab und nennt als US-Referenzpreis 9,99 $ im Monat oder 29,99 $ im Jahr. Reelquit läuft nur auf Android, deckt Instagram (Reels, Entdecken), YouTube Shorts, Facebook Reels und „Für dich“ bei TikTok ab, braucht kein Konto und kostet 29,99 € im Jahr oder 9,99 € im Monat, jederzeit in Google Play kündbar. Es ist noch nicht bei Google Play.",
     "body": SL_DE_BODY,
     "shots": ["ig-reels-off", "rq-limits"],
     "alts": {"en": "/guides/sociallite-alternative-android/"},
@@ -265,7 +268,7 @@ ADD_EN_BODY = f"""
 
 <h2 id="remove">Step 2: Remove the feed, keep the people</h2>
 <p>Most people who try to quit delete the app, last a week, and reinstall it because their friends are there. Blocking the whole app fails for the same reason: you need it for messages.</p>
-<p>What works better is taking away the feed only. Some apps now help a little. YouTube lets you set the Shorts feed limit to 0 minutes (<a href="/guides/turn-off-youtube-shorts-android/">here's how</a>). Instagram and Facebook have no off switch for Reels. On Android, Reelquit blocks Instagram Reels, Explore and suggested posts, YouTube Shorts, Facebook Reels and TikTok's For You, while messages, stories and posts from people you follow keep working.</p>
+<p>What works better is taking away the feed only. Some apps now help a little. YouTube lets you set the Shorts feed limit to 0 minutes (<a href="/guides/turn-off-youtube-shorts-android/">here's how</a>). Instagram and Facebook have no off switch for Reels. On Android, Reelquit blocks Instagram Reels and Explore, YouTube Shorts, Facebook Reels and TikTok's For You, while messages, stories and posts from people you follow keep working.</p>
 {figs(("rq-limits", "Set Reels to zero, or allow a few minutes a day that taper off."), ("rq-stats", "Stats count the times the feed was blocked and the time you got back."))}
 
 <h2 id="night">Step 3: Protect the night</h2>
@@ -336,7 +339,7 @@ ADD_DE_BODY = f"""
 
 <h2 id="feed">Schritt 2: Den Feed entfernen, die Leute behalten</h2>
 <p>Die meisten, die aufhören wollen, löschen die App, halten eine Woche durch und installieren sie wieder, weil ihre Freunde dort sind. Die ganze App zu sperren scheitert aus demselben Grund: Du brauchst sie für Nachrichten.</p>
-<p>Besser funktioniert es, nur den Feed wegzunehmen. Manche Apps helfen inzwischen ein wenig: YouTube lässt dich das Shorts-Feed-Limit auf 0 Minuten stellen (Profilbild › Einstellungen › Zeitmanagement). Instagram und Facebook haben keinen Aus-Schalter für Reels. Auf Android blockiert Reelquit Instagram Reels, Entdecken und vorgeschlagene Beiträge, YouTube Shorts, Facebook Reels und „Für dich“ bei TikTok. Nachrichten, Storys und Beiträge von Leuten, denen du folgst, funktionieren weiter. Wie sich Reelquit von anderen Apps unterscheidet, steht im <a href="/de/ratgeber/sociallite-alternative/">Vergleich mit SocialLite</a>.</p>
+<p>Besser funktioniert es, nur den Feed wegzunehmen. Manche Apps helfen inzwischen ein wenig: YouTube lässt dich das Shorts-Feed-Limit auf 0 Minuten stellen (Profilbild › Einstellungen › Zeitmanagement). Instagram und Facebook haben keinen Aus-Schalter für Reels. Auf Android blockiert Reelquit Instagram Reels und Entdecken, YouTube Shorts, Facebook Reels und „Für dich“ bei TikTok. Nachrichten, Storys und Beiträge von Leuten, denen du folgst, funktionieren weiter. Wie sich Reelquit von anderen Apps unterscheidet, steht im <a href="/de/ratgeber/sociallite-alternative/">Vergleich mit SocialLite</a>.</p>
 {figs(("rq-limits", "Reels auf null, oder ein paar Minuten am Tag, die langsam weniger werden."), ("rq-stats", "Die Statistik zählt blockierte Versuche und die Zeit, die du zurückbekommst."), lang="de")}
 
 <h2 id="nacht">Schritt 3: Die Nacht schützen</h2>
@@ -393,11 +396,11 @@ FB_EN_BODY = f"""
 <p>Messenger is a separate app, so a Facebook timer doesn't stop your chats. That makes the timer more usable on Facebook than on Instagram, where messages live inside the same app.</p>
 
 <h2 id="reelquit">Option 3: Block Facebook Reels with Reelquit</h2>
-<p>Reelquit blocks <strong>Reels on Facebook</strong> on Android. When a Reels screen opens, it recognises it on your phone and steps you back out or covers that part of the screen. Your feed, groups, Marketplace and profile keep working. Reelquit doesn't log into your account and never saves or sends what you see.</p>
+<p>Reelquit blocks <strong>Reels on Facebook</strong> on Android. When a Reels screen opens, it recognises it on your phone and steps you back out. Your feed, groups, Marketplace and profile keep working. Reelquit doesn't log into your account and never saves or sends what you see.</p>
 {figs(("rq-apps", "Pick the apps to protect. Facebook sits next to Instagram, YouTube and TikTok."), ("rq-stats", "Stats show how often the feed was blocked."))}
 <h3>Step by step</h3>
 <ol>
-<li><strong>Install Reelquit</strong> from Google Play. It's coming soon; <a href="{NOTIFY}">get notified</a> on launch day.</li>
+<li><strong>Install Reelquit</strong> {INSTALL}</li>
 <li><strong>Allow the Accessibility service</strong> when the app asks. Reelquit explains each step.</li>
 <li><strong>Add Facebook</strong> to your apps and switch on Reels blocking.</li>
 <li><strong>Set Scroll time</strong> to zero for a full block, or allow a few minutes a day that only start when you press Start.</li>
@@ -476,7 +479,7 @@ DM_EN_BODY = f"""
 <li><strong>Facebook</strong>: turn off autoplay and unfollow pages (<a href="/guides/hide-facebook-reels-android/">how to</a>).</li>
 <li><strong>TikTok</strong>: start on Following and set a daily limit (<a href="/guides/stop-tiktok-for-you-feed/">how to</a>).</li>
 </ul>
-<p>If the built-in settings don't hold, Reelquit blocks Instagram Reels, Explore and suggested posts, YouTube Shorts, Facebook Reels and TikTok's For You on Android while messages and posts from people you follow keep working.</p>
+<p>If the built-in settings don't hold, Reelquit blocks Instagram Reels and Explore, YouTube Shorts, Facebook Reels and TikTok's For You on Android while messages and posts from people you follow keep working.</p>
 {figs(("rq-apps", "One switch per app: the feeds go, the apps stay."), ("rq-focus", "Focus closes chosen apps for a set time."))}
 
 <h2 id="night">Step 5: A phone that goes to sleep</h2>

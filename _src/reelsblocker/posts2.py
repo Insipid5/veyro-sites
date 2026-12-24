@@ -33,14 +33,14 @@ DE_IG_BODY = f"""
 <p>Unter <strong>Einstellungen › Digital Wellbeing und Jugendschutzeinstellungen</strong> kannst du für Instagram einen <strong>App-Timer</strong> setzen (<a href="{DW_DE}" rel="noopener">Googles Hilfe</a>). Ist die Zeit um, wird die App bis Mitternacht pausiert. Das Problem: Der Timer zählt die ganze App. Zehn Minuten Chatten kosten genauso viel wie zehn Minuten Reels, und wenn er abläuft, sind auch deine DMs weg. Darum stellen viele den Timer nach ein paar Tagen höher oder ganz ab.</p>
 
 <h2 id="blocker">Weg 3: Nur Reels sperren, DMs behalten</h2>
-<p>Ein Feed-Blocker sperrt den Teil von Instagram, der kein Ende hat, und lässt den Rest in Ruhe. Reelquit macht das auf Android in der echten Instagram-App: Reels, Entdecken und vorgeschlagene Beiträge sind zu. Nachrichten, Storys, Suche, Posten und Beiträge von Leuten, denen du folgst, funktionieren weiter. Ein Reel, das dir jemand im Chat schickt, läuft trotzdem.</p>
+<p>Ein Feed-Blocker sperrt den Teil von Instagram, der kein Ende hat, und lässt den Rest in Ruhe. Reelquit macht das auf Android in der echten Instagram-App: Reels und Entdecken sind zu. Nachrichten, Storys, Suche, Posten und Beiträge von Leuten, denen du folgst, funktionieren weiter. Ein Reel, das dir jemand im Chat schickt, läuft trotzdem.</p>
 <p>Du meldest dich bei Reelquit nirgends an und gibst dein Instagram-Passwort nicht ein. Die App nutzt die Bedienungshilfen von Android, erkennt damit den Reels-Bildschirm direkt auf deinem Handy und holt dich dort raus. Nachrichten, Passwörter und Fotos werden weder gespeichert noch gesendet.</p>
-{figs(("ig-reels-off", "Instagram mit Reelquit: Der Chat geht auf, der Reels-Tab nicht."), ("rq-limits", "Gar keine Reels, oder ein paar Minuten am Tag, die du selbst startest."), lang="de")}
+{figs(("rq-apps", "Reelquit-Startseite: deine geschützten Apps, geprüft und aktiv."), ("rq-limits", "Gar keine Reels, oder ein paar Minuten am Tag, die du selbst startest."), lang="de")}
 <h3>So richtest du es ein</h3>
 <ol>
 <li><strong>Reelquit installieren</strong>, sobald es bei Google Play ist (<a href="{NOTIFY}">Bescheid bekommen</a>).</li>
 <li><strong>Bedienungshilfe erlauben</strong>, wenn die App fragt. Das dauert etwa eine Minute.</li>
-<li><strong>Instagram auswählen</strong> und Reels, Entdecken und vorgeschlagene Beiträge eingeschaltet lassen.</li>
+<li><strong>Instagram auswählen</strong> und Reels und Entdecken eingeschaltet lassen.</li>
 <li><strong>Scroll-Zeit festlegen</strong>: null für eine volle Sperre, oder bis zu 20 Minuten am Tag, die erst laufen, wenn du auf Start tippst.</li>
 <li><strong>Akku-Optimierung für Reelquit ausschalten</strong>, wenn die App es vorschlägt, damit Android sie nicht im Hintergrund beendet.</li>
 </ol>
@@ -52,21 +52,21 @@ DE_IG_BODY = f"""
 <tr><td>„Gefolgt“-Feed + Vorschläge pausieren</td><td>Nein, nur seltener</td><td>Ja</td><td>Kostenlos</td></tr>
 <tr><td>Instagram-Tageslimit</td><td>Nein, nur ein Hinweis</td><td>Ja</td><td>Kostenlos</td></tr>
 <tr><td>Digital-Wellbeing-Timer</td><td>Pausiert die ganze App</td><td>Nein, wenn die Zeit um ist</td><td>Kostenlos</td></tr>
-<tr><td>Reelquit</td><td>Ja, dazu Entdecken und Vorschläge</td><td>Ja</td><td>29,99 € im Jahr oder 9,99 € im Monat</td></tr>
+<tr><td>Reelquit</td><td>Ja, dazu Entdecken</td><td>Ja</td><td>29,99 € im Jahr oder 9,99 € im Monat</td></tr>
 </tbody></table></div>
 <p>Wenn du Reels nur selten öffnest, reichen vielleicht die Gratis-Einstellungen. Wenn du Instagram öffnest, um jemandem zu antworten, und eine halbe Stunde später noch scrollst, liegt das Problem im Feed selbst. Mehr dazu, warum das so ist, steht im Ratgeber zur <a href="/de/ratgeber/reels-sucht/">Reels-Sucht</a>.</p>
 """
 
 DE_IG = {
-    "lang": "de", "date": "2026-12-04",
+    "lang": "de", "date": "2026-12-04", "modified": "2026-12-24",
     "path": "/de/ratgeber/instagram-reels-deaktivieren/",
     "title": "Instagram Reels deaktivieren: Was auf Android wirklich geht",
     "short": "Instagram Reels deaktivieren",
     "desc": "Instagram hat keinen Schalter gegen Reels. Was die Einstellungen wirklich bringen, was Digital Wellbeing kann und wie du nur Reels sperrst und DMs behältst.",
     "mins": 5,
-    "answer": "In Instagram selbst lassen sich Reels nicht deaktivieren. Du kannst sie seltener machen (Feed auf „Gefolgt“, vorgeschlagene Beiträge 30 Tage pausieren, Tageslimit) oder Instagram mit Digital Wellbeing ganz pausieren, dann sind aber auch deine Nachrichten weg. Um nur Reels, Entdecken und vorgeschlagene Beiträge zu sperren und DMs zu behalten, brauchst du auf Android einen Feed-Blocker wie Reelquit.",
+    "answer": "In Instagram selbst lassen sich Reels nicht deaktivieren. Du kannst sie seltener machen (Feed auf „Gefolgt“, vorgeschlagene Beiträge 30 Tage pausieren, Tageslimit) oder Instagram mit Digital Wellbeing ganz pausieren, dann sind aber auch deine Nachrichten weg. Um nur Reels und Entdecken zu sperren und DMs zu behalten, brauchst du auf Android einen Feed-Blocker wie Reelquit.",
     "body": DE_IG_BODY,
-    "shots": ["ig-reels-off", "rq-limits"],
+    "shots": ["rq-apps", "rq-limits"],
     "alts": {"en": "/guides/block-instagram-reels-android/", "fr": "/fr/guides/desactiver-reels-instagram/", "sv": "/sv/guider/stang-av-reels-instagram/"},
     "faq": [
         ("Kann ich den Reels-Tab aus Instagram entfernen?", "Nicht mit Instagrams Einstellungen. Ein Blocker wie Reelquit sorgt auf Android dafür, dass der Reels-Tab dich zurückschickt, statt den Feed zu öffnen."),
@@ -156,7 +156,7 @@ DE_TT_BODY = f"""
 <p>Ein App-Timer in <strong>Einstellungen › Digital Wellbeing und Jugendschutzeinstellungen</strong> pausiert TikTok bis Mitternacht, wenn die Zeit um ist (<a href="{DW_DE}" rel="noopener">Googles Hilfe</a>). Anders als TikToks eigenes Limit lässt er sich nicht mit einem Code wegklicken. Dafür sind dann auch Nachrichten und Posten gesperrt.</p>
 
 <h2 id="blocker">„Für dich“ sperren, den Rest behalten</h2>
-<p>Reelquit sperrt auf Android den „Für dich“-Feed von TikTok. „Folge ich“, Nachrichten, Suche und Posten funktionieren weiter. Öffnet TikTok „Für dich“, erkennt Reelquit das direkt auf deinem Handy, wechselt weg oder deckt den Feed ab und schaltet das laufende Video stumm. Du brauchst kein Konto, und nichts von dem, was du siehst, wird gespeichert oder gesendet.</p>
+<p>Reelquit sperrt auf Android den „Für dich“-Feed von TikTok. „Folge ich“, Nachrichten, Suche und Posten funktionieren weiter. Öffnet TikTok „Für dich“, erkennt Reelquit das direkt auf deinem Handy, wechselt zu „Folge ich“ und schaltet das laufende Video stumm. Du brauchst kein Konto, und nichts von dem, was du siehst, wird gespeichert oder gesendet.</p>
 <p>Manche Blocker im Play Store schließen TikTok einfach komplett. Wenn du TikTok für Nachrichten oder eigene Videos brauchst, ist das zu viel.</p>
 <figure class="shot"><img src="/assets/shots/tt-following-2-405.webp" srcset="/assets/shots/tt-following-2-405.webp 405w, /assets/shots/tt-following-2.webp 810w" sizes="(max-width:720px) 70vw, 260px" alt="TikTok auf Android mit Reelquit: Die App öffnet auf „Folge ich“ statt „Für dich“" width="810" height="1800" loading="lazy" decoding="async"><figcaption>TikTok mit Reelquit: Die App bleibt auf „Folge ich“.</figcaption></figure>
 
@@ -217,7 +217,7 @@ DE_APP_BODY = f"""
 <thead><tr><th scope="col">Frage</th><th scope="col">Reelquit</th></tr></thead>
 <tbody>
 <tr><td>Nur Feed oder ganze App?</td><td>Nur der Feed. Nachrichten, Storys, Suche, Posten und Beiträge von Leuten, denen du folgst, bleiben.</td></tr>
-<tr><td>Welche Apps?</td><td>Instagram (Reels, Entdecken, vorgeschlagene Beiträge), YouTube Shorts, Facebook Reels, TikTok „Für dich“</td></tr>
+<tr><td>Welche Apps?</td><td>Instagram (Reels, Entdecken), YouTube Shorts, Facebook Reels, TikTok „Für dich“</td></tr>
 <tr><td>Echte App?</td><td>Ja, über die Bedienungshilfen. Kein Instagram-Login in Reelquit.</td></tr>
 <tr><td>Konto und Daten?</td><td>Kein Konto. Nachrichten, Passwörter und Fotos werden nie gespeichert oder gesendet.</td></tr>
 <tr><td>Schwer auszutricksen?</td><td>Hard Mode (Wartezeit von 30 Sekunden bis „morgen“), Schlafmodus, Warnung, wenn der Schutz ausfällt</td></tr>
@@ -266,9 +266,9 @@ FR_IG_BODY = f"""
 <p>Dans <strong>Paramètres › Bien-être numérique et contrôle parental</strong>, tu peux mettre un <strong>minuteur</strong> sur Instagram (<a href="{DW_FR}" rel="noopener">aide Google</a>). Quand le temps est écoulé, l’appli est en pause jusqu’à minuit. Le problème : le minuteur compte toute l’appli. Dix minutes de discussion coûtent autant que dix minutes de Reels, et une fois le temps écoulé, tes messages sont bloqués aussi.</p>
 
 <h2 id="bloqueur">Option 3 : bloquer les Reels, garder les messages</h2>
-<p>Reelquit bloque sur Android les Reels, Explorer et les publications suggérées, directement dans la vraie appli Instagram. Les messages, les stories, la recherche, la publication et les posts des comptes que tu suis continuent de marcher. Un Reel qu’un ami t’envoie se lit quand même.</p>
+<p>Reelquit bloque sur Android les Reels et Explorer, directement dans la vraie appli Instagram. Les messages, les stories, la recherche, la publication et les posts des comptes que tu suis continuent de marcher. Un Reel qu’un ami t’envoie se lit quand même.</p>
 <p>Pas de compte à créer, et tu ne tapes jamais ton mot de passe Instagram dans Reelquit. L’appli utilise l’Accessibilité d’Android pour reconnaître l’écran Reels sur ton téléphone et t’en faire sortir. Tes messages, mots de passe et photos ne sont jamais enregistrés ni envoyés. Reelquit bloque aussi les Shorts YouTube, les Reels Facebook et « Pour toi » sur TikTok.</p>
-{figs(("ig-reels-off", "Instagram avec Reelquit : la discussion s’ouvre, l’onglet Reels non."), ("rq-limits", "Zéro Reel, ou quelques minutes par jour que tu lances toi-même."), lang="fr")}
+{figs(("rq-apps", "L’accueil de Reelquit : tes applis protégées, vérifiées et actives."), ("rq-limits", "Zéro Reel, ou quelques minutes par jour que tu lances toi-même."), lang="fr")}
 
 <h2 id="comparatif">Quelle option choisir ?</h2>
 <div class="tablewrap"><table>
@@ -277,21 +277,21 @@ FR_IG_BODY = f"""
 <tr><td>Fil « Abonnements » + pause des suggestions</td><td>Non, moins souvent</td><td>Oui</td><td>Gratuit</td></tr>
 <tr><td>Limite Instagram</td><td>Non, rappel seulement</td><td>Oui</td><td>Gratuit</td></tr>
 <tr><td>Minuteur Bien-être numérique</td><td>Toute l’appli en pause</td><td>Non, une fois le temps écoulé</td><td>Gratuit</td></tr>
-<tr><td>Reelquit</td><td>Oui, avec Explorer et suggestions</td><td>Oui</td><td>29,99 € par an ou 9,99 € par mois</td></tr>
+<tr><td>Reelquit</td><td>Oui, avec Explorer</td><td>Oui</td><td>29,99 € par an ou 9,99 € par mois</td></tr>
 </tbody></table></div>
 <p>Si tu ouvres les Reels de temps en temps, les réglages gratuits peuvent suffire. Si tu ouvres Instagram pour répondre à quelqu’un et que tu scrolles encore une demi-heure plus tard, le problème vient du fil lui-même.</p>
 """
 
 FR_IG = {
-    "lang": "fr", "date": "2026-12-04",
+    "lang": "fr", "date": "2026-12-04", "modified": "2026-12-24",
     "path": "/fr/guides/desactiver-reels-instagram/",
     "title": "Désactiver les Reels Instagram sur Android : ce qui marche",
     "short": "Désactiver les Reels Instagram",
     "desc": "Instagram ne permet pas de désactiver les Reels. Ce que font vraiment les réglages et Bien-être numérique, et comment bloquer les Reels en gardant tes messages.",
     "mins": 5,
-    "answer": "Instagram ne permet pas de désactiver les Reels. Tu peux en voir moins (fil « Abonnements », pause des publications suggérées pendant 30 jours, limite quotidienne) ou mettre toute l’appli en pause avec Bien-être numérique, mais tes messages sont alors bloqués aussi. Pour bloquer seulement les Reels, Explorer et les suggestions en gardant tes messages, il faut sur Android un bloqueur de fil comme Reelquit.",
+    "answer": "Instagram ne permet pas de désactiver les Reels. Tu peux en voir moins (fil « Abonnements », pause des publications suggérées pendant 30 jours, limite quotidienne) ou mettre toute l’appli en pause avec Bien-être numérique, mais tes messages sont alors bloqués aussi. Pour bloquer seulement les Reels et Explorer en gardant tes messages, il faut sur Android un bloqueur de fil comme Reelquit.",
     "body": FR_IG_BODY,
-    "shots": ["ig-reels-off", "rq-limits"],
+    "shots": ["rq-apps", "rq-limits"],
     "alts": {"en": "/guides/block-instagram-reels-android/", "de": "/de/ratgeber/instagram-reels-deaktivieren/", "sv": "/sv/guider/stang-av-reels-instagram/"},
     "faq": [
         ("Peut-on supprimer l’onglet Reels d’Instagram ?", "Pas avec les réglages d’Instagram. Sur Android, un bloqueur comme Reelquit fait que l’onglet Reels te renvoie en arrière au lieu d’ouvrir le fil."),
@@ -322,9 +322,9 @@ SV_IG_BODY = f"""
 <p>Under <strong>Inställningar › Digitalt välmående och föräldrakontroll</strong> kan du sätta en <strong>apptimer</strong> för Instagram (<a href="{DW_SV}" rel="noopener">Googles hjälp</a>). När tiden är slut pausas appen till midnatt. Problemet är att timern räknar hela appen. Tio minuter i chatten kostar lika mycket som tio minuter Reels, och när tiden är slut försvinner dina meddelanden också.</p>
 
 <h2 id="blockerare">Alternativ 3: Blockera Reels, behåll meddelandena</h2>
-<p>Reelquit blockerar Reels, Utforska och föreslagna inlägg på Android, direkt i den riktiga Instagram-appen. Meddelanden, stories, sök, att lägga upp och inlägg från dem du följer fungerar som vanligt. En Reel som en kompis skickar spelas ändå.</p>
+<p>Reelquit blockerar Reels och Utforska på Android, direkt i den riktiga Instagram-appen. Meddelanden, stories, sök, att lägga upp och inlägg från dem du följer fungerar som vanligt. En Reel som en kompis skickar spelas ändå.</p>
 <p>Du skapar inget konto och skriver aldrig in ditt Instagram-lösenord i Reelquit. Appen använder Androids tillgänglighetstjänst för att känna igen Reels-skärmen på telefonen och ta dig därifrån. Meddelanden, lösenord och bilder sparas aldrig och skickas ingenstans. Reelquit blockerar också YouTube Shorts, Facebook Reels och ”För dig” på TikTok.</p>
-{figs(("ig-reels-off", "Instagram med Reelquit: chatten öppnas, Reels-fliken inte."), ("rq-limits", "Inga Reels, eller några minuter om dagen som du startar själv."), lang="sv")}
+{figs(("rq-apps", "Reelquits startsida: dina skyddade appar, kontrollerade och aktiva."), ("rq-limits", "Inga Reels, eller några minuter om dagen som du startar själv."), lang="sv")}
 
 <h2 id="jamforelse">Vilket alternativ passar dig?</h2>
 <div class="tablewrap"><table>
@@ -333,21 +333,21 @@ SV_IG_BODY = f"""
 <tr><td>Följer-flödet + pausa förslag</td><td>Nej, bara färre</td><td>Ja</td><td>Gratis</td></tr>
 <tr><td>Instagrams dagliga gräns</td><td>Nej, bara en påminnelse</td><td>Ja</td><td>Gratis</td></tr>
 <tr><td>Apptimer i Digitalt välmående</td><td>Hela appen pausas</td><td>Nej, när tiden är slut</td><td>Gratis</td></tr>
-<tr><td>Reelquit</td><td>Ja, plus Utforska och förslag</td><td>Ja</td><td>29,99 € per år eller 9,99 € i månaden</td></tr>
+<tr><td>Reelquit</td><td>Ja, plus Utforska</td><td>Ja</td><td>29,99 € per år eller 9,99 € i månaden</td></tr>
 </tbody></table></div>
 <p>Google Play visar priset i kronor innan du betalar. Öppnar du Reels bara ibland räcker kanske de gratis inställningarna. Öppnar du Instagram för att svara någon och scrollar fortfarande en halvtimme senare, är det flödet som är problemet.</p>
 """
 
 SV_IG = {
-    "lang": "sv", "date": "2026-12-04",
+    "lang": "sv", "date": "2026-12-04", "modified": "2026-12-24",
     "path": "/sv/guider/stang-av-reels-instagram/",
     "title": "Stänga av Reels på Instagram (Android): så fungerar det",
     "short": "Stänga av Reels på Instagram",
     "desc": "Det går inte att stänga av Reels i Instagram. Vad inställningarna faktiskt gör, vad Digitalt välmående kan och hur du blockerar Reels men behåller meddelandena.",
     "mins": 5,
-    "answer": "Det går inte att stänga av Reels i Instagram. Du kan se färre (Följer-flödet, pausa föreslagna inlägg i 30 dagar, daglig gräns) eller pausa hela appen med Digitalt välmående, men då försvinner även dina meddelanden. För att blockera bara Reels, Utforska och förslag och behålla meddelandena behöver du på Android en flödesblockerare som Reelquit.",
+    "answer": "Det går inte att stänga av Reels i Instagram. Du kan se färre (Följer-flödet, pausa föreslagna inlägg i 30 dagar, daglig gräns) eller pausa hela appen med Digitalt välmående, men då försvinner även dina meddelanden. För att blockera bara Reels och Utforska och behålla meddelandena behöver du på Android en flödesblockerare som Reelquit.",
     "body": SV_IG_BODY,
-    "shots": ["ig-reels-off", "rq-limits"],
+    "shots": ["rq-apps", "rq-limits"],
     "alts": {"en": "/guides/block-instagram-reels-android/", "de": "/de/ratgeber/instagram-reels-deaktivieren/", "fr": "/fr/guides/desactiver-reels-instagram/"},
     "faq": [
         ("Kan jag ta bort Reels-fliken?", "Inte med Instagrams inställningar. På Android gör en blockerare som Reelquit att Reels-fliken skickar dig tillbaka i stället för att öppna flödet."),
