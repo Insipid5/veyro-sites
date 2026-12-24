@@ -236,7 +236,7 @@ def article(a):
 {faq_html(faqs)}
 <p class="small" style="margin-top:32px">{L["note"]}</p>
 </article></div></div>'''
-    shots = [SITE + f"/assets/shots/{n}-2.webp" for n in a.get("shots", [])]
+    shots = [SITE + f"/assets/shots/{n}-{2 if n == 'tt-following' else 3}.webp" for n in a.get("shots", [])]
     ld = [crumbs_ld(crumbs),
           {"@type": "Article", "@id": SITE + a["path"] + "#article", "headline": a["title"], "description": a["desc"],
            "datePublished": pub, "dateModified": mod, "inLanguage": lang,

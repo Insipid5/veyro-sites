@@ -18,12 +18,12 @@ FB_AA = "https://www.androidauthority.com/how-to-hide-all-reels-on-facebook-3288
 NOTIFY = "mailto:support@reelsblocker.app?subject=Notify%20me"
 
 SHOT_ALT = {
-    "rq-apps": ("Reelquit home screen on Android: protection check all good, with Instagram, YouTube, TikTok and Facebook in the app list",
-                "Reelquit-Startbildschirm auf Android: Schutzprüfung in Ordnung, mit Instagram, YouTube, TikTok und Facebook in der App-Liste"),
-    "ig-reels-off": ("Instagram on Android with Reelquit on: the Reels tab is crossed out and a pill says Reels are off",
-                     "Instagram auf Android mit Reelquit: Der Reels-Tab ist durchgestrichen, ein Hinweis zeigt, dass Reels aus sind"),
-    "yt-shorts-off": ("YouTube on Android with Reelquit on: the Shorts tab is crossed out",
-                      "YouTube auf Android mit Reelquit: Der Shorts-Tab ist durchgestrichen"),
+    "rq-apps": ("Reelquit home screen on Android: protection is on, with Instagram, YouTube and TikTok protected",
+                "Reelquit-Startbildschirm auf Android: Der Schutz ist an, Instagram, YouTube und TikTok sind geschützt"),
+    "ig-reels-off": ("Instagram on Android with Reelquit on: a “Reels blocked” note at the top of the feed",
+                     "Instagram auf Android mit Reelquit: Oben im Feed steht der Hinweis „Reels blocked“"),
+    "yt-shorts-off": ("YouTube on Android with Reelquit on: a “Shorts blocked” note at the top of the search results",
+                      "YouTube auf Android mit Reelquit: Über den Suchergebnissen steht der Hinweis „Shorts blocked“"),
     "rq-limits": ("Reelquit Limits screen: daily Reels allowance set to No Reels, with Lower slowly over 7 or 14 days",
                   "Reelquit-Limits: tägliches Reels-Kontingent auf „Keine Reels“, mit langsamem Senken über 7 oder 14 Tage"),
     "rq-stats": ("Reelquit Stats screen: Reels attempts blocked today and time saved",
@@ -34,19 +34,20 @@ SHOT_ALT = {
                  "Reelquit-Fokus: eine Fokus-Sitzung, bereit zum Start"),
 }
 
-SHOT_H = {"rq-apps": 1160}  # cropped below the plan line
+SHOT_V = {"tt-following": 2}  # still the older capture, all others are version 3
 
 SHOT_ALT_FS = {
-    "rq-apps": ("Écran d’accueil de Reelquit sur Android : protection active, avec Instagram, YouTube, TikTok et Facebook dans la liste", "Reelquits startsida på Android: skyddet är aktivt, med Instagram, YouTube, TikTok och Facebook i listan"),
-    "ig-reels-off": ("Instagram sur Android avec Reelquit : l’onglet Reels est barré, les messages restent", "Instagram på Android med Reelquit: Reels-fliken är överstruken, meddelandena finns kvar"),
+    "rq-apps": ("Écran d’accueil de Reelquit sur Android : protection active pour Instagram, YouTube et TikTok", "Reelquits startsida på Android: skyddet är på för Instagram, YouTube och TikTok"),
+    "ig-reels-off": ("Instagram sur Android avec Reelquit : le message « Reels blocked » s’affiche en haut du fil", "Instagram på Android med Reelquit: meddelandet ”Reels blocked” visas högst upp i flödet"),
     "rq-limits": ("Écran Limites de Reelquit : zéro Reel par jour, avec baisse progressive sur 7 ou 14 jours", "Reelquits Gränser: inga Reels per dag, med gradvis sänkning över 7 eller 14 dagar"),
     "rq-stats": ("Écran Stats de Reelquit : Reels bloqués aujourd’hui et temps gagné", "Reelquits Statistik: blockerade Reels i dag och sparad tid"),
 }
 
 def fig(name, cap, lang="en"):
     alt = SHOT_ALT[name][0] if lang == "en" else SHOT_ALT[name][1] if lang == "de" else SHOT_ALT_FS[name][0 if lang == "fr" else 1]
-    return (f'<figure class="shot"><img src="/assets/shots/{name}-2-405.webp" srcset="/assets/shots/{name}-2-405.webp 405w, '
-            f'/assets/shots/{name}-2.webp 810w" sizes="(max-width:720px) 70vw, 260px" alt="{alt}" width="810" height="{SHOT_H.get(name, 1800)}" '
+    v = SHOT_V.get(name, 3)
+    return (f'<figure class="shot"><img src="/assets/shots/{name}-{v}-405.webp" srcset="/assets/shots/{name}-{v}-405.webp 405w, '
+            f'/assets/shots/{name}-{v}.webp 810w" sizes="(max-width:720px) 70vw, 260px" alt="{alt}" width="810" height="1800" '
             f'loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>')
 
 def figs(*items, lang="en"):
@@ -91,7 +92,7 @@ SL_EN_BODY = f"""
 <li><strong>Sleep Mode and Focus</strong>: a nightly schedule and on-demand focus sessions.</li>
 </ul>
 <p>SocialLite's home page mentions time spent per app and controls for what is blocked. We haven't tested its settings in depth, so we won't compare them point by point.</p>
-{figs(("ig-reels-off", "Instagram with Reelquit on: chats work, the Reels tab doesn't."), ("rq-limits", "Limits: no Reels, or a small daily allowance that tapers."))}
+{figs(("ig-reels-off", "Instagram with Reelquit on: chats work, Reels don't."), ("rq-limits", "Limits: no Reels, or a small daily allowance that tapers."))}
 <h3>Price</h3>
 <p>The list prices are almost the same: about 10 a month or 30 a year. SocialLite quotes US dollars as a reference, Reelquit charges in euros. Google Play and the App Store show the final price in your currency before you pay.</p>
 
@@ -181,7 +182,7 @@ SL_DE_BODY = f"""
 <li><strong>Schlafmodus und Fokus</strong>: ein fester Zeitplan für die Nacht und Fokus-Sitzungen auf Knopfdruck.</li>
 </ul>
 <p>SocialLites Startseite erwähnt die Zeit pro App und Einstellungen dazu, was gesperrt wird. Wir haben die Einstellungen nicht im Detail getestet und vergleichen sie deshalb nicht Punkt für Punkt.</p>
-{figs(("ig-reels-off", "Instagram mit Reelquit: Chats gehen, der Reels-Tab nicht."), ("rq-limits", "Limits: keine Reels oder ein kleines Tageskontingent, das langsam sinkt."), lang="de")}
+{figs(("ig-reels-off", "Instagram mit Reelquit: Chats gehen, Reels nicht."), ("rq-limits", "Limits: keine Reels oder ein kleines Tageskontingent, das langsam sinkt."), lang="de")}
 <h3>Preis</h3>
 <p>Die Listenpreise sind fast gleich: etwa 10 im Monat oder 30 im Jahr. SocialLite nennt US-Dollar als Referenz, Reelquit rechnet in Euro ab. Google Play und der App Store zeigen dir vor dem Kauf den Endpreis in deiner Währung.</p>
 

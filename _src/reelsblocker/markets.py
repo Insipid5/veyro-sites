@@ -41,8 +41,8 @@ C["en"] = dict(
     here="here, not on Reels", here_t="Time you have spent on this page instead of on Reels",
     nav=[("#features", "Features"), ("#how", "How it works"), ("#pricing", "Pricing"), ("#faq", "FAQ")],
     fan_label="Reelquit on three screens", arc="Stop the scroll",
-    alt_ig="Instagram on Android with Reelquit on: the Reels tab is crossed out and a pill says Reels are off",
-    alt_yt="YouTube on Android with Reelquit on: the Shorts tab is crossed out and a pill says Shorts are off",
+    alt_ig="Instagram on Android with Reelquit on: a “Reels blocked” note at the top of the feed",
+    alt_yt="YouTube on Android with Reelquit on: a “Shorts blocked” note at the top of the search results",
     alt_tt="TikTok on Android with Reelquit on: it opens on Following instead of For You",
     alt_home="Reelquit home screen on Android: protection is on",
     rem="Reelquit removes", words=("Reels", "Shorts", "For You"),
@@ -110,8 +110,8 @@ C["de"] = dict(
     here="hier, nicht auf Reels", here_t="Zeit auf dieser Seite statt auf Reels",
     nav=[("#features", "Funktionen"), ("#how", "So geht’s"), ("#pricing", "Preise"), ("#faq", "FAQ")],
     fan_label="Reelquit auf drei Bildschirmen", arc="Schluss damit",
-    alt_ig="Instagram auf Android mit Reelquit: der Reels-Tab ist durchgestrichen, ein Hinweis zeigt, dass Reels aus sind",
-    alt_yt="YouTube auf Android mit Reelquit: der Shorts-Tab ist durchgestrichen, ein Hinweis zeigt, dass Shorts aus sind",
+    alt_ig="Instagram auf Android mit Reelquit: oben im Feed steht der Hinweis „Reels blocked“",
+    alt_yt="YouTube auf Android mit Reelquit: über den Suchergebnissen steht der Hinweis „Shorts blocked“",
     alt_tt="TikTok auf Android mit Reelquit: die App öffnet bei Folge ich statt bei Für dich",
     alt_home="Startbildschirm von Reelquit auf Android: der Schutz ist an",
     rem="Reelquit blockiert", words=("Reels", "Shorts", "Für dich"),
@@ -179,8 +179,8 @@ C["fr"] = dict(
     here="ici, pas sur les Reels", here_t="Temps passé sur cette page au lieu des Reels",
     nav=[("#features", "Fonctions"), ("#how", "Comment ça marche"), ("#pricing", "Prix"), ("#faq", "FAQ")],
     fan_label="Reelquit sur trois écrans", arc="Stop au scroll",
-    alt_ig="Instagram sur Android avec Reelquit : l’onglet Reels est barré et un badge indique que les Reels sont coupés",
-    alt_yt="YouTube sur Android avec Reelquit : l’onglet Shorts est barré et un badge indique que les Shorts sont coupés",
+    alt_ig="Instagram sur Android avec Reelquit : le message « Reels blocked » s’affiche en haut du fil",
+    alt_yt="YouTube sur Android avec Reelquit : le message « Shorts blocked » s’affiche en haut des résultats",
     alt_tt="TikTok sur Android avec Reelquit : l’appli s’ouvre sur Abonnements au lieu de Pour toi",
     alt_home="Écran d’accueil de Reelquit sur Android : la protection est activée",
     rem="Reelquit coupe", words=("Reels", "Shorts", "Pour toi"),
@@ -248,8 +248,8 @@ C["sv"] = dict(
     here="här, inte på Reels", here_t="Tid på den här sidan i stället för på Reels",
     nav=[("#features", "Funktioner"), ("#how", "Så funkar det"), ("#pricing", "Pris"), ("#faq", "Frågor")],
     fan_label="Reelquit på tre skärmar", arc="Sluta scrolla",
-    alt_ig="Instagram på Android med Reelquit: Reels-fliken är överstruken och en etikett visar att Reels är av",
-    alt_yt="YouTube på Android med Reelquit: Shorts-fliken är överstruken och en etikett visar att Shorts är av",
+    alt_ig="Instagram på Android med Reelquit: meddelandet ”Reels blocked” visas högst upp i flödet",
+    alt_yt="YouTube på Android med Reelquit: meddelandet ”Shorts blocked” visas högst upp i sökresultaten",
     alt_tt="TikTok på Android med Reelquit: appen öppnar på Följer i stället för För dig",
     alt_home="Reelquits startskärm på Android: skyddet är på",
     rem="Reelquit stänger", words=("Reels", "Shorts", "För dig"),
@@ -377,13 +377,13 @@ def plans(c):
 def body(lang, c):
     fl = "".join(f'<span class="fl" style="left:{x};top:{y};--r:{r}deg;--dx:{d*260};animation-delay:-{i*0.8}s">{tile(k, "f"+str(i))}</span>'
                  for i, (k, x, y, r, d) in enumerate(FLOAT))
-    shots = [("ig-reels-off-2", c["alt_ig"], (30, 95)), ("yt-shorts-off-2", c["alt_yt"], (37.5, 95.5)), ("tt-following-2", c["alt_tt"], (75, 6.4))]
+    shots = [("ig-reels-off-3", c["alt_ig"], (50, 8.9, 46)), ("yt-shorts-off-3", c["alt_yt"], (50, 8.9, 46)), ("tt-following-2", c["alt_tt"], (75, 6.4))]
     colours = ["g", "#ff3b3b", "#14e0d8"]
     rem_phones = "".join(_dev("shot", shot(s, esc(alt)) + ring(pos), extra=f' data-i="{i}" data-s="{"in" if i == 0 else "next"}"')
                          for i, (s, alt, pos) in enumerate(shots))
     rem_words = "|".join(f"{w}~{col}" for w, col in zip(c["words"], colours))
     figs = "".join(f'<figure>{_dev("shot", shot(n, esc(alt)))}<figcaption><b>{t}</b>{cap}</figcaption></figure>'
-                   for n, (t, cap, alt) in zip(["rq-limits-2", "rq-focus-2", "rq-stats-2", "rq-profile-2"], c["caps"]))
+                   for n, (t, cap, alt) in zip(["rq-limits-3", "rq-focus-3", "rq-stats-3", "rq-profile-3"], c["caps"]))
     lane = lambda xs: "".join(f"<span>{x}</span>" for x in xs * 2)
     lit = ""
     for i, part in enumerate(c["lit"].split("|")):
@@ -413,9 +413,9 @@ def body(lang, c):
 
 <section class="fan" data-sticky="fan" aria-label="{c["fan_label"]}">
 <div class="stick"><div class="row">
-{_dev("l shot", shot("ig-reels-off-2", esc(c["alt_ig"])))}
+{_dev("l shot", shot("ig-reels-off-3", esc(c["alt_ig"])))}
 {_dev("c shot", shot("tt-following-2", esc(c["alt_tt"])))}
-{_dev("r shot", shot("yt-shorts-off-2", esc(c["alt_yt"])))}
+{_dev("r shot", shot("yt-shorts-off-3", esc(c["alt_yt"])))}
 </div>
 <svg class="arc" viewBox="0 0 1200 260" aria-hidden="true"><path id="arcp" d="M60 220 Q600 40 1140 220" fill="none"/><text text-anchor="middle"><textPath href="#arcp" startOffset="50%">{c["arc"]}</textPath></text></svg>
 <p class="vh">{c["arc"]}</p>
@@ -490,7 +490,7 @@ def strip_tags(s):
 
 def ld(lang, c):
     u = url(lang)
-    shots = [SITE + f"/assets/shots/{n}-2.webp" for n in ("rq-apps", "ig-reels-off", "yt-shorts-off", "tt-following", "rq-limits", "rq-focus", "rq-stats")]
+    shots = [SITE + f"/assets/shots/{n}-{2 if n == 'tt-following' else 3}.webp" for n in ("rq-apps", "ig-reels-off", "yt-shorts-off", "tt-following", "rq-limits", "rq-focus", "rq-stats")]
     offer = lambda name, price, dur, unit: {"@type": "Offer", "name": name, "price": price, "priceCurrency": "EUR", "category": "subscription", **({"url": play_url(lang)} if PLAY_LIVE else {}),
                                             "priceSpecification": {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "EUR", "billingDuration": dur, "unitCode": unit}}
     return [
