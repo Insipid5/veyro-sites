@@ -4,7 +4,7 @@
 
 Key facts:
 - Platform: Android 8.0 or later. iPhone version planned for later. iPhone waitlist: the form on the home and market pages (https://reelsblocker.app/#iphone).
-- Status: coming soon to Google Play (not yet published). Launch updates: support@reelsblocker.app
+- Status: available on Google Play: https://play.google.com/store/apps/details?id=app.reelquit.android
 - A video a friend sends you in a chat still plays.
 - Scroll time: optional daily allowance per app (up to 20 minutes) that starts only when the user presses Start and stops when time is up.
 - Focus sessions; Sleep Mode on a nightly schedule (for example 10 PM to 7 AM).
