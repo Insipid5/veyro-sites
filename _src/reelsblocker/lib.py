@@ -13,7 +13,7 @@ DATE_H = "30 November 2026"
 OG = SITE + "/og.png"
 # Launch switch: False = Google Play buttons render as "Coming soon on Google Play" (no link to the unpublished
 # listing, no Play URLs in schema). On launch day set True and rebuild.
-PLAY_LIVE = False
+PLAY_LIVE = True
 PLAY_ID = "app.reelquit.android"
 PLAY_URL = f"https://play.google.com/store/apps/details?id={PLAY_ID}"
 # Every "install" line and main button on the English pages follows PLAY_LIVE too.
